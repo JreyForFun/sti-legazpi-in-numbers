@@ -231,6 +231,79 @@ def media_figure(media, albums):
     return ps.save(fig, "media_type")
 
 
+WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+TIME_BLOCKS = {"00-08": (0, 9), "09-12": (9, 13), "13-17": (13, 18), "18-23": (18, 24)}
+MIN_CELL_POSTS = 5  # cells with fewer posts get no median engagement color
+
+
+def timing_grid(posts):
+    """Post counts and median engagement for each weekday (rows) and hour (columns)."""
+    weekday = pd.Categorical(posts["posted_at"].dt.day_name(), categories=WEEKDAYS)
+    hour = posts["posted_at"].dt.hour
+    grouped = posts.groupby([weekday, hour], observed=False)["total_engagement"]
+    counts = grouped.size().unstack().reindex(columns=range(24), fill_value=0).fillna(0).astype(int)
+    medians = grouped.median().unstack().reindex(columns=range(24))
+    return counts, medians.where(counts >= MIN_CELL_POSTS)
+
+
+def timing_figure(counts, medians):
+    from matplotlib.colors import FuncNorm, LinearSegmentedColormap
+
+    ramp = LinearSegmentedColormap.from_list("blue", ps.SEQUENTIAL)
+    fig, (top, bottom) = ps.figure(height=5.4, nrows=2, gridspec_kw={"hspace": 0.75})
+    x, y = np.arange(25), np.arange(8)
+
+    shown = counts.astype(float).where(counts > 0)
+    mesh_top = top.pcolormesh(x, y, shown.to_numpy(), cmap=ramp, edgecolors=ps.SURFACE, linewidth=1)
+    few = medians.isna() & (counts > 0)
+    bottom.pcolormesh(x, y, np.where(few, 1.0, np.nan), cmap=LinearSegmentedColormap.from_list(
+        "gray", [ps.EMPTY_CELL, ps.EMPTY_CELL]), edgecolors=ps.SURFACE, linewidth=1)
+    cells = medians.to_numpy()
+    norm = FuncNorm((np.log1p, np.expm1), vmin=float(np.nanmin(cells)), vmax=float(np.nanmax(cells)))
+    bar_ticks = [t for t in ENGAGEMENT_TICKS if norm.vmin <= t <= norm.vmax]
+    mesh_bottom = bottom.pcolormesh(x, y, medians.to_numpy(), cmap=ramp, norm=norm,
+                                    edgecolors=ps.SURFACE, linewidth=1)
+    for ax in (top, bottom):
+        ax.set_xticks(np.arange(0, 24, 3) + 0.5)
+        ax.set_xticklabels([f"{h:02d}:00" for h in range(0, 24, 3)])
+        ax.set_yticks(y[:-1] + 0.5)
+        ax.set_yticklabels([d[:3] for d in WEEKDAYS])
+        ax.invert_yaxis()
+        ax.tick_params(length=0)
+        ax.grid(False)
+        for side in ("left", "bottom"):
+            ax.spines[side].set_visible(False)
+    bars = [fig.colorbar(mesh_top, ax=top, fraction=0.03, pad=0.02),
+            fig.colorbar(mesh_bottom, ax=bottom, fraction=0.03, pad=0.02,
+                         ticks=bar_ticks)]
+    bars[1].ax.set_yticklabels([f"{t:,}" for t in bar_ticks])
+    for bar, label in zip(bars, ["Posts", "Median engagement"]):
+        bar.set_label(label, color=ps.INK_SECONDARY)
+        bar.ax.tick_params(color=ps.AXIS, labelcolor=ps.INK_SECONDARY, length=2)
+        bar.outline.set_visible(False)
+    bottom.set_xlabel("Hour of posting (Philippine time)")
+    ps.title(top, "When the page posts", f"Posts by weekday and hour; {int(counts.to_numpy().sum()):,} posts")
+    ps.title(bottom, "When posts engage",
+             f"Median engagement per post (log color scale); gray: fewer than {MIN_CELL_POSTS} posts")
+    ps.note(fig, "White cells have no posts. Engagement as of 29 November 2026. Descriptive only.")
+    return ps.save(fig, "posting_times")
+
+
+def timing_summary(posts, rng):
+    """Posts and median engagement by weekday and by the time blocks used as model controls."""
+    values = posts["total_engagement"]
+    weekday = posts["posted_at"].dt.day_name()
+    hour = posts["posted_at"].dt.hour
+    blocks = pd.Series(pd.NA, index=posts.index, dtype="object")
+    for name, (low, high) in TIME_BLOCKS.items():
+        blocks[(hour >= low) & (hour < high)] = name
+    return {
+        "weekday": {d: describe(values[weekday == d], rng) for d in WEEKDAYS},
+        "time_block": {b: describe(values[blocks == b], rng) for b in TIME_BLOCKS},
+        "posts_by_hour": {int(h): int(n) for h, n in hour.value_counts().sort_index().items()},
+    }
+
+
 def main():
     ps.apply()
     posts = load_clean()
@@ -260,8 +333,14 @@ def main():
     media = {k: describe(values[kind == k], rng) for k in MEDIA_ORDER}
     band = album_size(posts)
     albums = {k: describe(values[band == k], rng) for k in ALBUM_ORDER}
+    timing = timing_summary(posts, rng)
+    counts, cell_medians = timing_grid(posts)
     figures += [distribution_figure(posts, distribution), original_shared_figure(groups),
-                media_figure(media, albums)]
+                media_figure(media, albums), timing_figure(counts, cell_medians)]
+    top_cell = counts.stack().idxmax()
+    timing["busiest_cell"] = [top_cell[0], int(top_cell[1]), int(counts.stack().max())]
+    timing["cells_with_posts"] = int((counts > 0).to_numpy().sum())
+    timing[f"cells_with_{MIN_CELL_POSTS}_or_more_posts"] = int(cell_medians.notna().to_numpy().sum())
     summary = {
         "description": "Phase 2 exploration of all posts; written by src/explore.py.",
         "posts": len(posts),
@@ -279,6 +358,7 @@ def main():
         "original_vs_shared": groups,
         "media_type": media,
         "album_size": albums,
+        "timing": timing,
         "monthly": [{"month": f"{m:%Y-%m}", "posts": int(r["posts"]), "original": int(r["original"]),
                      "shared": int(r["shared"]), "median": float(r["median"]), "q1": float(r["q1"]),
                      "q3": float(r["q3"])} for m, r in table.iterrows()],
@@ -288,7 +368,8 @@ def main():
     print(f"Saved {SUMMARY.relative_to(ROOT).as_posix()}")
     for path in figures:
         print(f"Saved {path.relative_to(ROOT).as_posix()}")
-    for name, block in [("original/shared", groups), ("media", media), ("album", albums)]:
+    for name, block in [("original/shared", groups), ("media", media), ("album", albums),
+                        ("weekday", timing["weekday"]), ("time block", timing["time_block"])]:
         print(f"Median engagement by {name}:")
         for key, d in block.items():
             print(f"  {key}: {d['median']:.0f} (95% CI {d['median_95ci'][0]:.0f}-"
