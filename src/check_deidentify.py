@@ -4,7 +4,6 @@ Usage:
     python src/check_deidentify.py
 """
 
-import json
 import re
 import sys
 
@@ -109,9 +108,9 @@ def main():
                     f"{sum(keep_after.values()):,} mentions of {len(KEEP_TERMS)} terms unchanged"
                     if not changed else f"changed: {changed}"))
 
-    cuts = json.loads(deidentify.CUTS.read_text(encoding="utf-8"))["keep_chars"]
+    cuts = deidentify.manual_cuts(raw)
     lengths = clean.set_index("post_id")["caption_clean"].fillna("").str.len()
-    cut_ok = all(lengths[int(k)] <= v for k, v in cuts.items())
+    cut_ok = all(lengths[k] <= v for k, v in cuts.items())
     results.append(("Manual cuts applied", cut_ok, f"{len(cuts)} captions cut by hand"))
 
     passed = True

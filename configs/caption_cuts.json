@@ -1,15 +1,13 @@
 {
- "description": "Manual cuts for captions without Facebook's cut-off mark whose rendered text continues past the caption. Each value is the number of characters of the normalized caption body to keep. Found by reviewing every untruncated caption of a post with at least one comment (51 posts); posts with no comments cannot contain comment text.",
- "keep_chars": {
-  "23": 95,
-  "193": 139,
-  "281": 33,
-  "305": 135
- },
- "reasons": {
-  "23": "caption repeated, followed by the source page credit",
-  "193": "a comment follows the caption",
-  "281": "a comment follows the caption",
-  "305": "link preview text and a possible comment follow the caption"
+ "description": "Manual cuts for captions without Facebook's cut-off mark whose rendered text continues past the caption. keep_chars is the number of characters of the normalized caption body to keep; posted_at identifies the post, and the cleaning step stops if a post id no longer matches it. Found by reviewing every untruncated caption of a post with at least one comment; posts with no comments cannot contain comment text. Post ids refer to the re-collected raw file (revision 1); the first collection's ids were 23, 193, 281 and 305.",
+ "cuts": {
+  "23": {"posted_at": "2023-10-30 12:47", "keep_chars": 95,
+         "reason": "caption repeated, followed by the source page credit"},
+  "195": {"posted_at": "2024-04-02 15:32", "keep_chars": 139,
+          "reason": "a comment follows the caption"},
+  "283": {"posted_at": "2024-05-24 11:03", "keep_chars": 33,
+          "reason": "a comment follows the caption"},
+  "307": {"posted_at": "2024-06-10 09:01", "keep_chars": 135,
+          "reason": "link preview text and a possible comment follow the caption"}
  }
 }

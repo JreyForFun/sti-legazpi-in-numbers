@@ -16,7 +16,7 @@ import sys
 import pandas as pd
 
 import captions
-from data import PROCESSED, ROOT, load_raw
+from data import PROCESSED, ROOT, TIME_FORMAT, load_raw
 
 PRIVATE = ROOT / "data" / "private"
 NAME_WORDS = PRIVATE / "name_words.txt"
@@ -38,9 +38,21 @@ def read_word_list(path):
     return {line.strip().lower() for line in lines if line.strip() and not line.startswith("#")}
 
 
+def manual_cuts(posts):
+    """Manual cuts as {post_id: keep_chars}, after confirming each id still points at the post
+    recorded in the config (post ids change when the raw data is re-collected)."""
+    cuts = json.loads(CUTS.read_text(encoding="utf-8"))["cuts"]
+    times = posts.set_index("post_id")["posted_at"].dt.strftime(TIME_FORMAT)
+    wrong = [k for k, cut in cuts.items() if times.get(int(k)) != cut["posted_at"]]
+    if wrong:
+        raise ValueError(f"{CUTS.name}: post ids {wrong} do not match their recorded posting "
+                         "times; update the ids for the current raw file")
+    return {int(k): cut["keep_chars"] for k, cut in cuts.items()}
+
+
 def caption_bodies(posts):
     """Normalized caption bodies after structural and manual cuts, and their flags."""
-    cuts = {int(k): v for k, v in json.loads(CUTS.read_text(encoding="utf-8"))["keep_chars"].items()}
+    cuts = manual_cuts(posts)
     bodies, flags = [], []
     for post_id, raw in zip(posts["post_id"], posts["caption"].fillna("")):
         body, flag = captions.cut_structure(raw)
