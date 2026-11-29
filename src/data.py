@@ -15,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW_CSV = ROOT / "data" / "raw" / "sti_legazpi_fb_posts_2023-10_to_2026-11.csv"
+RAW_CSV = ROOT / "data" / "raw" / "sti_legazpi_fb_posts_2023-10_to_2026-11_v2.csv"
 MANIFEST = ROOT / "configs" / "raw_manifest.json"
 PROCESSED = ROOT / "data" / "processed"
 

@@ -1,9 +1,9 @@
 {
- "description": "Posts from the public Facebook page of STI College Legazpi, collected by automated in-browser extraction (page month filter, accessibility labels) on 2026-11-28 and 2026-11-29.",
- "file": "data/raw/sti_legazpi_fb_posts_2023-10_to_2026-11.csv",
- "sha256": "7b799cd50a4cab731354088ab6087e92993360df64949d7a9753e2bda885e77e",
- "size_bytes": 498850,
- "rows": 1469,
+ "description": "Posts from the public Facebook page of STI College Legazpi, collected by automated in-browser extraction (page month filter, accessibility labels). First collection 2026-11-28 and 2026-11-29; re-collected in full on 2026-11-29 after the first collection was found incomplete in six months.",
+ "file": "data/raw/sti_legazpi_fb_posts_2023-10_to_2026-11_v2.csv",
+ "sha256": "8d156c9543f75d392b03ad0ad929ca9186d8603b433b3038c9af72184dfcec36",
+ "size_bytes": 626446,
+ "rows": 1850,
  "columns": [
   "post_id",
   "posted_at",
@@ -22,5 +22,16 @@
  ],
  "first_posted_at": "2023-10-05 09:25",
  "last_posted_at": "2026-11-27 22:23",
- "engagement_snapshot": "2026-11-29"
+ "engagement_snapshot": "2026-11-29",
+ "previous_versions": [
+  {
+   "file": "data/raw/sti_legazpi_fb_posts_2023-10_to_2026-11.csv",
+   "sha256": "7b799cd50a4cab731354088ab6087e92993360df64949d7a9753e2bda885e77e",
+   "size_bytes": 498850,
+   "rows": 1469,
+   "first_posted_at": "2023-10-05 09:25",
+   "last_posted_at": "2026-11-27 22:23",
+   "replaced_because": "Incomplete collection: in six months (2025-02, 2025-05, 2025-06, 2025-07, 2026-06, 2026-07) the month listing stopped early because the collector compared the original dates of shared posts, not each post's own date, with the month boundary. Re-collected in full with the corrected rule; 381 posts added."
+  }
+ ]
 }

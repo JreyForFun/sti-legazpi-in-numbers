@@ -17,7 +17,7 @@ import pandas as pd
 
 from data import COLUMNS, COUNT_COLUMNS, MANIFEST, PAGE_NAME, RAW_CSV, SNAPSHOT, load_raw
 
-EXPECTED_ROWS = 1469
+EXPECTED_ROWS = 1850
 LATE_START_DAY = 10  # a month whose first collected post is this late may be incomplete
 FIRST_DAY, LAST_DAY = pd.Timestamp("2023-10-01"), SNAPSHOT + pd.Timedelta(days=1)
 
@@ -105,8 +105,9 @@ def quirks(posts):
         f"months without posts: {', '.join(empty_months) if empty_months else 'none'}",
         f"Posts in the last 14 days before the snapshot: {int(fresh.sum())}",
         f"Completeness: months whose first collected post is on day {LATE_START_DAY} or later: "
-        f"{len(late_start)} ({', '.join(late_start)}; "
-        f"{int(posts[months.astype(str).isin(late_start)].shape[0])} posts)",
+        f"{len(late_start)}" + (f" ({', '.join(late_start)}; "
+                                f"{int(months.astype(str).isin(late_start).sum())} posts)"
+                                if late_start else ""),
         f"Completeness: re-shares of the page's own posts: {len(self_shares)}; original found in "
         f"the data (within 2 minutes): {int(found.sum())}; not found: {int((~found).sum())}",
         f"Total engagement: median {posts['total_engagement'].median():.0f}, "
