@@ -3,37 +3,42 @@
 A record of the project, phase by phase: methods, results, decisions and revisions. Design
 decisions and open questions are collected in [questions.md](questions.md).
 
-**Status (2026-11-29):** Phase 1 complete.
+**Status (2026-11-29):** Phase 1 complete, revised once (Revision 1: re-collection of the raw
+data).
 
 ## Phase 1: setup, data checks and de-identification (2026-11-29)
 
+The numbers in this section describe the current data (after Revision 1). The values of the
+first collection are recorded under [Revision 1](#revision-1-re-collection-2026-11-29).
+
 ### Data
 
-The dataset contains 1,469 posts published by the public Facebook page of STI College Legazpi
-between 2023-10-05 and 2026-11-27. Posts were collected on 2026-11-28 and 2026-11-29 by
-automated extraction in a logged-in web browser, month by month using the page's date filter,
-reading post details from the page's accessibility labels. Reaction, comment and share counts are
-a single snapshot taken on 2026-11-29. The page did not post between July 2021 and October 2023.
+The dataset contains 1,850 posts published by the public Facebook page of STI College Legazpi
+between 2023-10-05 and 2026-11-27. Posts were collected by automated extraction in a logged-in
+web browser, month by month using the page's date filter, reading post details from the page's
+accessibility labels. A first collection on 2026-11-28 and 2026-11-29 was incomplete; the page was
+re-collected in full on 2026-11-29 (Revision 1). Reaction, comment and share counts are a single
+snapshot taken on 2026-11-29. The page did not post between July 2021 and October 2023.
 
-Each post has its posting time, day of week, whether it is a share of another page's post (and
-if so the source page and original posting time), reaction, comment and share counts, total
-engagement, an approximate photo count, a video flag, the caption up to Facebook's "See more"
-cut-off, and the names of the pages involved.
+Each post has its posting time, day of week, whether it is a share of another post (and if so the
+source page and original posting time), reaction, comment and share counts, total engagement, an
+approximate photo count, a video flag, the caption up to Facebook's "See more" cut-off, and the
+names of the pages involved.
 
 ### Work
 
 | Step | Output |
 |---|---|
 | Environment | Python 3.14.6, pinned `requirements.txt` and `requirements-lock.txt`; `src/check_setup.py` |
-| Data fingerprint | `configs/raw_manifest.json` (SHA-256, size, shape, date range), written once by `src/make_manifest.py` |
+| Data fingerprint | `configs/raw_manifest.json` (SHA-256, size, shape, date range, earlier versions), written by `src/make_manifest.py` |
 | Loader | `src/data.py`: verifies the SHA-256, then parses times, flags and counts; empty cells become missing values |
-| Integrity checks | `src/check_raw.py`: ten PASS/FAIL rules plus a count of data quirks |
+| Integrity checks | `src/check_raw.py`: ten PASS/FAIL rules plus a count of data quirks and two completeness measures |
 | De-identification | `src/deidentify.py` -> `data/processed/posts_clean.csv`; `src/check_deidentify.py`; `src/review_sample.py` |
 | Time split | `src/split.py` -> `configs/split.json`; `src/check_split.py` |
 
 ### Results
 
-All integrity rules pass: 1,469 rows with unique ids; posting times within the collection
+All integrity rules pass: 1,850 rows with unique ids; posting times within the collection
 window; total engagement equals the sum of reactions, comments and shares in every row; the
 recorded day of week matches every posting date; no negative counts; and the loader rejects a
 modified copy of the file.
@@ -42,48 +47,63 @@ Data quirks to be handled in cleaning:
 
 | Quirk | Count | Interpretation |
 |---|---:|---|
-| Shared posts without a source page | 28 of 388 | Only the page itself is listed and the original is weeks to months older: probably re-shares of the page's own posts |
-| Shared posts without an original time | 14 | Missing in the extraction |
+| Shared posts without a source page | 62 of 481 | Re-shares of the page's own posts: only the page is listed, and the original is 24 days older on median |
+| Shared posts without an original time | 12 | Missing in the extraction |
 | Source page names ending in ", view story" | 26 | Link text captured with the page name |
-| Photo count of exactly 81 | 16 | Unrelated posts across three years; likely a labeling artifact of large albums |
-| Photo count of 50 or more | 74 | Large albums; counts approximate |
-| Posts sharing a caption with another post | 125 (36 groups) | Mostly recurring caption templates on original posts |
+| Photo count of exactly 81 | 17 | Unrelated posts across three years; likely a labeling artifact of large albums |
+| Photo count of 50 or more | 77 | Large albums; counts approximate |
+| Posts sharing a caption with another post | 185 (56 groups) | Mostly recurring caption templates on original posts (78%) |
 | Empty caption; empty page name | 1; 1 | — |
-| Zero engagement | 19 | — |
+| Zero engagement | 24 | — |
 
-Total engagement is strongly right-skewed (median 34, mean 83, maximum 9,645), which supports
+Total engagement is strongly right-skewed (median 31, mean 82, maximum 9,645), which supports
 modeling log(1 + total engagement).
+
+**Completeness.** Two measures in `src/check_raw.py` test whether whole stretches of a month are
+missing, which the first collection showed (Revision 1). Every month's first collected post now
+falls on day 1 to 6. Of 62 re-shares of the page's own posts, 59 have their original in the data
+(within two minutes); the three missing originals are dated 13 and 14 September 2025 and may
+have been deleted. Posts per month range from 9 to 99.
 
 ### De-identification
 
 Captions were read from the page's rendered text, so the raw caption field mixes the caption with
-other text. In a review of 45 random captions and a count over all 1,469, the main issue was the
-text after Facebook's "See more" mark: all 887 captions with the mark continue after it, with the
-page category label, link previews, video player times, a repeat of the caption in shared posts,
-and comments with their authors' names. Captions also contained names of students, faculty and
-alumni, styled Unicode letters (1,006 captions) and obfuscation characters (22 captions).
+other text. A review of random captions and counts over all posts showed that after Facebook's
+cut-off mark ("…") the text continues with the page category label, link previews, video player
+times, a repeat of the caption in shared posts, and comments with their authors' names. Captions
+also contained names of students, faculty and alumni, styled Unicode letters (1,287 captions)
+and obfuscation characters (27 captions).
+
+The collection tool writes "…" where Facebook cut the caption. In 585 captions the mark ends the
+text, with nothing after it. These captions match the captions with text after the mark in
+length (median 95 and 87 characters, 90th percentile 168 for both) and in how often they end in
+the middle of a word (24% and 26%), and differ from captions without a mark (median 220
+characters; 41% end with a sentence mark). Every caption with a mark is therefore counted as
+truncated (1,711 captions).
 
 The de-identification procedure, its evaluation and the data release policy are described in
 [ethics.md](ethics.md). In summary:
 
 | Step | Result |
 |---|---|
-| Cut at the "See more" mark and other non-caption markers | 887 captions truncated; 49 marked unavailable; 39 page updates (status, profile or cover photo) with no caption |
-| Manual cuts of untruncated captions with comment text | 4 of the 51 untruncated captions of posts with comments |
-| Name candidates reviewed | 1,178 distinct candidate words; 174 classified as personal names after the review |
-| Names masked | 122 in 100 captions; personal page names in 15 source page entries |
-| Manual review of 100 random cleaned captions | 1 caption with a remaining name (1.0%, 95% CI 0.2–5.4%); 4 with a masked non-name (4.0%, 1.6–9.8%) |
+| Cut at the cut-off mark and other non-caption markers | 1,711 captions truncated; 60 marked unavailable; 43 page updates (status, profile or cover photo) with no caption |
+| Manual cuts of captions with comment text but no marker | 4 cuts, after reading every caption of a post with comments that does not continue after a mark (70 captions) |
+| Name candidates reviewed | 1,424 distinct candidate words; 216 classified as personal names |
+| Names masked | 149 in 125 captions; personal page names in 18 source page entries |
+| Manual review of 100 random cleaned captions | No remaining name (0 of 100, 95% CI 0.0–3.7%); no masked non-name (0 of 100, 0.0–3.7%) |
 
 `src/check_deidentify.py` verifies that the cleaning rules give the expected result on
 constructed examples, that no non-caption marker, styled letter or reviewed name word remains,
 that every candidate was reviewed, that place and school names are not masked, and that post
 counts and engagement are unchanged.
 
-Two implementation details affected the result. NFKC normalization turns the "See more" mark
-into three periods, which authors also type, so the cut is made before normalization; the first
+Three implementation details affected the result. NFKC normalization turns the cut-off mark into
+three periods, which authors also type, so the cut is made before normalization; the first
 version normalized first and found no truncated captions. A rule masking any upper-case
 "SURNAME, GIVEN NAME" pattern masked capitalized headlines such as "HELLO, MONDAY, AGAIN!", and
-was replaced by adding such patterns to the reviewed candidates.
+was replaced by adding such patterns to the reviewed candidates. Single upper-case words were not
+candidates until Revision 1, which left surnames after an initial unmasked (for example
+"[NAME] P. SURNAME"); they are now reviewed like the other candidates.
 
 ### Time split
 
@@ -102,7 +122,7 @@ Two rules were fixed before the engagement of recent posts was examined (`src/sp
 | Age band | Posts | Median total engagement (95% CI) | Ratio to reference |
 |---|---:|---|---:|
 | 14–60 days (reference) | 119 | 15 (10–21) | — |
-| 0–6 days | 19 | 14 (6–34) | 0.93 |
+| 0–6 days | 19 | 15 (6–34) | 1.00 |
 | 7–13 days | 11 | 18 (8–64) | 1.20 |
 
 Neither band falls below the limit, so no post is excluded. The bands are small, and the
@@ -111,28 +131,63 @@ excluding posts under 7 days is planned for the test evaluation (Phase 4).
 
 | Set | Posts | Period | Median total engagement |
 |---|---:|---|---:|
-| Training | 1,195 | 2023-10-05 to 2026-06-30 | 37 |
-| Test | 274 (18.7%) | 2026-07-29 to 2026-11-27 | 19 |
+| Training | 1,516 | 2023-10-05 to 2026-06-30 | 36 |
+| Test | 334 (18.1%) | 2026-07-01 to 2026-11-27 | 18 |
 
-No posts were collected between 2026-06-30 and 2026-07-29. This gap is probably an artifact of
-the collection rather than a pause in posting (see Completeness below). Median engagement in the test period is
-about half that of the training period, so the test set measures prediction under a shift in
-engagement level; models must account for time trends rather than learn the average level of
-the training period. Cross-validation on the training posts uses an expanding-window time
-series split with five folds (`configs/split.json`). `src/check_split.py` verifies the split.
+Median engagement in the test period is half that of the training period, so the test set
+measures prediction under a shift in engagement level; models must account for time trends
+rather than learn the average level of the training period. Cross-validation on the training
+posts uses an expanding-window time series split with five folds (`configs/split.json`).
+`src/check_split.py` verifies the split.
 
-### Completeness
+### Revision 1: re-collection (2026-11-29)
 
-A review of the project before Phase 2 found that the collection is incomplete for several
-months. Facebook lists a month's posts newest first, and in six months the first collected post
-falls late in the month: February 2025 (from the 17th), May 2025 (28th), June 2025 (26th),
-July 2025 (28th), June 2026 (17th) and July 2026 (29th), 105 posts in total. Re-shares of the
-page's own posts confirm that posts existed in these gaps: of 28 such re-shares, 15 have their
-original in the data (within two minutes) and 13 do not, and 9 of the 13 missing originals fall
-in the six months listed (the others in August and September 2025). The pattern is consistent
-with collection stopping before reaching the beginning of these months. Both measures are
-reported by `src/check_raw.py`.
+**Problem.** A review of the project before Phase 2 found the first collection incomplete. In six
+months the first collected post fell late in the month: February 2025 (from the 17th), May 2025
+(28th), June 2025 (26th), July 2025 (28th), June 2026 (17th) and July 2026 (29th), 105 posts in
+total. Re-shares of the page's own posts confirmed the gaps: 13 of 28 originals were missing, 9 of
+them in these months. The collection tool stopped scrolling through a month when it read a date
+from the previous month, but it also read the original dates shown inside shared posts, so a
+shared post of an older post ended the month early.
 
-Until these months are re-collected, monthly post counts in them are underestimates, and the
-time split (fixed on the current data) places an incomplete July 2026 at the start of the test
-period.
+**Fix.** The tool was corrected to use only each post's own date, and the page was re-collected in
+full on 2026-11-29. The new raw file has 1,850 posts. It contains all 1,469 posts of the first
+collection (matched by posting time; post ids were renumbered) and 381 new posts, 335 of them in
+the six months listed (July 2025 alone went from 9 to 99 posts). Engagement counts of the common
+posts differ in 6 posts, by at most 2, so the snapshot date is unchanged. The first file is kept
+unchanged, and its SHA-256 and the reason for the replacement are recorded in
+`configs/raw_manifest.json`.
+
+**Consequences.**
+
+| Item | First collection | Re-collection |
+|---|---:|---:|
+| Posts | 1,469 | 1,850 |
+| Months with a late first post | 6 | 0 |
+| Re-shared own posts with original found | 15 of 28 | 59 of 62 |
+| Captions counted as truncated | 887 | 1,711 |
+| Distinct name candidates; names among them | 1,178; 174 | 1,424; 216 |
+| Names masked | 122 in 100 captions | 149 in 125 captions |
+| Manual review: remaining names; masked non-names | 1 of 100; 4 of 100 | 0 of 100; 0 of 100 |
+| Training posts; test posts (test start) | 1,195; 274 (2026-07-29) | 1,516; 334 (2026-07-01) |
+| Median engagement, training; test | 37; 19 | 36; 18 |
+
+The revised cleaning made four further changes:
+
+- **Truncation.** The first collection dropped the cut-off mark from 454 captions that the
+  re-collection shows as ending in a bare "…", so its truncation count (887) was too low.
+- **Manual cuts.** The four cuts are now tied to each post's posting time, and the cleaning stops
+  if a post id no longer points at the same post. Their ids changed with the renumbering.
+- **Name candidates.** The candidate search now includes single upper-case words. This added 123
+  candidates, 5 of them names in four captions that had been left fully or partly unmasked
+  (for example a surname after a masked first name and initial). Three words reviewed as
+  non-names in the first review were first names or surnames in every use and were moved to the
+  name list. The first manual review (1 remaining name in 100) did not detect
+  these cases.
+- **Review record.** Each manual review is tied to the SHA-256 of the raw file it was made on
+  (`configs/deid_review.json`); the first review is kept as a record.
+
+The time split was re-derived with the same rules (`src/split.py --force`, which records the
+replaced split and the reason in `configs/split.json`). The test set had not been used, and the
+rule chose the same test start (2026-07-01); the first test post is now 2026-07-01 instead of
+2026-07-29, because July 2026 is complete.

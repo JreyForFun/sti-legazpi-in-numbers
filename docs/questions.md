@@ -8,15 +8,16 @@ Status: **Answered**, **Partly answered**, or **Open (phase)**.
 
 ## Data
 
-**Q1. Is the raw file complete and internally consistent?** *Answered.*
+**Q1. Is the raw file internally consistent?** *Answered.*
 Yes, for every rule that can be checked from the file itself: unique ids, dates in range,
-engagement sums, weekdays and value types all pass.
+engagement sums, weekdays and value types all pass. Completeness is a separate question (Q13).
 Evidence: `src/check_raw.py`.
 
 **Q2. How is it ensured that every analysis uses the same raw file?** *Answered.*
 Its SHA-256 is stored in `configs/raw_manifest.json`, and the loader refuses any file that does
-not match. The manifest is written once and is not overwritten without `--force`.
-Evidence: `src/data.py`, `src/check_raw.py` (changed-file test).
+not match. The manifest is not overwritten without `--force` and a stated reason; replaced
+versions stay on record in the manifest.
+Evidence: `src/data.py`, `src/make_manifest.py`, `src/check_raw.py` (changed-file test).
 
 **Q3. Which data are explored, and which are held out?** *Answered.*
 Exploration and the association analyses (RQ1, category engagement in RQ3) use all posts. For
@@ -28,53 +29,69 @@ all posts, the paper states this explicitly.
 Philippine time (UTC+8): the collecting browser was set to Philippine time, and Facebook displays
 times in the browser's time zone.
 
-**Q5. Are the 28 shared posts without a source page re-shares of the page's own posts?**
+**Q5. Are the shared posts without a source page re-shares of the page's own posts?**
 *Answered.*
-Yes: they list only STI College Legazpi, their originals are 22 days older on median, and 15 of
-the 28 originals are posts in the data (within two minutes). The other 13 originals are missing
-from the data, which revealed incomplete months (Q13).
+Yes: the 62 such posts list only STI College Legazpi, their originals are 24 days older on
+median, and 59 of the 62 originals are posts in the data (within two minutes). In the first
+collection, 13 of 28 originals were missing, which revealed incomplete months (Q13).
 
 **Q6. Are photo counts reliable enough to use as a feature?** *Partly answered.*
-Approximate by design; 16 unrelated posts show exactly 81 photos, a likely artifact. A coarse
+Approximate by design; 17 unrelated posts show exactly 81 photos, a likely artifact. A coarse
 version (none, few, many) may be more robust than the raw count. To be decided in Phase 3.
 
 **Q7. Do the newest posts have complete engagement?** *Partly answered.*
-Under the rule fixed in advance, yes: posts aged 0–6 and 7–13 days have medians at 93% and 120%
+Under the rule fixed in advance, yes: posts aged 0–6 and 7–13 days have medians at 100% and 120%
 of posts aged 14–60 days, so none is excluded. With 19 and 11 posts, the comparison cannot rule
 out a modest shortfall; a sensitivity analysis without posts under 7 days is planned (Phase 4).
 Evidence: `src/split.py`, `configs/split.json`.
 
 **Q12. Is the test period comparable to the training period?** *Partly answered.*
-Not in engagement level: the median is 19 in the test period and 37 in training. The test set
+Not in engagement level: the median is 18 in the test period and 36 in training. The test set
 therefore measures prediction under a shift, and time trends must be modeled (Phases 2–4).
 
-**Q13. Is the collection complete?** *Open (re-collection).*
-No. In six months the first collected post falls late in the month (February, May, June and July
-2025; June and July 2026; 105 posts), and 13 of 28 re-shared own posts are missing, 9 of them in
-those months. The likely cause is collection stopping before the beginning of the month, since
-posts are listed newest first. Evidence: `src/check_raw.py` (completeness notes).
+**Q13. Is the collection complete?** *Answered (after Revision 1).*
+The first collection was not: in six months the first collected post fell late in the month
+(105 posts), and 13 of 28 re-shared own posts were missing. The collection tool ended a month
+when it read an older date, including the original dates shown inside shared posts. After the
+tool was corrected and the page re-collected (1,850 posts, 381 added), every month starts on day
+1 to 6 and 59 of 62 re-shared originals are in the data; the three missing originals (13–14
+September 2025) may have been deleted. Evidence: `src/check_raw.py` (completeness notes),
+[report.md](report.md) (Revision 1).
 
 **Q14. What text clean-up is still needed for features?** *Open (Phase 3).*
-Letter-spaced headings ("A D V I S O R Y", 3 captions), links (26 captions, to replace by a
-token), captions repeated within the text of shared posts, re-shares of own posts (28), and the
-photo-count artifact (Q6).
+Letter-spaced headings ("A D V I S O R Y", 4 captions), links (38 captions, to replace by a
+token), captions repeated within the text of shared posts, re-shares of own posts (62), the
+photo-count artifact (Q6), and one caption with leftover interface text from a page suggestion
+("· Follow"). Caption length is limited by Facebook's cut-off in 1,711 captions, so a length
+feature measures the visible caption only.
+
+**Q15. Does the collection tool's "…" mean that Facebook truncated the caption?** *Answered.*
+Yes. Captions ending in a bare "…" match truncated captions in length and in how often they end
+mid-word, and differ from captions without a mark, so every caption with a mark counts as
+truncated (1,711). The first collection dropped the mark from 454 of these captions.
+Evidence: [report.md](report.md) (De-identification).
 
 ## Privacy
 
 **Q8. Does the caption field contain text other than the caption?** *Answered.*
-Yes. After Facebook's "See more" mark, the extraction captured page labels, link previews, video
-player times, caption repeats and comments with their authors' names. All text after the mark is
-removed, plus four manual cuts. Evidence: [ethics.md](ethics.md), `src/check_deidentify.py`.
+Yes. After Facebook's cut-off mark ("…"), the extraction captured page labels, link previews,
+video player times, caption repeats and comments with their authors' names. All text after the
+mark is removed, plus four manual cuts. Evidence: [ethics.md](ethics.md),
+`src/check_deidentify.py`.
 
 **Q9. Why cut by structure instead of detecting comments?** *Answered.*
 A name or comment detector misses some cases, especially in mixed English and Filipino text.
 Cutting at the mark removes every comment regardless of its wording. Only posts with comments
-can contain comment text, which limited the manual review to 51 untruncated captions.
+can contain comment text, which limited the manual reading to the 70 captions of posts with
+comments that do not continue after a mark.
 
 **Q10. How complete is the name masking?** *Answered.*
-In 100 random cleaned captions, 1 still contained a name (1.0%, 95% CI 0.2–5.4%) and 4 had a
-non-name masked (4.0%, 1.6–9.8%), before the corrections made after the review. Because masking
-cannot be guaranteed complete, no caption text is released.
+In 100 random cleaned captions of the current data, none still contained a name and none had a
+non-name masked (0 of 100 each; 95% CI 0.0–3.7%). Only 7 of the 100 contained a masked name, so
+the sample mainly shows that captions without names stay clean; a scan of every capitalized word
+next to a mask, across all captions, covers partial masks. The first review (1 name and 4
+over-masks in 100, first collection) missed a gap in the candidate search that Revision 1 fixed.
+Because masking cannot be guaranteed complete, no caption text is released.
 Evidence: `src/review_sample.py --summary`, `configs/deid_review.json`.
 
 **Q11. Does masking affect the text analysis (RQ3)?** *Open (Phase 5).*

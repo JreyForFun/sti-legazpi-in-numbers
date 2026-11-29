@@ -26,18 +26,21 @@ Engagement counts are aggregates and contain no information about individual use
 `src/deidentify.py` produces `data/processed/posts_clean.csv`, the only table used for analysis
 after Phase 1:
 
-1. **Removal of non-caption text.** Each caption is cut at Facebook's "See more" mark ("…"), and
+1. **Removal of non-caption text.** Each caption is cut at Facebook's cut-off mark ("…"), and
    at markers that start a link preview, a video player, a reel audio credit or an unavailable
    notice. Four captions without such a marker that still continued into a comment were cut by
-   hand (`configs/caption_cuts.json`); captions of posts with no comments cannot contain comment
-   text, so only the 51 untruncated captions of posts with comments needed this review.
+   hand (`configs/caption_cuts.json`, tied to each post's posting time); captions of posts with
+   no comments cannot contain comment text, so only the 70 captions of posts with comments that
+   do not continue after a mark needed this reading.
 2. **Normalization.** Styled Unicode letters are converted to plain letters (NFKC), and
    obfuscation characters inserted by Facebook are removed.
 3. **Name masking.** Personal names are replaced by `[NAME]`, using (a) a title followed by a
    capitalized name ("Sir", "Ms.", "Engr.", "Ginoo"...), with the title kept, and (b) runs of name
-   words from a reviewed list. Candidate words are capitalized words that never appear in lower
-   case in the captions; every candidate was reviewed by hand as a name or a non-name. The run
-   stops if any candidate is unreviewed. The same masking is applied to source page names.
+   words from a reviewed list. Candidate words are capitalized or upper-case words that never
+   appear in lower case in the captions; every candidate (1,424 distinct words) was reviewed by
+   hand as a name or a non-name. The run stops if any candidate is unreviewed. The same masking
+   is applied to source page names. Living public figures are masked like private individuals;
+   historical figures and the names of organizations, places and business pages are kept.
 4. **Raw captions are dropped** from the processed table.
 
 The word lists contain personal names and are kept private (`data/private/`, not in the
@@ -50,14 +53,21 @@ A manual review of 100 randomly sampled cleaned captions (`src/review_sample.py`
 
 | Outcome | Captions | Share (95% Wilson interval) |
 |---|---:|---|
-| A personal name remained | 1 | 1.0% (0.2–5.4%) |
-| A non-name was masked | 4 | 4.0% (1.6–9.8%) |
+| A personal name remained | 0 | 0.0% (0.0–3.7%) |
+| A non-name was masked | 0 | 0.0% (0.0–3.7%) |
 
-The remaining name and three of the four over-masks were corrected in the word lists after the
-review; the rates describe the method before these corrections. The masking errs towards
-over-masking: a masked place or campus name costs little for the analysis, whereas a missed name
-is a privacy risk. Masking cannot be guaranteed complete, which is why no caption text is
-released.
+Only 7 of the 100 captions contained a masked name, so the review mainly shows that captions
+without names stay clean. Partial masks were checked separately by listing every capitalized
+word next to a mask across all captions; the remaining cases are kept titles ("Sir [NAME]"),
+public figures, initials at the cut-off, and over-masks of saints and schools named after
+people.
+
+An earlier review, on the first collection, found 1 remaining name and 4 masked non-names in
+100 captions. It did not detect that single upper-case words were never name candidates, which
+left some surnames unmasked; this was found and fixed when the data were re-collected (see the
+[technical report](report.md), Revision 1). The masking errs towards over-masking: a masked place
+or campus name costs little for the analysis, whereas a missed name is a privacy risk. Masking
+cannot be guaranteed complete, which is why no caption text is released.
 
 ## Data availability
 

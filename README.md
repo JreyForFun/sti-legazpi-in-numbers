@@ -1,12 +1,13 @@
 # STI Legazpi in Numbers
 
-What drives engagement on a college Facebook page? This project studies 1,469 public posts
+What drives engagement on a college Facebook page? This project studies 1,850 public posts
 published by the Facebook page of STI College Legazpi between October 2023 and November 2026. It
 examines which post features are associated with higher engagement, how well engagement can be
 predicted from information available at posting time, and whether post categories can be
 classified automatically from captions.
 
-**Status:** in progress (Phase 1 complete: setup, data checks, de-identification and time split).
+**Status:** in progress (Phase 1 complete: setup, data checks, de-identification and time split;
+revised once after the data were re-collected, see [docs/report.md](docs/report.md)).
 
 ## Research questions
 
@@ -22,7 +23,9 @@ classified automatically from captions.
 The raw post data include captions, which may contain names of private individuals. Raw data are
 not stored in this repository. Captions are cut to the caption text (removing captured comments)
 and personal names are masked before analysis; see [docs/ethics.md](docs/ethics.md). Only
-derived, non-textual features will be released.
+derived, non-textual features will be released. The scripts in Phase 1 need the raw data and
+the private name lists, which are not public; the configs, checks and documents show what they
+do and what they found.
 
 ## Setup
 
@@ -50,11 +53,11 @@ venv/bin/python -m pip install -r requirements.txt
 
 | Command | What it does |
 |---|---|
-| `venv\Scripts\python src\make_manifest.py` | Records the raw file's SHA-256, shape and date range (run once) |
+| `venv\Scripts\python src\make_manifest.py` | Records the raw file's SHA-256, shape and date range; replacing it needs `--force --reason` |
 | `venv\Scripts\python src\deidentify.py` | Cleans captions and masks personal names, writing `data/processed/posts_clean.csv` (needs the private word lists) |
 | `venv\Scripts\python src\deidentify.py --candidates` | Lists name candidates not yet reviewed |
-| `venv\Scripts\python src\review_sample.py` | Draws the 100 captions for the manual review; `--summary` prints the review result |
-| `venv\Scripts\python src\split.py` | Applies the freshness rule and freezes the time-based test split in `configs/split.json` (run once) |
+| `venv\Scripts\python src\review_sample.py` | Draws the 100 captions for the manual review; `--summary` prints the recorded reviews |
+| `venv\Scripts\python src\split.py` | Applies the freshness rule and freezes the time-based test split in `configs/split.json`; re-making it needs `--force --reason` |
 
 ## Checks (each prints PASS or FAIL)
 
