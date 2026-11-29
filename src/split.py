@@ -11,12 +11,15 @@ Both rules were fixed before the engagement of recent posts was examined:
   the test share closest to 20%. It is used once, for the final evaluation of the prediction
   model (RQ2); exploration and the association analyses use all posts.
 
-The split is written once; later runs refuse to overwrite it unless --force is given.
+The split is written once; later runs refuse to overwrite it unless --force is given with a
+reason. The replaced split's summary is kept under "previous_versions".
 
 Usage:
-    python src/split.py [--force]
+    python src/split.py
+    python src/split.py --force --reason "why the split was re-made"
 """
 
+import argparse
 import json
 import sys
 
@@ -74,10 +77,32 @@ def choose_cutoff(model_posts):
     return starts[best]
 
 
+SUMMARY_FIELDS = ["raw_sha256", "freshness", "test_start", "counts", "train_period", "test_period"]
+
+
+def previous_versions(reason):
+    """Earlier splits, plus a summary of the one being replaced."""
+    old = json.loads(SPLIT_FILE.read_text(encoding="utf-8"))
+    summary = {k: old[k] for k in SUMMARY_FIELDS}
+    summary["freshness"] = {"min_age_days": old["freshness"]["min_age_days"]}
+    return old.get("previous_versions", []) + [{**summary, "replaced_because": reason}]
+
+
 def main():
-    if SPLIT_FILE.exists() and "--force" not in sys.argv:
-        print(f"{SPLIT_FILE.name} already exists; the split is frozen. Use --force to rewrite it.")
-        sys.exit(1)
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--force", action="store_true", help="replace the frozen split")
+    parser.add_argument("--reason", help="why the split was re-made (required with --force)")
+    args = parser.parse_args()
+    previous = []
+    if SPLIT_FILE.exists():
+        if not args.force:
+            print(f"{SPLIT_FILE.name} already exists; the split is frozen. "
+                  "Use --force --reason \"...\" to rewrite it.")
+            sys.exit(1)
+        if not args.reason:
+            print("--force requires --reason, recorded with the replaced split.")
+            sys.exit(1)
+        previous = previous_versions(args.reason)
 
     posts = load_clean()
     fresh = freshness(posts)
@@ -108,6 +133,7 @@ def main():
         "cross_validation": {"method": "expanding-window time series split on the training posts",
                              "splits": CV_SPLITS},
         "test_ids": [int(i) for i in test["post_id"]],
+        "previous_versions": previous,
     }
     SPLIT_FILE.write_text(json.dumps(split, indent=1) + "\n", encoding="utf-8")
 
