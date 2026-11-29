@@ -23,6 +23,32 @@ The raw post data include captions, which may contain names of private individua
 not stored in this repository. Captions are de-identified by a script before analysis, and only
 de-identified data or derived features will be released.
 
+## Setup
+
+Requires Python 3.14 (the version used for development).
+
+Windows (PowerShell):
+
+```powershell
+python -m venv venv
+venv\Scripts\python -m pip install -r requirements.txt
+```
+
+macOS / Linux:
+
+```bash
+python3 -m venv venv
+venv/bin/python -m pip install -r requirements.txt
+```
+
+`requirements-lock.txt` lists every installed package version on the development computer (Windows).
+
+## Checks (each prints PASS or FAIL)
+
+| Command | What it checks |
+|---|---|
+| `venv\Scripts\python src\check_setup.py` | Python version, pinned packages, a test regression and a test figure |
+
 ## Folders
 
 | Folder | Contents |
