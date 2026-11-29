@@ -25,6 +25,11 @@ the prediction task (RQ2), the newest posts are held out by a time cutoff and us
 final evaluation; model choices are made on the earlier posts only. Because exploration covers
 all posts, the paper states this explicitly.
 
+**Q16. Which RQ1 results count as confirmatory?** *Answered.*
+Only the five hypotheses fixed before exploration (H1–H5 in [hypotheses.md](hypotheses.md)),
+tested in one regression with Holm correction. Everything else, including the time trend
+(already seen before the hypotheses were written), video, days and times, is exploratory.
+
 **Q4. In which time zone are the posting times?** *Answered.*
 Philippine time (UTC+8): the collecting browser was set to Philippine time, and Facebook displays
 times in the browser's time zone.

@@ -1,7 +1,8 @@
 # Technical report
 
 A record of the project, phase by phase: methods, results, decisions and revisions. Design
-decisions and open questions are collected in [questions.md](questions.md).
+decisions and open questions are collected in [questions.md](questions.md). The RQ1 hypotheses and
+analysis plan were fixed before exploration in [hypotheses.md](hypotheses.md) (2026-11-30).
 
 **Status (2026-11-29):** Phase 1 complete, revised once (Revision 1: re-collection of the raw
 data).
