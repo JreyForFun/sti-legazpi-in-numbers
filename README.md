@@ -43,11 +43,20 @@ venv/bin/python -m pip install -r requirements.txt
 
 `requirements-lock.txt` lists every installed package version on the development computer (Windows).
 
+## Reproducing the results
+
+### Phase 1: data checks
+
+| Command | What it does |
+|---|---|
+| `venv\Scripts\python src\make_manifest.py` | Records the raw file's SHA-256, shape and date range (run once) |
+
 ## Checks (each prints PASS or FAIL)
 
 | Command | What it checks |
 |---|---|
 | `venv\Scripts\python src\check_setup.py` | Python version, pinned packages, a test regression and a test figure |
+| `venv\Scripts\python src\check_raw.py` | The raw data: fingerprint, row count, ids, dates, engagement sums, weekdays; lists data quirks |
 
 ## Folders
 

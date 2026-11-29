@@ -1,0 +1,40 @@
+# Design decisions and open questions
+
+The questions behind each design choice, with the answer and the supporting evidence. Open
+questions name the phase expected to answer them. The full record is in the
+[technical report](report.md).
+
+Status: **Answered**, **Partly answered**, or **Open (phase)**.
+
+## Data
+
+**Q1. Is the raw file complete and internally consistent?** *Answered.*
+Yes, for every rule that can be checked from the file itself: unique ids, dates in range,
+engagement sums, weekdays and value types all pass.
+Evidence: `src/check_raw.py`.
+
+**Q2. How is it ensured that every analysis uses the same raw file?** *Answered.*
+Its SHA-256 is stored in `configs/raw_manifest.json`, and the loader refuses any file that does
+not match. The manifest is written once and is not overwritten without `--force`.
+Evidence: `src/data.py`, `src/check_raw.py` (changed-file test).
+
+**Q3. Which data are explored, and which are held out?** *Answered.*
+Exploration and the association analyses (RQ1, category engagement in RQ3) use all posts. For
+the prediction task (RQ2), the newest posts are held out by a time cutoff and used once for the
+final evaluation; model choices are made on the earlier posts only. Because exploration covers
+all posts, the paper states this explicitly.
+
+**Q4. In which time zone are the posting times?** *Open (Phase 1).*
+Times are as displayed by Facebook in the collecting browser.
+
+**Q5. Are the 28 shared posts without a source page re-shares of the page's own posts?**
+*Open (Phase 1, cleaning).*
+They list only STI College Legazpi and have original times weeks to months earlier.
+
+**Q6. Are photo counts reliable enough to use as a feature?** *Partly answered.*
+Approximate by design; 16 unrelated posts show exactly 81 photos, a likely artifact. A coarse
+version (none, few, many) may be more robust than the raw count. To be decided in Phase 3.
+
+**Q7. Do the newest posts have complete engagement?** *Open (Phase 1, time split).*
+30 posts were published in the 14 days before the snapshot and may still have been collecting
+engagement.

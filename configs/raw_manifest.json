@@ -1,0 +1,26 @@
+{
+ "description": "Posts from the public Facebook page of STI College Legazpi, collected by automated in-browser extraction (page month filter, accessibility labels) on 2026-11-28 and 2026-11-29.",
+ "file": "data/raw/sti_legazpi_fb_posts_2023-10_to_2026-11.csv",
+ "sha256": "7b799cd50a4cab731354088ab6087e92993360df64949d7a9753e2bda885e77e",
+ "size_bytes": 498850,
+ "rows": 1469,
+ "columns": [
+  "post_id",
+  "posted_at",
+  "day_of_week",
+  "is_shared",
+  "shared_from",
+  "original_posted_at",
+  "reactions",
+  "comments",
+  "shares",
+  "total_engagement",
+  "photo_count",
+  "has_video",
+  "caption",
+  "all_page_names"
+ ],
+ "first_posted_at": "2023-10-05 09:25",
+ "last_posted_at": "2026-11-27 22:23",
+ "engagement_snapshot": "2026-11-29"
+}
