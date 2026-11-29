@@ -4,8 +4,8 @@ A record of the project, phase by phase: methods, results, decisions and revisio
 decisions and open questions are collected in [questions.md](questions.md). The RQ1 hypotheses and
 analysis plan were fixed before exploration in [hypotheses.md](hypotheses.md) (2026-11-30).
 
-**Status (2026-11-29):** Phase 1 complete, revised once (Revision 1: re-collection of the raw
-data).
+**Status (2026-11-30):** Phase 1 complete, revised once (Revision 1: re-collection of the raw
+data). Phase 2 in progress.
 
 ## Phase 1: setup, data checks and de-identification (2026-11-29)
 
@@ -192,3 +192,13 @@ The time split was re-derived with the same rules (`src/split.py --force`, which
 replaced split and the reason in `configs/split.json`). The test set had not been used, and the
 rule chose the same test start (2026-07-01); the first test post is now 2026-07-01 instead of
 2026-07-29, because July 2026 is complete.
+
+## Phase 2: exploration (2026-11-30, in progress)
+
+### Decisions after the hypotheses were fixed
+
+**Academic calendar (2026-11-30).** The institution's academic calendars could not be obtained;
+the calendar changes every year. Under the rule stated in [hypotheses.md](hypotheses.md), H5
+(class periods versus breaks) therefore becomes exploratory, the Holm correction covers H1–H4,
+and class periods will be inferred from the page's own posts in Phase 3. This follows the
+pre-specified plan and is not a deviation from it.

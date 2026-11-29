@@ -26,9 +26,11 @@ final evaluation; model choices are made on the earlier posts only. Because expl
 all posts, the paper states this explicitly.
 
 **Q16. Which RQ1 results count as confirmatory?** *Answered.*
-Only the five hypotheses fixed before exploration (H1–H5 in [hypotheses.md](hypotheses.md)),
-tested in one regression with Holm correction. Everything else, including the time trend
-(already seen before the hypotheses were written), video, days and times, is exploratory.
+The hypotheses fixed before exploration ([hypotheses.md](hypotheses.md)), tested in one
+regression with Holm correction. Because the academic calendars could not be obtained, H5
+(class periods) is exploratory under the pre-specified rule, so the confirmatory set is H1–H4.
+Everything else, including the time trend (already seen before the hypotheses were written),
+video, days and times, is exploratory.
 
 **Q4. In which time zone are the posting times?** *Answered.*
 Philippine time (UTC+8): the collecting browser was set to Philippine time, and Facebook displays

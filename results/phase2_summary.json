@@ -1,0 +1,397 @@
+{
+ "description": "Phase 2 exploration of all posts; written by src/explore.py.",
+ "posts": 1850,
+ "snapshot": "2026-11-29",
+ "seed": 20261129,
+ "posts_per_month": {
+  "months": 38,
+  "median": 45.0,
+  "busiest": [
+   "2025-07",
+   99
+  ],
+  "quietest": [
+   "2024-09",
+   9
+  ],
+  "share_shared": 0.26
+ },
+ "engagement_by_year": {
+  "2023": {
+   "posts": 79,
+   "median": 97.0,
+   "median_95ci": [
+    49.0,
+    128.0
+   ]
+  },
+  "2024": {
+   "posts": 457,
+   "median": 45.0,
+   "median_95ci": [
+    38.0,
+    50.0
+   ]
+  },
+  "2025": {
+   "posts": 699,
+   "median": 36.0,
+   "median_95ci": [
+    31.0,
+    39.0
+   ]
+  },
+  "2026": {
+   "posts": 615,
+   "median": 20.0,
+   "median_95ci": [
+    18.0,
+    23.0
+   ]
+  }
+ },
+ "monthly": [
+  {
+   "month": "2023-10",
+   "posts": 24,
+   "original": 17,
+   "shared": 7,
+   "median": 48.5,
+   "q1": 20.75,
+   "q3": 153.25
+  },
+  {
+   "month": "2023-11",
+   "posts": 26,
+   "original": 21,
+   "shared": 5,
+   "median": 132.5,
+   "q1": 52.0,
+   "q3": 292.0
+  },
+  {
+   "month": "2023-12",
+   "posts": 29,
+   "original": 22,
+   "shared": 7,
+   "median": 97.0,
+   "q1": 15.0,
+   "q3": 156.0
+  },
+  {
+   "month": "2024-01",
+   "posts": 49,
+   "original": 29,
+   "shared": 20,
+   "median": 40.0,
+   "q1": 10.0,
+   "q3": 91.0
+  },
+  {
+   "month": "2024-02",
+   "posts": 23,
+   "original": 19,
+   "shared": 4,
+   "median": 52.0,
+   "q1": 12.0,
+   "q3": 111.0
+  },
+  {
+   "month": "2024-03",
+   "posts": 39,
+   "original": 31,
+   "shared": 8,
+   "median": 64.0,
+   "q1": 36.5,
+   "q3": 110.0
+  },
+  {
+   "month": "2024-04",
+   "posts": 30,
+   "original": 28,
+   "shared": 2,
+   "median": 96.0,
+   "q1": 57.75,
+   "q3": 158.25
+  },
+  {
+   "month": "2024-05",
+   "posts": 77,
+   "original": 58,
+   "shared": 19,
+   "median": 29.0,
+   "q1": 13.0,
+   "q3": 60.0
+  },
+  {
+   "month": "2024-06",
+   "posts": 39,
+   "original": 27,
+   "shared": 12,
+   "median": 26.0,
+   "q1": 13.5,
+   "q3": 42.5
+  },
+  {
+   "month": "2024-07",
+   "posts": 32,
+   "original": 26,
+   "shared": 6,
+   "median": 48.5,
+   "q1": 23.75,
+   "q3": 100.5
+  },
+  {
+   "month": "2024-08",
+   "posts": 24,
+   "original": 20,
+   "shared": 4,
+   "median": 48.0,
+   "q1": 21.0,
+   "q3": 146.0
+  },
+  {
+   "month": "2024-09",
+   "posts": 9,
+   "original": 9,
+   "shared": 0,
+   "median": 113.0,
+   "q1": 92.0,
+   "q3": 126.0
+  },
+  {
+   "month": "2024-10",
+   "posts": 23,
+   "original": 21,
+   "shared": 2,
+   "median": 93.0,
+   "q1": 74.5,
+   "q3": 145.0
+  },
+  {
+   "month": "2024-11",
+   "posts": 49,
+   "original": 39,
+   "shared": 10,
+   "median": 49.0,
+   "q1": 13.0,
+   "q3": 133.0
+  },
+  {
+   "month": "2024-12",
+   "posts": 63,
+   "original": 57,
+   "shared": 6,
+   "median": 39.0,
+   "q1": 20.5,
+   "q3": 86.0
+  },
+  {
+   "month": "2025-01",
+   "posts": 30,
+   "original": 29,
+   "shared": 1,
+   "median": 46.5,
+   "q1": 36.25,
+   "q3": 96.25
+  },
+  {
+   "month": "2025-02",
+   "posts": 34,
+   "original": 29,
+   "shared": 5,
+   "median": 59.0,
+   "q1": 27.5,
+   "q3": 81.25
+  },
+  {
+   "month": "2025-03",
+   "posts": 57,
+   "original": 46,
+   "shared": 11,
+   "median": 61.0,
+   "q1": 32.0,
+   "q3": 98.0
+  },
+  {
+   "month": "2025-04",
+   "posts": 40,
+   "original": 38,
+   "shared": 2,
+   "median": 76.5,
+   "q1": 36.0,
+   "q3": 98.25
+  },
+  {
+   "month": "2025-05",
+   "posts": 70,
+   "original": 62,
+   "shared": 8,
+   "median": 29.5,
+   "q1": 14.25,
+   "q3": 61.75
+  },
+  {
+   "month": "2025-06",
+   "posts": 87,
+   "original": 69,
+   "shared": 18,
+   "median": 22.0,
+   "q1": 10.0,
+   "q3": 62.0
+  },
+  {
+   "month": "2025-07",
+   "posts": 99,
+   "original": 59,
+   "shared": 40,
+   "median": 30.0,
+   "q1": 8.5,
+   "q3": 81.5
+  },
+  {
+   "month": "2025-08",
+   "posts": 36,
+   "original": 22,
+   "shared": 14,
+   "median": 38.5,
+   "q1": 15.0,
+   "q3": 116.75
+  },
+  {
+   "month": "2025-09",
+   "posts": 84,
+   "original": 51,
+   "shared": 33,
+   "median": 34.0,
+   "q1": 15.0,
+   "q3": 92.75
+  },
+  {
+   "month": "2025-10",
+   "posts": 66,
+   "original": 48,
+   "shared": 18,
+   "median": 30.0,
+   "q1": 12.0,
+   "q3": 70.75
+  },
+  {
+   "month": "2025-11",
+   "posts": 55,
+   "original": 35,
+   "shared": 20,
+   "median": 22.0,
+   "q1": 6.5,
+   "q3": 49.5
+  },
+  {
+   "month": "2025-12",
+   "posts": 41,
+   "original": 28,
+   "shared": 13,
+   "median": 11.0,
+   "q1": 2.0,
+   "q3": 52.0
+  },
+  {
+   "month": "2026-01",
+   "posts": 52,
+   "original": 40,
+   "shared": 12,
+   "median": 22.0,
+   "q1": 13.0,
+   "q3": 48.75
+  },
+  {
+   "month": "2026-02",
+   "posts": 34,
+   "original": 26,
+   "shared": 8,
+   "median": 17.0,
+   "q1": 7.0,
+   "q3": 29.75
+  },
+  {
+   "month": "2026-03",
+   "posts": 24,
+   "original": 19,
+   "shared": 5,
+   "median": 31.0,
+   "q1": 17.0,
+   "q3": 53.75
+  },
+  {
+   "month": "2026-04",
+   "posts": 32,
+   "original": 22,
+   "shared": 10,
+   "median": 34.5,
+   "q1": 15.5,
+   "q3": 64.25
+  },
+  {
+   "month": "2026-05",
+   "posts": 55,
+   "original": 41,
+   "shared": 14,
+   "median": 16.0,
+   "q1": 8.0,
+   "q3": 26.0
+  },
+  {
+   "month": "2026-06",
+   "posts": 84,
+   "original": 64,
+   "shared": 20,
+   "median": 27.0,
+   "q1": 7.75,
+   "q3": 62.5
+  },
+  {
+   "month": "2026-07",
+   "posts": 66,
+   "original": 43,
+   "shared": 23,
+   "median": 13.0,
+   "q1": 3.25,
+   "q3": 27.5
+  },
+  {
+   "month": "2026-08",
+   "posts": 51,
+   "original": 34,
+   "shared": 17,
+   "median": 21.0,
+   "q1": 6.0,
+   "q3": 67.0
+  },
+  {
+   "month": "2026-09",
+   "posts": 74,
+   "original": 53,
+   "shared": 21,
+   "median": 29.5,
+   "q1": 14.0,
+   "q3": 56.0
+  },
+  {
+   "month": "2026-10",
+   "posts": 83,
+   "original": 55,
+   "shared": 28,
+   "median": 18.0,
+   "q1": 6.0,
+   "q3": 45.5
+  },
+  {
+   "month": "2026-11",
+   "posts": 60,
+   "original": 32,
+   "shared": 28,
+   "median": 13.5,
+   "q1": 6.0,
+   "q3": 30.5
+  }
+ ]
+}
