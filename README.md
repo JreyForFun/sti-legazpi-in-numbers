@@ -81,3 +81,9 @@ venv/bin/python -m pip install -r requirements.txt
 | `docs/` | Technical report, design decisions, figure guide, glossary |
 | `results/` | Final model results |
 | `paper/` | Paper source and PDF |
+
+## License
+
+Code and documentation are released under the [MIT License](LICENSE). The license does not
+cover the raw post data, which are not distributed (see [Data and privacy](#data-and-privacy)); the
+license for the derived dataset will be stated when it is released (Phase 6).
