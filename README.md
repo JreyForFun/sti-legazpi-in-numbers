@@ -6,8 +6,10 @@ examines which post features are associated with higher engagement, how well eng
 predicted from information available at posting time, and whether post categories can be
 classified automatically from captions.
 
-**Status:** in progress (Phase 1 complete: setup, data checks, de-identification and time split;
-revised once after the data were re-collected, see [docs/report.md](docs/report.md)).
+**Status:** in progress. Phase 1 (setup, data checks, de-identification, time split; revised
+twice after re-collections) and Phase 2 (exploration) are complete; see
+[docs/report.md](docs/report.md). The RQ1 hypotheses were fixed before exploration in
+[docs/hypotheses.md](docs/hypotheses.md).
 
 ## Research questions
 
@@ -59,6 +61,15 @@ venv/bin/python -m pip install -r requirements.txt
 | `venv\Scripts\python src\review_sample.py` | Draws the 100 captions for the manual review; `--summary` prints the recorded reviews |
 | `venv\Scripts\python src\split.py` | Applies the freshness rule and freezes the time-based test split in `configs/split.json`; re-making it needs `--force --reason` |
 
+### Phase 2: exploration
+
+| Command | What it does |
+|---|---|
+| `venv\Scripts\python src\explore.py` | Writes the six exploration figures to `figures/` and every number to `results/phase2_summary.json` |
+
+Walkthroughs: `notebooks/01_data_checks.ipynb` and `notebooks/02_exploration.ipynb`. How to read
+each figure: [docs/figures.md](docs/figures.md).
+
 ## Checks (each prints PASS or FAIL)
 
 | Command | What it checks |
@@ -67,6 +78,7 @@ venv/bin/python -m pip install -r requirements.txt
 | `venv\Scripts\python src\check_raw.py` | The raw post and media files: fingerprints, row count, ids, dates, engagement sums, weekdays, media consistency; lists data quirks |
 | `venv\Scripts\python src\check_deidentify.py` | De-identification: rules on known examples, no leftover comment text or names, every candidate reviewed |
 | `venv\Scripts\python src\check_split.py` | The time split: reproducible, disjoint, every training post older than every test post, frozen |
+| `venv\Scripts\python src\check_explore.py` | The exploration: summary and figures reproducible, counts consistent, no caption text or personal names in repository files |
 
 ## Folders
 

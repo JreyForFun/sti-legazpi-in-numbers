@@ -11,6 +11,10 @@ project write-up.
   18.
 - Media (separate collection, 2026-11-30): 871 single images, 691 albums, 288 without an image;
   202 videos. The post file's photo count recorded single images as 0 and is not used.
+- Phase 2 (all posts, medians with 95% bootstrap intervals): engagement median 31, mean 82; top
+  10% of posts hold 56% of engagement; by year 45 (2024), 36 (2025), 20 (2026); original 48 vs
+  shared 9; photos 34, video 27, no media 7; photo posts 1 image 30, 2-9 35, 10+ 49; weekday and
+  time of day overlap (Sunday 49.5 on 62 posts).
 
 ## Checks passed
 
@@ -34,6 +38,11 @@ Reproduce with the four `src/check_*.py` scripts.
   after the re-collection; no post too recent (0-6 days 100%, 7-13 days 120% of the 14-60-day
   median); train 1,516 posts (2023-10-05 to 2026-06-30), test 334 (18.1%, 2026-07-01 to
   2026-11-27); every training post older than every test post.
+
+- 2026-11-30, exploration (`src/check_explore.py`): a fresh run reproduces the summary exactly and
+  all six figures pixel for pixel; every grouping sums to 1,850 posts; no caption fragment or
+  reviewed name word in any repository file (a planted fragment and a planted name were both
+  caught).
 
 ## Raw data quirks (to handle in cleaning)
 
@@ -78,10 +87,21 @@ Reproduce with the four `src/check_*.py` scripts.
   the "…" mark into "...", so the cut had to move before the normalization.
 - Using the captions as their own dictionary (a word that ever appears in lower case is not a
   name) cut the capitalized phrases down to a list that could be reviewed by hand.
+- The figures re-rendered inside a notebook differed byte for byte from the committed ones but
+  not in a single pixel: the PNG encoding depends on the environment. The check now compares
+  pixels, and the notebook shows the committed figures instead of redrawing them.
+- "Posts without media are mostly status updates" was an assumption; counting showed that 58 of
+  the 91 show content that is no longer available, so their media are unknown.
 - Lone upper-case words were never name candidates, so "[NAME] P. SURNAME" slipped through; the
   first manual review did not catch it, a scan of every word next to a mask did.
 
 ## Best figures
+
+- `engagement_over_time.png`: the decline in engagement per post, the main context for every
+  other result.
+- `original_vs_shared.png`: the largest gap in the exploration (48 vs 9).
+- `media_type.png`: photos and albums against posts without media, with the caveat on unavailable
+  content.
 
 ## Method decisions
 
@@ -94,6 +114,9 @@ Reproduce with the four `src/check_*.py` scripts.
 - Replacing the raw file, or re-making the frozen split, requires a stated reason, and the
   replaced version stays on record (manifest, split file, review record).
 
+- Figures are descriptive; no Phase 2 comparison is a hypothesis test. Medians with bootstrap
+  intervals, engagement on the log(1 + x) scale, heatmap cells with fewer than five posts left
+  uncolored.
 - Exploration (Phase 2) uses all posts. The newest posts are held out by a time cutoff only for
   the final evaluation of the prediction model.
 

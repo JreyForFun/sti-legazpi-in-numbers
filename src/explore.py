@@ -23,6 +23,11 @@ SPLIT = ROOT / "configs" / "split.json"
 ENGAGEMENT_TICKS = [0, 3, 10, 30, 100, 300, 1000]
 
 
+def shown(path):
+    """A path relative to the project folder when inside it, for printing."""
+    return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
+
+
 def monthly_table(posts):
     """Posts, originals, shares and engagement quartiles per calendar month."""
     month = posts["posted_at"].dt.to_period("M")
@@ -365,9 +370,9 @@ def main():
     }
     SUMMARY.parent.mkdir(exist_ok=True)
     SUMMARY.write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
-    print(f"Saved {SUMMARY.relative_to(ROOT).as_posix()}")
+    print(f"Saved {shown(SUMMARY)}")
     for path in figures:
-        print(f"Saved {path.relative_to(ROOT).as_posix()}")
+        print(f"Saved {shown(path)}")
     for name, block in [("original/shared", groups), ("media", media), ("album", albums),
                         ("weekday", timing["weekday"]), ("time block", timing["time_block"])]:
         print(f"Median engagement by {name}:")

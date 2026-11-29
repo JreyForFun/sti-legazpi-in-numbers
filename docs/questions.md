@@ -83,6 +83,12 @@ mid-word, and differ from captions without a mark, so every caption with a mark 
 truncated (1,711). The first collection dropped the mark from 454 of these captions.
 Evidence: [report.md](report.md) (De-identification).
 
+**Q17. Does unavailable content distort the media comparison (H2)?** *Open (Phase 4).*
+Of the 91 posts without an image or video, 58 show content that is no longer available (28 of
+them page status updates), so their original media are unknown. H2 compares photo posts with
+this group. A sensitivity analysis excluding posts with unavailable content will be reported
+in Phase 4 as an addition to the pre-specified analyses.
+
 ## Privacy
 
 **Q8. Does the caption field contain text other than the caption?** *Answered.*

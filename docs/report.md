@@ -5,7 +5,7 @@ decisions and open questions are collected in [questions.md](questions.md). The 
 analysis plan were fixed before exploration in [hypotheses.md](hypotheses.md) (2026-11-30).
 
 **Status (2026-11-30):** Phase 1 complete, revised twice (Revision 1: re-collection of the
-posts; Revision 2: re-collection of the media). Phase 2 in progress.
+posts; Revision 2: re-collection of the media). Phase 2 complete.
 
 ## Phase 1: setup, data checks and de-identification (2026-11-29)
 
@@ -236,7 +236,51 @@ tested as written, with the media file's image count in place of the post file's
 Of the post file's 681 albums, 11 fall in a different band with the media count (9 move from
 2–9 to 10 or more; 2 are no longer albums).
 
-## Phase 2: exploration (2026-11-30, in progress)
+## Phase 2: exploration (2026-11-30)
+
+### Work
+
+| Step | Output |
+|---|---|
+| Chart style | `src/plot_style.py`: fixed color order validated for color-vision deficiency, neutral text and axes, notes placed below each figure |
+| Exploration | `src/explore.py` -> six figures in `figures/` and every number in `results/phase2_summary.json` |
+| Checks | `src/check_explore.py`: a fresh run reproduces the summary exactly and the figures pixel for pixel; every grouping sums to all posts; no caption text or personal name in any repository file |
+| Notebooks | `notebooks/01_data_checks.ipynb` (Phase 1) and `notebooks/02_exploration.ipynb` (Phase 2), executed, with no caption output |
+| Figure guide | [figures.md](figures.md); terms in [glossary.md](glossary.md) |
+
+### Methods
+
+The exploration covers all 1,850 posts, including the test period of the prediction model, and
+uses only non-text columns of the de-identified table. Engagement is summarized by medians with
+95% bootstrap intervals (5,000 resamples, seed 20261129) and shown on the log(1 + engagement)
+scale. Nothing in this phase tests the hypotheses: the comparisons are unadjusted descriptions,
+and the confirmatory tests follow in Phase 4.
+
+### Results
+
+| Finding | Value |
+|---|---|
+| Posts per month | 9 to 99 (median 45); most in July 2025 |
+| Share of shared posts | 20% in 2024, 26% in 2025, 30% in 2026 |
+| Total engagement per post | median 31, mean 82, maximum 9,645; top 10% of posts hold 56% of engagement |
+| Composition of engagement | reactions 80%, shares 18%, comments 2% |
+| Median engagement by year | 2024: 45 (38–50); 2025: 36 (31–39); 2026: 20 (18–23) |
+| Original and shared posts | 48 (44–51), 1,369 posts; 9 (8–10), 481 posts |
+| Media type | no image or video 7 (5–9), 91 posts; photos 34 (32–38), 1,557; video 27 (21–33), 202 |
+| Photo posts by images | 1: 30 (27–34); 2–9: 35 (29–43); 10 or more: 49 (42–55) |
+| Weekday | 28.5 to 35 from Monday to Saturday; Sunday 49.5 (29–78), 62 posts |
+| Time of day | 00–08: 30.5; 09–12: 34; 13–17: 29; 18–23: 36 (27–48) |
+| Posting hours | mostly weekdays, 8:00–11:00 and 13:00–16:00 |
+
+Median engagement per post fell by more than half between 2024 and 2026 while posting volume and
+the share of shared posts rose. Original posts and photo posts have higher medians than shared
+posts and posts without media, and photo posts with ten or more images the highest. Weekday and
+time of day show no clear pattern once uncertainty is considered.
+
+Two observations qualify these comparisons. Of the 91 posts without an image or video, 58 show
+content that is no longer available, so their original media are unknown (Q17). The weekday by
+hour grid has 79 cells with five or more posts, so single cells that stand out are likely to be
+chance.
 
 ### Decisions after the hypotheses were fixed
 

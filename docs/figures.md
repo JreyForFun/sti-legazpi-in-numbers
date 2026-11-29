@@ -1,0 +1,100 @@
+# How to read the figures
+
+Each figure is written by `src/explore.py`; the numbers behind it are in
+`results/phase2_summary.json`. All figures describe all 1,850 posts (October 2023 to November
+2026). Engagement is total engagement (reactions + comments + shares) as of 29 November 2026.
+Engagement axes use the log(1 + engagement) scale, labeled in plain counts, so that 0 can be shown
+and equal distances mean equal ratios. Intervals are 95% bootstrap intervals (5,000 resamples,
+seed 20261129), rounded to whole numbers. The figures are descriptive: the RQ1 hypotheses are
+tested in Phase 4 with a model that controls for time and other features.
+
+## Phase 2: exploration
+
+### `posts_per_month.png` — Posts per month
+
+**Shows.** The number of posts in each calendar month, split into original posts (blue) and
+shares of other posts (orange).
+
+**How to read it.** Bar height is the month's total; the orange part is the shared posts. November
+2026 covers posts to the 27th.
+
+**Key result.** 9 to 99 posts a month (median 45), most in July 2025. Volume grew over the period,
+and the share of shared posts rose from 20% in 2024 to 30% in 2026.
+
+**Caveat.** The first collection missed posts in six months; this figure uses the complete
+re-collection (Revision 1 in the [report](report.md)).
+
+### `engagement_over_time.png` — Engagement per post by month
+
+**Shows.** For the posts of each month, the median engagement (line) and the middle half of posts,
+from the 25th to the 75th percentile (band). The vertical line marks the start of the test period
+for the prediction model (1 July 2026).
+
+**How to read it.** Each point summarizes one month's posts, placed in the middle of the month.
+A wider band means more spread between posts of the same month.
+
+**Key result.** Median engagement per post fell from 45 in 2024 (95% CI 38–50) to 36 in 2025
+(31–39) and 20 in 2026 (18–23).
+
+**Caveat.** Months have 9 to 99 posts, so single months are noisy. The decline is not explained
+by post age (posts collect most of their engagement within a week), but its causes cannot be
+separated here: more posts per month, more shared posts, and changes in Facebook or the audience.
+
+### `engagement_distribution.png` — Engagement is strongly skewed
+
+**Shows.** A histogram of total engagement per post, with the median and the mean marked.
+
+**How to read it.** Bins have equal widths on the log(1 + engagement) scale; zero has its own bin.
+
+**Key result.** Median 31, mean 82, maximum 9,645. The top 10% of posts collect 56% of all
+engagement. Reactions are 80% of engagement, shares 18% and comments 2%.
+
+**Caveat.** The mean is pulled up by a few posts; medians are reported throughout, and models use
+log(1 + engagement).
+
+### `original_vs_shared.png` — Original and shared posts
+
+**Shows.** The distribution of engagement for original and shared posts.
+
+**How to read it.** The box covers the middle half of posts, the thick line is the median and the
+whiskers reach from the 5th to the 95th percentile. The label gives the median and its interval.
+
+**Key result.** Original posts: median 48 (44–51), 1,369 posts. Shared posts: median 9 (8–10),
+481 posts.
+
+**Caveat.** Not adjusted for time: shared posts became more common in later years, when
+engagement was lower overall. Engagement on a shared post counts reactions to the share only, not
+to the original post. Tested as H1 in Phase 4.
+
+### `media_type.png` — Media type
+
+**Shows.** Engagement by media type (top) and, for photo posts, by number of images (bottom).
+
+**How to read it.** Boxes as in the previous figure. Media come from the separately collected
+media file; posts with a video count as video, including 5 that also have images.
+
+**Key result.** No image or video: median 7 (5–9), 91 posts. Photos: 34 (32–38), 1,557 posts.
+Video: 27 (21–33), 202 posts. Photo posts with 1 image: 30 (27–34); 2–9 images: 35 (29–43); 10 or
+more: 49 (42–55).
+
+**Caveat.** Of the 91 posts without an image or video, 58 show content that is no longer available
+(28 of them page status updates), so their original media cannot be seen; their low engagement
+says little about the effect of images. Large albums often cover large events. Image counts are
+approximate (17 posts show exactly 81 images, a labeling artifact). Tested as H2 and H3 in Phase 4.
+
+### `posting_times.png` — When the page posts and when posts engage
+
+**Shows.** Two grids of weekday (rows) by hour of posting (columns, Philippine time): the number of
+posts (top) and their median engagement (bottom).
+
+**How to read it.** Darker blue means more posts (top) or higher median engagement (bottom; log
+color scale spanning the lowest to the highest cell median). White cells have no posts; gray
+cells have fewer than five posts and no engagement color.
+
+**Key result.** The page posts in office hours, mostly on weekdays from 8:00 to 11:00 and 13:00 to
+16:00. Median engagement varies little by weekday (28.5 to 35 from Monday to Saturday; Sunday
+49.5, 95% CI 29–78, 62 posts) or by time block (29 to 36), and the intervals overlap.
+
+**Caveat.** 79 cells have five or more posts, and a cell's median rests on few posts, so some
+cells look strong by chance. What the page posts also depends on when it posts. Posting time is
+exploratory.
