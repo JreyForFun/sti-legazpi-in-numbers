@@ -20,7 +20,9 @@ MANIFEST = ROOT / "configs" / "raw_manifest.json"
 PROCESSED = ROOT / "data" / "processed"
 
 SNAPSHOT = pd.Timestamp("2026-11-29")  # date the engagement counts were read
+TIMEZONE = "Asia/Manila"  # posting times are Philippine time (UTC+8), as shown at collection
 PAGE_NAME = "STI College Legazpi"
+CLEAN_CSV = PROCESSED / "posts_clean.csv"
 
 COLUMNS = ["post_id", "posted_at", "day_of_week", "is_shared", "shared_from",
            "original_posted_at", "reactions", "comments", "shares", "total_engagement",
@@ -76,3 +78,14 @@ def load_raw(path=RAW_CSV, verify=True):
     posts["caption"] = raw["caption"].replace("", pd.NA)
     posts["all_page_names"] = raw["all_page_names"].replace("", pd.NA)
     return posts[COLUMNS]
+
+
+def load_clean():
+    """The de-identified posts (data/processed/posts_clean.csv) with parsed times, plus
+    age_days, the post's age in days at the engagement snapshot."""
+    if not CLEAN_CSV.exists():
+        raise FileNotFoundError(f"{CLEAN_CSV.name} not found: run src/deidentify.py first")
+    posts = pd.read_csv(CLEAN_CSV, keep_default_na=False, na_values=[""],
+                        parse_dates=["posted_at", "original_posted_at"])
+    posts["age_days"] = (SNAPSHOT - posts["posted_at"]).dt.total_seconds() / 86400
+    return posts

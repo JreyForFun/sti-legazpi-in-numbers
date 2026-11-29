@@ -24,8 +24,9 @@ the prediction task (RQ2), the newest posts are held out by a time cutoff and us
 final evaluation; model choices are made on the earlier posts only. Because exploration covers
 all posts, the paper states this explicitly.
 
-**Q4. In which time zone are the posting times?** *Open (Phase 1).*
-Times are as displayed by Facebook in the collecting browser.
+**Q4. In which time zone are the posting times?** *Answered.*
+Philippine time (UTC+8): the collecting browser was set to Philippine time, and Facebook displays
+times in the browser's time zone.
 
 **Q5. Are the 28 shared posts without a source page re-shares of the page's own posts?**
 *Open (Phase 1, cleaning).*
@@ -35,9 +36,15 @@ They list only STI College Legazpi and have original times weeks to months earli
 Approximate by design; 16 unrelated posts show exactly 81 photos, a likely artifact. A coarse
 version (none, few, many) may be more robust than the raw count. To be decided in Phase 3.
 
-**Q7. Do the newest posts have complete engagement?** *Open (Phase 1, time split).*
-30 posts were published in the 14 days before the snapshot and may still have been collecting
-engagement.
+**Q7. Do the newest posts have complete engagement?** *Partly answered.*
+Under the rule fixed in advance, yes: posts aged 0–6 and 7–13 days have medians at 93% and 120%
+of posts aged 14–60 days, so none is excluded. With 19 and 11 posts, the comparison cannot rule
+out a modest shortfall; a sensitivity analysis without posts under 7 days is planned (Phase 4).
+Evidence: `src/split.py`, `configs/split.json`.
+
+**Q12. Is the test period comparable to the training period?** *Partly answered.*
+Not in engagement level: the median is 19 in the test period and 37 in training. The test set
+therefore measures prediction under a shift, and time trends must be modeled (Phases 2–4).
 
 ## Privacy
 

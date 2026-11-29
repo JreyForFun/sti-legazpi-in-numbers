@@ -6,6 +6,8 @@ project write-up.
 ## Key numbers
 
 - Raw dataset: 1,469 posts, October 2023 to November 2026, engagement snapshot 2026-11-29.
+  Times in Philippine time (UTC+8).
+- Train 1,195 posts (to 2026-06-30), test 274 (from 2026-07-29); median engagement 37 vs 19.
 
 ## Checks passed
 
@@ -24,6 +26,11 @@ Reproduce with `src/check_setup.py` and `src/check_raw.py`.
 - Manual review of 100 random cleaned captions: 1 with a remaining name (1.0%, 95% CI 0.2-5.4%),
   4 with a non-name masked (4.0%, 1.6-9.8%); corrected afterwards.
 
+- 2026-11-29, time split (`src/check_split.py`): rules fixed before looking; no post too recent
+  (0-6 days 93%, 7-13 days 120% of the 14-60-day median); train 1,195 posts (2023-10-05 to
+  2026-06-30), test 274 (18.7%, 2026-07-29 to 2026-11-27); every training post older than every
+  test post.
+
 ## Raw data quirks (to handle in cleaning)
 
 - 388 shared posts (26.4%). 28 have no source page and 14 no original time. The 28 list only
@@ -41,6 +48,10 @@ Reproduce with `src/check_setup.py` and `src/check_raw.py`.
 - Every month from 2023-10 to 2026-11 has posts. 30 posts fall in the 14 days before the snapshot.
 
 ## Story moments
+
+- Median engagement in the test period (19) is half that of the training period (37): the page's
+  posts get less engagement lately. A model that only learns the old average would fail.
+- The split landed on a natural four-week break in posting (June 30 to July 29, 2026).
 
 - Every one of the 887 captions with Facebook's "See more" mark kept going after it: page labels,
   link previews and other people's comments. One rule (cut at the mark) removed all of them.
@@ -64,6 +75,10 @@ Reproduce with `src/check_setup.py` and `src/check_raw.py`.
   the final evaluation of the prediction model.
 
 ## Limitations to state in the paper
+
+- The freshness check compares small groups of recent posts (19 and 11); a sensitivity analysis
+  without posts under 7 days accompanies the test evaluation.
+- Exploration used all posts, including the test period; model choices use training posts only.
 
 - Name masking is not guaranteed complete (1 of 100 reviewed captions had a remaining name before
   correction); no caption text is released.

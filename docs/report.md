@@ -3,7 +3,7 @@
 A record of the project, phase by phase: methods, results, decisions and revisions. Design
 decisions and open questions are collected in [questions.md](questions.md).
 
-**Status (2026-11-29):** Phase 1 in progress.
+**Status (2026-11-29):** Phase 1 complete.
 
 ## Phase 1: setup, data checks and de-identification (2026-11-29)
 
@@ -28,6 +28,8 @@ cut-off, and the names of the pages involved.
 | Data fingerprint | `configs/raw_manifest.json` (SHA-256, size, shape, date range), written once by `src/make_manifest.py` |
 | Loader | `src/data.py`: verifies the SHA-256, then parses times, flags and counts; empty cells become missing values |
 | Integrity checks | `src/check_raw.py`: ten PASS/FAIL rules plus a count of data quirks |
+| De-identification | `src/deidentify.py` -> `data/processed/posts_clean.csv`; `src/check_deidentify.py`; `src/review_sample.py` |
+| Time split | `src/split.py` -> `configs/split.json`; `src/check_split.py` |
 
 ### Results
 
@@ -82,3 +84,39 @@ into three periods, which authors also type, so the cut is made before normaliza
 version normalized first and found no truncated captions. A rule masking any upper-case
 "SURNAME, GIVEN NAME" pattern masked capitalized headlines such as "HELLO, MONDAY, AGAIN!", and
 was replaced by adding such patterns to the reviewed candidates.
+
+### Time split
+
+Posting times are Philippine time (UTC+8), as displayed in the collecting browser. Post age is
+measured in days from posting to the engagement snapshot (2026-11-29 00:00).
+
+Two rules were fixed before the engagement of recent posts was examined (`src/split.py`):
+
+- **Freshness.** Posts aged 0–6 and 7–13 days are compared with posts aged 14–60 days; a band
+  whose median total engagement is below 80% of the reference median is treated as still
+  collecting engagement and excluded from modeling.
+- **Test split.** The test set is every remaining post from the first day of the month that
+  brings the test share closest to 20%. It is used once, for the final evaluation of the
+  prediction model (RQ2). Exploration and the association analyses use all posts.
+
+| Age band | Posts | Median total engagement (95% CI) | Ratio to reference |
+|---|---:|---|---:|
+| 14–60 days (reference) | 119 | 15 (10–21) | — |
+| 0–6 days | 19 | 14 (6–34) | 0.93 |
+| 7–13 days | 11 | 18 (8–64) | 1.20 |
+
+Neither band falls below the limit, so no post is excluded. The bands are small, and the
+comparison cannot rule out a modest shortfall for the newest posts; a sensitivity analysis
+excluding posts under 7 days is planned for the test evaluation (Phase 4).
+
+| Set | Posts | Period | Median total engagement |
+|---|---:|---|---:|
+| Training | 1,195 | 2023-10-05 to 2026-06-30 | 37 |
+| Test | 274 (18.7%) | 2026-07-29 to 2026-11-27 | 19 |
+
+The split falls at a natural break: the page posted nothing between 2026-06-30 and 2026-07-29,
+one of several breaks of about four weeks in the data. Median engagement in the test period is
+about half that of the training period, so the test set measures prediction under a shift in
+engagement level; models must account for time trends rather than learn the average level of
+the training period. Cross-validation on the training posts uses an expanding-window time
+series split with five folds (`configs/split.json`). `src/check_split.py` verifies the split.
