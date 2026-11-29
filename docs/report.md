@@ -68,7 +68,7 @@ The de-identification procedure, its evaluation and the data release policy are 
 
 | Step | Result |
 |---|---|
-| Cut at the "See more" mark and other non-caption markers | 887 captions truncated; 49 marked unavailable; 39 page updates (profile or cover photo) with no caption |
+| Cut at the "See more" mark and other non-caption markers | 887 captions truncated; 49 marked unavailable; 39 page updates (status, profile or cover photo) with no caption |
 | Manual cuts of untruncated captions with comment text | 4 of the 51 untruncated captions of posts with comments |
 | Name candidates reviewed | 1,178 distinct candidate words; 174 classified as personal names after the review |
 | Names masked | 122 in 100 captions; personal page names in 15 source page entries |
@@ -114,9 +114,25 @@ excluding posts under 7 days is planned for the test evaluation (Phase 4).
 | Training | 1,195 | 2023-10-05 to 2026-06-30 | 37 |
 | Test | 274 (18.7%) | 2026-07-29 to 2026-11-27 | 19 |
 
-The split falls at a natural break: the page posted nothing between 2026-06-30 and 2026-07-29,
-one of several breaks of about four weeks in the data. Median engagement in the test period is
+No posts were collected between 2026-06-30 and 2026-07-29. This gap is probably an artifact of
+the collection rather than a pause in posting (see Completeness below). Median engagement in the test period is
 about half that of the training period, so the test set measures prediction under a shift in
 engagement level; models must account for time trends rather than learn the average level of
 the training period. Cross-validation on the training posts uses an expanding-window time
 series split with five folds (`configs/split.json`). `src/check_split.py` verifies the split.
+
+### Completeness
+
+A review of the project before Phase 2 found that the collection is incomplete for several
+months. Facebook lists a month's posts newest first, and in six months the first collected post
+falls late in the month: February 2025 (from the 17th), May 2025 (28th), June 2025 (26th),
+July 2025 (28th), June 2026 (17th) and July 2026 (29th), 105 posts in total. Re-shares of the
+page's own posts confirm that posts existed in these gaps: of 28 such re-shares, 15 have their
+original in the data (within two minutes) and 13 do not, and 9 of the 13 missing originals fall
+in the six months listed (the others in August and September 2025). The pattern is consistent
+with collection stopping before reaching the beginning of these months. Both measures are
+reported by `src/check_raw.py`.
+
+Until these months are re-collected, monthly post counts in them are underestimates, and the
+time split (fixed on the current data) places an incomplete July 2026 at the start of the test
+period.

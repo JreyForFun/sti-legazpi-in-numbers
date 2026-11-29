@@ -33,6 +33,10 @@ Reproduce with `src/check_setup.py` and `src/check_raw.py`.
 
 ## Raw data quirks (to handle in cleaning)
 
+- Completeness: in 6 months the first collected post is late in the month (2025-02, 2025-05,
+  2025-06, 2025-07, 2026-06, 2026-07; 105 posts); 13 of 28 re-shared own posts are missing from
+  the data. Re-collection of these months is needed.
+
 - 388 shared posts (26.4%). 28 have no source page and 14 no original time. The 28 list only
   STI College Legazpi and have original times weeks to months earlier: probably the page
   re-sharing its own posts (to verify).
@@ -51,7 +55,9 @@ Reproduce with `src/check_setup.py` and `src/check_raw.py`.
 
 - Median engagement in the test period (19) is half that of the training period (37): the page's
   posts get less engagement lately. A model that only learns the old average would fail.
-- The split landed on a natural four-week break in posting (June 30 to July 29, 2026).
+- The split seemed to land on a four-week break in posting (June 30 to July 29, 2026). It was not
+  a break: re-shares of the page's own posts point to originals inside such gaps. In six months
+  the collection only reached the last days of the month (newest posts are listed first).
 
 - Every one of the 887 captions with Facebook's "See more" mark kept going after it: page labels,
   link previews and other people's comments. One rule (cut at the mark) removed all of them.

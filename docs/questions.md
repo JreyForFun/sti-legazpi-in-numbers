@@ -29,8 +29,10 @@ Philippine time (UTC+8): the collecting browser was set to Philippine time, and 
 times in the browser's time zone.
 
 **Q5. Are the 28 shared posts without a source page re-shares of the page's own posts?**
-*Open (Phase 1, cleaning).*
-They list only STI College Legazpi and have original times weeks to months earlier.
+*Answered.*
+Yes: they list only STI College Legazpi, their originals are 22 days older on median, and 15 of
+the 28 originals are posts in the data (within two minutes). The other 13 originals are missing
+from the data, which revealed incomplete months (Q13).
 
 **Q6. Are photo counts reliable enough to use as a feature?** *Partly answered.*
 Approximate by design; 16 unrelated posts show exactly 81 photos, a likely artifact. A coarse
@@ -45,6 +47,17 @@ Evidence: `src/split.py`, `configs/split.json`.
 **Q12. Is the test period comparable to the training period?** *Partly answered.*
 Not in engagement level: the median is 19 in the test period and 37 in training. The test set
 therefore measures prediction under a shift, and time trends must be modeled (Phases 2–4).
+
+**Q13. Is the collection complete?** *Open (re-collection).*
+No. In six months the first collected post falls late in the month (February, May, June and July
+2025; June and July 2026; 105 posts), and 13 of 28 re-shared own posts are missing, 9 of them in
+those months. The likely cause is collection stopping before the beginning of the month, since
+posts are listed newest first. Evidence: `src/check_raw.py` (completeness notes).
+
+**Q14. What text clean-up is still needed for features?** *Open (Phase 3).*
+Letter-spaced headings ("A D V I S O R Y", 3 captions), links (26 captions, to replace by a
+token), captions repeated within the text of shared posts, re-shares of own posts (28), and the
+photo-count artifact (Q6).
 
 ## Privacy
 

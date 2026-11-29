@@ -18,6 +18,7 @@ import pandas as pd
 from data import COLUMNS, COUNT_COLUMNS, MANIFEST, PAGE_NAME, RAW_CSV, SNAPSHOT, load_raw
 
 EXPECTED_ROWS = 1469
+LATE_START_DAY = 10  # a month whose first collected post is this late may be incomplete
 FIRST_DAY, LAST_DAY = pd.Timestamp("2023-10-01"), SNAPSHOT + pd.Timedelta(days=1)
 
 
@@ -76,6 +77,11 @@ def quirks(posts):
     same_caption = posts["caption"].notna() & posts.duplicated(["caption"], keep=False)
     fresh = posts["posted_at"] >= SNAPSHOT - pd.Timedelta(days=14)
     top = posts.loc[posts["total_engagement"].idxmax()]
+    first_day = posts.groupby(months)["posted_at"].min().dt.day
+    late_start = [str(m) for m, d in first_day.items() if d >= LATE_START_DAY]
+    self_shares = posts[shared & ~has_source & has_original]
+    found = self_shares["original_posted_at"].map(
+        lambda t: bool((abs(posts["posted_at"] - t) <= pd.Timedelta(minutes=2)).any()))
     return [
         f"Shared posts: {int(shared.sum()):,} of {len(posts):,} ({shared.mean():.1%})",
         f"Shared but no source page: {int((shared & ~has_source).sum())}; "
@@ -98,6 +104,11 @@ def quirks(posts):
         f"Months covered: {len(all_months)} ({all_months[0]} to {all_months[-1]}); "
         f"months without posts: {', '.join(empty_months) if empty_months else 'none'}",
         f"Posts in the last 14 days before the snapshot: {int(fresh.sum())}",
+        f"Completeness: months whose first collected post is on day {LATE_START_DAY} or later: "
+        f"{len(late_start)} ({', '.join(late_start)}; "
+        f"{int(posts[months.astype(str).isin(late_start)].shape[0])} posts)",
+        f"Completeness: re-shares of the page's own posts: {len(self_shares)}; original found in "
+        f"the data (within 2 minutes): {int(found.sum())}; not found: {int((~found).sum())}",
         f"Total engagement: median {posts['total_engagement'].median():.0f}, "
         f"mean {posts['total_engagement'].mean():.0f}, maximum {top['total_engagement']:,} "
         f"(post {top['post_id']}, {top['posted_at']:%Y-%m-%d}); zero engagement: "
