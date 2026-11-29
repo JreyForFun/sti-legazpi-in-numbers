@@ -93,8 +93,11 @@ def title(ax, text, subtitle=None):
 
 
 def note(fig, text):
-    """A source or method note under the figure, in secondary ink."""
-    fig.text(0.01, -0.02, text, color=INK_SECONDARY, fontsize=7.5, ha="left", va="top")
+    """A source or method note under everything else in the figure, in secondary ink."""
+    renderer = fig.canvas.get_renderer()
+    bottom = fig.get_tightbbox(renderer).y0 / fig.get_figheight()  # lowest drawn element
+    fig.text(0.01, bottom - 0.08 / fig.get_figheight(), text, color=INK_SECONDARY, fontsize=7.5,
+             ha="left", va="top")
 
 
 def save(fig, name):

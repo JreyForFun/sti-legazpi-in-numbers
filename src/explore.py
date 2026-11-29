@@ -108,6 +108,94 @@ def by_year(posts, rng):
     return result
 
 
+WIDE_TICKS = [0, 3, 10, 30, 100, 300, 1000, 3000, 10000]
+def describe(values, rng):
+    """Count, median with bootstrap interval, mean and quartiles of engagement values."""
+    values = np.asarray(values, dtype=float)
+    low, high = bootstrap_ci(values, rng)
+    q = np.percentile(values, [5, 25, 75, 95])
+    return {"posts": len(values), "median": float(np.median(values)), "median_95ci": [low, high],
+            "mean": round(float(values.mean()), 1), "p5": float(q[0]), "q1": float(q[1]),
+            "q3": float(q[2]), "p95": float(q[3])}
+
+
+def log1p_x(ax, ticks=WIDE_TICKS):
+    ax.set_xscale("function", functions=(np.log1p, np.expm1))
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([f"{t:,}" for t in ticks])
+    ax.set_xlim(0, ticks[-1])
+    ax.grid(axis="x")
+    ax.grid(axis="y", visible=False)
+
+
+def distribution_figure(posts, stats):
+    fig, ax = ps.figure()
+    values = posts["total_engagement"].to_numpy()
+    # equal widths of 0.4 on the log(1 + x) scale, starting at 0.5: zero has its own bin and
+    # every other bin contains at least one whole count
+    width = 0.4
+    edges = np.concatenate([[0], np.expm1(np.arange(np.log1p(0.5), np.log1p(values.max()) + width, width))])
+    ax.hist(values, bins=edges, color=ps.SERIES[0], edgecolor=ps.SURFACE, linewidth=1)
+    log1p_x(ax)
+    ax.grid(axis="x", visible=False)
+    ax.grid(axis="y", visible=True)
+    top = ax.get_ylim()[1]
+    for value, label, align in [(stats["median"], f"Median {stats['median']:.0f}", "right"),
+                                (stats["mean"], f"Mean {stats['mean']:.0f}", "left")]:
+        ax.axvline(value, color=ps.INK_SECONDARY, linewidth=0.8)
+        offset = -4 if align == "right" else 4
+        ax.annotate(label, (value, top * 0.97), xytext=(offset, 0), textcoords="offset points",
+                    ha=align, va="top", color=ps.INK, fontsize=8)
+    ax.set_xlabel("Total engagement per post (log scale)")
+    ax.set_ylabel("Posts")
+    ps.title(ax, "Engagement is strongly skewed",
+             f"{len(values):,} posts; a few posts collect far more engagement than the typical one")
+    ps.note(fig, f"{stats['zero']} posts have no engagement; {stats['over_1000']} have more than 1,000. "
+                 "Bins are equal widths on the log(1 + engagement) scale.")
+    return ps.save(fig, "engagement_distribution")
+
+
+def box_rows(ax, rows, colors):
+    """Horizontal boxes (quartiles, whiskers 5th-95th percentile) with labeled medians."""
+    stats = []
+    for label, d in rows:
+        stats.append({"label": f"{label}\n{d['posts']:,} posts", "med": d["median"], "q1": d["q1"],
+                      "q3": d["q3"], "whislo": d["p5"], "whishi": d["p95"], "fliers": []})
+    positions = list(range(len(rows), 0, -1))
+    parts = ax.bxp(stats, positions=positions, orientation="horizontal", widths=0.38,
+                   patch_artist=True, showfliers=False, manage_ticks=False)
+    for box, median, color in zip(parts["boxes"], parts["medians"], colors):
+        box.set_facecolor(color)
+        box.set_alpha(0.25)
+        box.set_edgecolor(color)
+        median.set_color(color)
+        median.set_linewidth(2.2)
+    for i, color in enumerate(colors):
+        for artist in parts["whiskers"][2 * i:2 * i + 2] + parts["caps"][2 * i:2 * i + 2]:
+            artist.set_color(color)
+            artist.set_linewidth(1)
+    for pos, (_, d) in zip(positions, rows):
+        low, high = d["median_95ci"]
+        ax.annotate(f"median {d['median']:.0f} (95% CI {low:.0f}-{high:.0f})", (d["p95"], pos),
+                    xytext=(6, 0), textcoords="offset points", va="center", color=ps.INK, fontsize=8)
+    ax.set_yticks(positions)
+    ax.set_yticklabels([s["label"] for s in stats])
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(0.4, len(rows) + 0.6)
+
+
+def original_shared_figure(groups):
+    fig, ax = ps.figure(height=2.6)
+    box_rows(ax, [("Original", groups["original"]), ("Shared", groups["shared"])],
+             [ps.SERIES[0], ps.SERIES[1]])
+    log1p_x(ax)
+    ax.set_xlabel("Total engagement per post (log scale)")
+    ps.title(ax, "Original and shared posts", "Boxes: middle half of posts; whiskers: 5th to 95th percentile")
+    ps.note(fig, "Shared posts include the page's re-shares of its own posts. Descriptive only; "
+                 "the comparison is tested in Phase 4 (hypothesis H1).")
+    return ps.save(fig, "original_vs_shared")
+
+
 def main():
     ps.apply()
     posts = load_clean()
@@ -117,6 +205,23 @@ def main():
 
     figures = [posts_per_month_figure(table), engagement_over_time_figure(table, split["test_start"])]
     busiest, quietest = table["posts"].idxmax(), table["posts"].idxmin()
+    years = by_year(posts, rng)  # first use of rng: keeps the yearly intervals fixed
+
+    values = posts["total_engagement"]
+    quantiles = values.quantile([0.1, 0.25, 0.5, 0.75, 0.9, 0.99])
+    totals = posts[["reactions", "comments", "shares"]].sum()
+    top_tenth = values.sort_values(ascending=False).head(len(values) // 10)
+    distribution = {
+        "median": float(values.median()), "mean": round(float(values.mean()), 1),
+        "quantiles": {f"p{round(q * 100)}": float(v) for q, v in quantiles.items()},
+        "max": int(values.max()), "zero": int((values == 0).sum()),
+        "over_1000": int((values > 1000).sum()),
+        "share_of_total": {k: round(float(v / totals.sum()), 4) for k, v in totals.items()},
+        "top_10pct_share_of_engagement": round(float(top_tenth.sum() / values.sum()), 4),
+    }
+    groups = {"original": describe(values[~posts["is_shared"]], rng),
+              "shared": describe(values[posts["is_shared"]], rng)}
+    figures += [distribution_figure(posts, distribution), original_shared_figure(groups)]
     summary = {
         "description": "Phase 2 exploration of all posts; written by src/explore.py.",
         "posts": len(posts),
@@ -129,7 +234,9 @@ def main():
             "quietest": [f"{quietest:%Y-%m}", int(table.loc[quietest, "posts"])],
             "share_shared": round(float(posts["is_shared"].mean()), 4),
         },
-        "engagement_by_year": by_year(posts, rng),
+        "engagement_by_year": years,
+        "engagement_distribution": distribution,
+        "original_vs_shared": groups,
         "monthly": [{"month": f"{m:%Y-%m}", "posts": int(r["posts"]), "original": int(r["original"]),
                      "shared": int(r["shared"]), "median": float(r["median"]), "q1": float(r["q1"]),
                      "q3": float(r["q3"])} for m, r in table.iterrows()],
@@ -139,6 +246,11 @@ def main():
     print(f"Saved {SUMMARY.relative_to(ROOT).as_posix()}")
     for path in figures:
         print(f"Saved {path.relative_to(ROOT).as_posix()}")
+    for name, block in [("original/shared", groups)]:
+        print(f"Median engagement by {name}:")
+        for key, d in block.items():
+            print(f"  {key}: {d['median']:.0f} (95% CI {d['median_95ci'][0]:.0f}-"
+                  f"{d['median_95ci'][1]:.0f}), {d['posts']} posts")
     print("Median engagement by year:")
     for year, row in summary["engagement_by_year"].items():
         print(f"  {year}: {row['median']:.0f} (95% CI {row['median_95ci'][0]:.0f}-{row['median_95ci'][1]:.0f}), "

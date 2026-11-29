@@ -50,6 +50,55 @@
    ]
   }
  },
+ "engagement_distribution": {
+  "median": 31.0,
+  "mean": 81.6,
+  "quantiles": {
+   "p10": 5.0,
+   "p25": 12.0,
+   "p50": 31.0,
+   "p75": 77.0,
+   "p90": 162.10000000000014,
+   "p99": 754.7299999999998
+  },
+  "max": 9645,
+  "zero": 24,
+  "over_1000": 11,
+  "share_of_total": {
+   "reactions": 0.7991,
+   "comments": 0.0181,
+   "shares": 0.1827
+  },
+  "top_10pct_share_of_engagement": 0.5619
+ },
+ "original_vs_shared": {
+  "original": {
+   "posts": 1369,
+   "median": 48.0,
+   "median_95ci": [
+    44.0,
+    51.0
+   ],
+   "mean": 104.7,
+   "p5": 6.0,
+   "q1": 22.0,
+   "q3": 98.0,
+   "p95": 311.99999999999864
+  },
+  "shared": {
+   "posts": 481,
+   "median": 9.0,
+   "median_95ci": [
+    8.0,
+    10.0
+   ],
+   "mean": 16.0,
+   "p5": 1.0,
+   "q1": 5.0,
+   "q3": 17.0,
+   "p95": 49.0
+  }
+ },
  "monthly": [
   {
    "month": "2023-10",

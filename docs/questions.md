@@ -43,8 +43,11 @@ median, and 59 of the 62 originals are posts in the data (within two minutes). I
 collection, 13 of 28 originals were missing, which revealed incomplete months (Q13).
 
 **Q6. Are photo counts reliable enough to use as a feature?** *Partly answered.*
-Approximate by design; 17 unrelated posts show exactly 81 photos, a likely artifact. A coarse
-version (none, few, many) may be more robust than the raw count. To be decided in Phase 3.
+Not as collected. Single-image posts are recorded as 0 photos: all 17 cover-photo updates,
+which contain one image each, have a count of 0, and no post has a count of 1 (or 6). The count
+therefore detects albums of two or more photos only, and the 1,169 posts with a count of 0 mix
+single-image and text-only posts. 17 unrelated posts show exactly 81 photos, a further artifact.
+This affects H2 and H3 as written; found in Phase 2 before any engagement comparison by media.
 
 **Q7. Do the newest posts have complete engagement?** *Partly answered.*
 Under the rule fixed in advance, yes: posts aged 0–6 and 7–13 days have medians at 100% and 120%
