@@ -4,8 +4,8 @@ A record of the project, phase by phase: methods, results, decisions and revisio
 decisions and open questions are collected in [questions.md](questions.md). The RQ1 hypotheses and
 analysis plan were fixed before exploration in [hypotheses.md](hypotheses.md) (2026-11-30).
 
-**Status (2026-11-30):** Phase 1 complete, revised once (Revision 1: re-collection of the raw
-data). Phase 2 in progress.
+**Status (2026-11-30):** Phase 1 complete, revised twice (Revision 1: re-collection of the
+posts; Revision 2: re-collection of the media). Phase 2 in progress.
 
 ## Phase 1: setup, data checks and de-identification (2026-11-29)
 
@@ -19,21 +19,24 @@ between 2023-10-05 and 2026-11-27. Posts were collected by automated extraction 
 web browser, month by month using the page's date filter, reading post details from the page's
 accessibility labels. A first collection on 2026-11-28 and 2026-11-29 was incomplete; the page was
 re-collected in full on 2026-11-29 (Revision 1). Reaction, comment and share counts are a single
-snapshot taken on 2026-11-29. The page did not post between July 2021 and October 2023.
+snapshot taken on 2026-11-29. The media of each post were collected separately on 2026-11-30,
+because the post file does not register single images (Revision 2). The page did not post
+between July 2021 and October 2023.
 
 Each post has its posting time, day of week, whether it is a share of another post (and if so the
-source page and original posting time), reaction, comment and share counts, total engagement, an
-approximate photo count, a video flag, the caption up to Facebook's "See more" cut-off, and the
-names of the pages involved.
+source page and original posting time), reaction, comment and share counts, total engagement,
+the caption up to Facebook's "See more" cut-off, and the names of the pages involved. The media
+file adds whether the post has an image, the approximate number of images, the layout (none,
+single image or album) and whether it has a video.
 
 ### Work
 
 | Step | Output |
 |---|---|
 | Environment | Python 3.14.6, pinned `requirements.txt` and `requirements-lock.txt`; `src/check_setup.py` |
-| Data fingerprint | `configs/raw_manifest.json` (SHA-256, size, shape, date range, earlier versions), written by `src/make_manifest.py` |
-| Loader | `src/data.py`: verifies the SHA-256, then parses times, flags and counts; empty cells become missing values |
-| Integrity checks | `src/check_raw.py`: ten PASS/FAIL rules plus a count of data quirks and two completeness measures |
+| Data fingerprint | `configs/raw_manifest.json` and `configs/media_manifest.json` (SHA-256, size, shape, date range, earlier versions), written by `src/make_manifest.py` |
+| Loader | `src/data.py`: `load_raw()` and `load_media()` verify the SHA-256, then parse times, flags and counts; empty cells become missing values |
+| Integrity checks | `src/check_raw.py`: ten PASS/FAIL rules for the post file and six for the media file, plus a count of data quirks and two completeness measures |
 | De-identification | `src/deidentify.py` -> `data/processed/posts_clean.csv`; `src/check_deidentify.py`; `src/review_sample.py` |
 | Time split | `src/split.py` -> `configs/split.json`; `src/check_split.py` |
 
@@ -42,7 +45,8 @@ names of the pages involved.
 All integrity rules pass: 1,850 rows with unique ids; posting times within the collection
 window; total engagement equals the sum of reactions, comments and shares in every row; the
 recorded day of week matches every posting date; no negative counts; and the loader rejects a
-modified copy of the file.
+modified copy of the file. The media file has one row per post in the same order, and its image
+flag and layout agree with its image count in every row.
 
 Data quirks to be handled in cleaning:
 
@@ -51,8 +55,10 @@ Data quirks to be handled in cleaning:
 | Shared posts without a source page | 62 of 481 | Re-shares of the page's own posts: only the page is listed, and the original is 24 days older on median |
 | Shared posts without an original time | 12 | Missing in the extraction |
 | Source page names ending in ", view story" | 26 | Link text captured with the page name |
-| Photo count of exactly 81 | 17 | Unrelated posts across three years; likely a labeling artifact of large albums |
-| Photo count of 50 or more | 77 | Large albums; counts approximate |
+| Post-file photo count of 0 for single images | 870 of 1,169 posts with a count of 0 | The post file does not register single images; replaced by the media file (Revision 2) |
+| Image count of exactly 81 | 17 | Unrelated posts across three years; likely a labeling artifact of large albums |
+| Image count of 50 or more | 83 | Large albums; counts approximate |
+| Video flag differs between the post and media files | 2 | The media file is used |
 | Posts sharing a caption with another post | 185 (56 groups) | Mostly recurring caption templates on original posts (78%) |
 | Empty caption; empty page name | 1; 1 | — |
 | Zero engagement | 24 | — |
@@ -193,6 +199,43 @@ replaced split and the reason in `configs/split.json`). The test set had not bee
 rule chose the same test start (2026-07-01); the first test post is now 2026-07-01 instead of
 2026-07-29, because July 2026 is complete.
 
+### Revision 2: media re-collection (2026-11-30)
+
+**Problem.** During the exploration (Phase 2), before any comparison of engagement by media type,
+the post file's photo count turned out to record single images as zero. All 17 cover-photo
+updates, which contain one image each, had a count of 0, and no post had a count of 1. The count
+detected albums of two or more photos only, so the 1,169 posts with a count of 0 mixed
+single-image and text-only posts. This made the media hypotheses (H2, H3) untestable as written.
+
+**Fix.** The media of every post were collected again on 2026-11-30, in a separate file with one
+row per post: whether it has an image, the number of images, the layout (none, single image or
+album) and whether it has a video. The file is matched to the post file by posting time, so the
+engagement snapshot (2026-11-29) and the frozen split are unchanged. It has its own manifest
+(`configs/media_manifest.json`) and loader (`data.load_media()`), and `src/check_raw.py` checks
+it alone and against the post file. The cleaned table takes all four media columns from the
+media file and drops the post file's photo count (`src/deidentify.py`).
+
+**Checks.**
+
+| Check | Result |
+|---|---|
+| Rows matched to the post file by posting time, same order | 1,850 of 1,850 |
+| Posts with a post-file count of 0 that have a single image | 870 of 1,169 |
+| Cover-photo updates recorded as one image | 14 of 17 (the other 3 show two images) |
+| Albums (post-file count 2 or more) with the same count | 647 of 681; media count larger in 32, smaller in 2 |
+| Video flag agrees with the post file | 1,848 of 1,850 |
+| Image count of exactly 81 | 17 posts, as in the post file (a labeling artifact of large albums) |
+
+The media file has 871 posts with a single image, 691 albums and 288 posts without an image;
+202 posts have a video. Two status updates whose content is no longer available are recorded
+as albums (68 and 21 images) and could not be verified.
+
+**Consequence for the hypotheses.** The media variables now come from a collection made after
+the hypotheses were fixed, but before any engagement comparison by media type. H2 and H3 are
+tested as written, with the media file's image count in place of the post file's photo count.
+Of the post file's 681 albums, 11 fall in a different band with the media count (9 move from
+2–9 to 10 or more; 2 are no longer albums).
+
 ## Phase 2: exploration (2026-11-30, in progress)
 
 ### Decisions after the hypotheses were fixed
@@ -202,3 +245,8 @@ the calendar changes every year. Under the rule stated in [hypotheses.md](hypoth
 (class periods versus breaks) therefore becomes exploratory, the Holm correction covers H1–H4,
 and class periods will be inferred from the page's own posts in Phase 3. This follows the
 pre-specified plan and is not a deviation from it.
+
+**Media variables (2026-11-30).** Preparing the first media figure showed that the post file's
+photo count records single images as zero (no post had a count of 1). The figure was not drawn
+and no engagement comparison by media type was examined; the media were re-collected (Revision
+2) and the figure was drawn from the media file. H2 and H3 are tested as written.

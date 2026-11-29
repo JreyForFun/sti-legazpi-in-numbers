@@ -9,6 +9,8 @@ project write-up.
   2026-11-29. Times in Philippine time (UTC+8). First collection: 1,469 posts (superseded).
 - Train 1,516 posts (to 2026-06-30), test 334 (18.1%, from 2026-07-01); median engagement 36 vs
   18.
+- Media (separate collection, 2026-11-30): 871 single images, 691 albums, 288 without an image;
+  202 videos. The post file's photo count recorded single images as 0 and is not used.
 
 ## Checks passed
 
@@ -40,8 +42,9 @@ Reproduce with the four `src/check_*.py` scripts.
 - 481 shared posts (26.0%). 62 have no source page (re-shares of the page's own posts, originals
   24 days older on median) and 12 no original time.
 - 26 source page names end in ", view story", an extraction artifact.
-- Photo count: 1,169 posts with none, 77 with 50 or more (maximum 247). Exactly 81 appears on 17
-  unrelated posts, which suggests a labeling artifact of large albums rather than true counts.
+- Post-file photo count: single images recorded as 0 (870 of the 1,169 zero-count posts have one
+  image in the media file); replaced by the media file. Image count of exactly 81 on 17 unrelated
+  posts in both files, a labeling artifact of large albums; 83 posts with 50 or more images.
 - 185 posts share a caption with another post (56 groups; one caption used 27 times). Most
   (78%) are original posts, so these are mainly recurring templates, not repeated shares.
 - 1 empty caption, 1 empty page name. 24 posts with zero engagement.
@@ -64,6 +67,10 @@ Reproduce with the four `src/check_*.py` scripts.
   cut-off.
 - A config keyed by post id would have silently cut three unrelated captions after the
   renumbering; the cuts now carry the posting time as a guard.
+- The first media figure crashed on an empty "1 photo" group: no post had a photo count of 1.
+  Cover-photo updates (one image each) all had a count of 0, so single images had been counted
+  as none. Caught before any media result was seen; the media were re-collected separately so
+  the engagement snapshot and the split did not change.
 
 - Every caption with Facebook's cut-off mark kept going after it: page labels, link previews and
   other people's comments. One rule (cut at the mark) removed all of them.
@@ -107,5 +114,7 @@ Reproduce with the four `src/check_*.py` scripts.
   the caption.
 - Engagement is a single snapshot (2026-11-29): older posts have had longer to collect engagement,
   and the page's follower count grew over the period.
-- Photo counts are approximate (read from image accessibility labels).
+- Image counts are approximate (read from image accessibility labels) and come from a second
+  collection on 2026-11-30, matched to the posts by posting time; the first collection did not
+  register single images (Revision 2).
 - The page did not post between July 2021 and October 2023.

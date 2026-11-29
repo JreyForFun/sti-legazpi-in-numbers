@@ -42,12 +42,14 @@ Yes: the 62 such posts list only STI College Legazpi, their originals are 24 day
 median, and 59 of the 62 originals are posts in the data (within two minutes). In the first
 collection, 13 of 28 originals were missing, which revealed incomplete months (Q13).
 
-**Q6. Are photo counts reliable enough to use as a feature?** *Partly answered.*
-Not as collected. Single-image posts are recorded as 0 photos: all 17 cover-photo updates,
-which contain one image each, have a count of 0, and no post has a count of 1 (or 6). The count
-therefore detects albums of two or more photos only, and the 1,169 posts with a count of 0 mix
-single-image and text-only posts. 17 unrelated posts show exactly 81 photos, a further artifact.
-This affects H2 and H3 as written; found in Phase 2 before any engagement comparison by media.
+**Q6. Are photo counts reliable enough to use as a feature?** *Answered (after Revision 2).*
+The post file's count is not: it records single images as 0 photos (all 17 cover-photo updates
+have a count of 0, and no post has a count of 1), so it detects albums only. The media were
+re-collected in a separate file that records single images (871), albums (691) and posts
+without an image (288); it replaces the post file's count. Image counts remain approximate, and
+17 unrelated posts show exactly 81 images, a labeling artifact; the album bands used for H3 (1,
+2–9, 10 or more) are not affected by it. Found in Phase 2 before any engagement comparison by
+media type. Evidence: `src/check_raw.py` (media checks), [report.md](report.md) (Revision 2).
 
 **Q7. Do the newest posts have complete engagement?** *Partly answered.*
 Under the rule fixed in advance, yes: posts aged 0–6 and 7–13 days have medians at 100% and 120%

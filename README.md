@@ -53,7 +53,7 @@ venv/bin/python -m pip install -r requirements.txt
 
 | Command | What it does |
 |---|---|
-| `venv\Scripts\python src\make_manifest.py` | Records the raw file's SHA-256, shape and date range; replacing it needs `--force --reason` |
+| `venv\Scripts\python src\make_manifest.py` | Records the raw post file's SHA-256, shape and date range (`--media` for the media file); replacing a file needs `--force --reason` |
 | `venv\Scripts\python src\deidentify.py` | Cleans captions and masks personal names, writing `data/processed/posts_clean.csv` (needs the private word lists) |
 | `venv\Scripts\python src\deidentify.py --candidates` | Lists name candidates not yet reviewed |
 | `venv\Scripts\python src\review_sample.py` | Draws the 100 captions for the manual review; `--summary` prints the recorded reviews |
@@ -64,7 +64,7 @@ venv/bin/python -m pip install -r requirements.txt
 | Command | What it checks |
 |---|---|
 | `venv\Scripts\python src\check_setup.py` | Python version, pinned packages, a test regression and a test figure |
-| `venv\Scripts\python src\check_raw.py` | The raw data: fingerprint, row count, ids, dates, engagement sums, weekdays; lists data quirks |
+| `venv\Scripts\python src\check_raw.py` | The raw post and media files: fingerprints, row count, ids, dates, engagement sums, weekdays, media consistency; lists data quirks |
 | `venv\Scripts\python src\check_deidentify.py` | De-identification: rules on known examples, no leftover comment text or names, every candidate reviewed |
 | `venv\Scripts\python src\check_split.py` | The time split: reproducible, disjoint, every training post older than every test post, frozen |
 
