@@ -36,7 +36,16 @@ def check_rules():
     """Cleaning and masking rules on constructed examples with known answers."""
     pattern = captions.name_span_pattern({"juan", "dela", "cruz", "ana", "reyes"})
     common = {"hospitality", "and", "tourism", "congratulations", "led", "the"}
+    mark = captions.ELLIPSIS
+
+    def body_and_truncated(raw):
+        body, flags = captions.cut_structure(raw)
+        return body, flags["truncated"]
+
     cases = [
+        (body_and_truncated(f"Visit the Admissions Offi{mark}"), ("Visit the Admissions Offi", True)),
+        (body_and_truncated(f"Enroll now{mark} See more Ana Reyes"), ("Enroll now", True)),
+        (body_and_truncated("Enroll now"), ("Enroll now", False)),
         (captions.cut_structure(f"Big news{captions.ELLIPSIS} College & university "
                                 "Juan Cruz so proud!")[0], "Big news"),
         (captions.cut_structure("Watch this 0:00 / 0:23 Ana Reyes wow")[0], "Watch this"),

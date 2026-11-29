@@ -45,13 +45,18 @@ def cut_structure(raw):
     Takes the raw caption: the cut at "…" happens before normalization, because NFKC turns
     "…" into "...", which authors also type. Returns (body, flags) where flags has truncated,
     unavailable and page_update.
+
+    A caption counts as truncated when it contains "…", with or without text after it: the
+    collection tool writes "…" where Facebook cut the caption, and captions ending in a bare
+    "…" match the length and endings of captions with text after the mark.
     """
-    flags = {"truncated": ELLIPSIS in raw,
+    head, mark, _ = raw.partition(ELLIPSIS)
+    flags = {"truncated": bool(mark),
              "unavailable": UNAVAILABLE in raw,
              "page_update": bool(PAGE_UPDATE.match(raw))}
     if flags["page_update"]:
         return "", flags
-    body = normalize(raw.split(ELLIPSIS, 1)[0])
+    body = normalize(head)
     body = body.replace(CATEGORY_LABEL, " ")
     for marker in CUT_MARKERS:
         match = marker.search(body)
@@ -81,6 +86,7 @@ CANDIDATE_RUNS = [
     re.compile(rf"\b{TITLE_WORD}(?:\s+(?:{PARTICLE}\s+)?(?:{TITLE_WORD}|{INITIAL})){{1,4}}"),
     re.compile(rf"\b{CAPS_WORD}(?:\s+{CAPS_WORD}){{1,3}}\b"),
     re.compile(rf"\b{TITLE_WORD}\b"),
+    re.compile(rf"\b{CAPS_WORD}\b"),  # a lone upper-case word, e.g. a surname after an initial
     SURNAME_FIRST,
 ]
 WORDS = re.compile(rf"[{UPPER}{LOWER}]{{2,}}")
