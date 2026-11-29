@@ -11,7 +11,9 @@ import pandas as pd
 
 import captions
 import deidentify
-from data import COUNT_COLUMNS, load_raw
+from data import load_media, load_raw
+
+ENGAGEMENT = ["reactions", "comments", "shares", "total_engagement"]
 
 LEFTOVERS = {
     "cut-off mark": captions.ELLIPSIS,
@@ -70,6 +72,7 @@ def check_rules():
 
 def main():
     raw = load_raw()
+    media = load_media()
     if not deidentify.OUTPUT.exists():
         print("FAIL  Output: run src/deidentify.py first")
         sys.exit(1)
@@ -83,9 +86,12 @@ def main():
 
     results = [check_rules()]
     same_rows = list(clean["post_id"]) == list(raw["post_id"])
-    same_counts = all((clean[c].values == raw[c].values).all() for c in COUNT_COLUMNS)
+    same_counts = all((clean[c].values == raw[c].values).all() for c in ENGAGEMENT)
     results.append(("Same posts and counts", same_rows and same_counts,
-                    f"{len(clean):,} posts; engagement and photo counts unchanged"))
+                    f"{len(clean):,} posts; engagement counts unchanged"))
+    same_media = all((clean[c].values == media[c].values).all() for c in deidentify.MEDIA)
+    results.append(("Media from the media file", same_media and "photo_count" not in clean.columns,
+                    f"{', '.join(deidentify.MEDIA)} match the media file; post-file photo count dropped"))
     results.append(("No raw caption column", "caption" not in clean.columns,
                     "output has caption_clean only"))
 

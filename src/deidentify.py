@@ -2,7 +2,8 @@
 
 Captions are cut to the caption text itself (removing comments, link previews and page labels),
 normalized, and personal names are replaced by [NAME]. Source page names get the same
-treatment. Name masking uses two private, hand-reviewed word lists in data/private/; the run
+treatment. Media columns come from the separately collected media file (matched by posting
+time), which records single images; the post file's photo count, which does not, is dropped. Name masking uses two private, hand-reviewed word lists in data/private/; the run
 stops if any name candidate in the captions has not been reviewed.
 
 Usage:
@@ -16,7 +17,7 @@ import sys
 import pandas as pd
 
 import captions
-from data import PROCESSED, ROOT, TIME_FORMAT, load_raw
+from data import PROCESSED, ROOT, TIME_FORMAT, load_media, load_raw
 
 PRIVATE = ROOT / "data" / "private"
 NAME_WORDS = PRIVATE / "name_words.txt"
@@ -25,9 +26,10 @@ CUTS = ROOT / "configs" / "caption_cuts.json"
 OUTPUT = PROCESSED / "posts_clean.csv"
 VIEW_STORY = ", view story"
 
+MEDIA = ["has_image", "image_count", "image_layout", "has_video"]
 COLUMNS = ["post_id", "posted_at", "day_of_week", "is_shared", "shared_from",
            "original_posted_at", "reactions", "comments", "shares", "total_engagement",
-           "photo_count", "has_video", "caption_clean", "caption_truncated",
+           *MEDIA, "caption_clean", "caption_truncated",
            "caption_unavailable", "page_update", "names_masked", "all_page_names"]
 
 
@@ -85,7 +87,17 @@ def clean_page_names(names, pattern, common):
     return "; ".join(captions.mask_names(part, pattern, common)[0] for part in parts)
 
 
-def build(posts):
+def with_media(posts, media):
+    """The posts with their media columns taken from the media file, matched by posting time."""
+    if list(media["posted_at"]) != list(posts["posted_at"]):
+        raise ValueError("the media file does not match the posts row by row")
+    combined = posts.drop(columns=["photo_count", "has_video"]).reset_index(drop=True)
+    for column in MEDIA:
+        combined[column] = media[column].to_numpy()
+    return combined
+
+
+def build(posts, media):
     bodies, flags = caption_bodies(posts)
     texts = bodies + page_name_parts(posts)
     common = captions.common_words(texts)
@@ -96,7 +108,7 @@ def build(posts):
     pattern = captions.name_span_pattern(read_word_list(NAME_WORDS))
     masked = [captions.mask_names(body, pattern, common) for body in bodies]
 
-    clean = posts.drop(columns=["caption"]).copy()
+    clean = with_media(posts, media).drop(columns=["caption"])
     clean["caption_clean"] = [text for text, _ in masked]
     clean["names_masked"] = [n for _, n in masked]
     for key in ["truncated", "unavailable"]:
@@ -119,7 +131,7 @@ def main():
             print(f"  {word}")
         sys.exit(1 if missing else 0)
 
-    clean = build(posts)
+    clean = build(posts, load_media())
     PROCESSED.mkdir(parents=True, exist_ok=True)
     clean.to_csv(OUTPUT, index=False, encoding="utf-8")
     print(f"Saved {OUTPUT.relative_to(ROOT).as_posix()}: {len(clean):,} posts, "
