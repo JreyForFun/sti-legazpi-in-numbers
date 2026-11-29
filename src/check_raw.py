@@ -1,6 +1,6 @@
-"""Integrity checks of the raw post data, plus a count of known data quirks.
+"""Integrity checks of the raw post data and the media data, plus a count of known data quirks.
 
-PASS/FAIL lines are integrity rules the raw file must satisfy. NOTE lines count quirks that the
+PASS/FAIL lines are integrity rules the raw files must satisfy. NOTE lines count quirks that the
 cleaning step has to handle; they do not fail the check.
 
 Usage:
@@ -15,7 +15,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from data import COLUMNS, COUNT_COLUMNS, MANIFEST, PAGE_NAME, RAW_CSV, SNAPSHOT, load_raw
+from data import (COLUMNS, COUNT_COLUMNS, MANIFEST, MEDIA_COLUMNS, MEDIA_CSV, MEDIA_MANIFEST,
+                  PAGE_NAME, RAW_CSV, SNAPSHOT, load_media, load_raw)
 
 EXPECTED_ROWS = 1850
 LATE_START_DAY = 10  # a month whose first collected post is this late may be incomplete
@@ -50,19 +51,60 @@ def integrity_checks(posts):
     ]
 
 
-def check_refuses_changed_file():
+def check_refuses_changed_file(path=RAW_CSV, loader=load_raw, name="Changed file refused"):
     """The loader rejects a copy of the raw file with one extra byte."""
     with tempfile.TemporaryDirectory() as folder:
-        copy = Path(folder) / RAW_CSV.name
-        shutil.copy(RAW_CSV, copy)
+        copy = Path(folder) / path.name
+        shutil.copy(path, copy)
         with open(copy, "a", encoding="utf-8") as f:
             f.write("\n")
         try:
-            load_raw(copy)
+            loader(copy)
             refused = False
         except ValueError:
             refused = True
-    return "Changed file refused", refused, "a copy with one extra byte is rejected"
+    return name, refused, "a copy with one extra byte is rejected"
+
+
+def media_checks(posts, media):
+    """Rules the media file must satisfy, alone and against the post file."""
+    manifest = json.loads(MEDIA_MANIFEST.read_text(encoding="utf-8"))
+    count, layout = media["image_count"], media["image_layout"]
+    layout_ok = ((layout == "none") == (count == 0)) & ((layout == "single") == (count == 1)) \
+        & ((layout == "album") == (count >= 2))
+    return [
+        ("Media fingerprint", True, f"SHA-256 matches the media manifest ({manifest['sha256'][:12]}...)"),
+        ("Media columns", list(media.columns) == MEDIA_COLUMNS, f"{len(media.columns)} expected columns"),
+        ("Media: one row per post, same order",
+         list(media["posted_at"]) == list(posts["posted_at"]) and media["posted_at"].is_unique,
+         f"{len(media):,} rows matched to the post file by posting time"),
+        ("Media: image flag matches count", bool((media["has_image"] == (count > 0)).all()),
+         f"{int((media['has_image'] != (count > 0)).sum())} mismatches"),
+        ("Media: layout matches count", bool(layout_ok.all()),
+         "none = 0, single = 1, album = 2 or more images"),
+        check_refuses_changed_file(MEDIA_CSV, load_media, "Changed media file refused"),
+    ]
+
+
+def media_notes(posts, media):
+    """How the media file compares with the media fields of the post file."""
+    count, old = media["image_count"], posts["photo_count"]
+    album = old >= 2
+    zero = old == 0
+    layouts = media["image_layout"].value_counts()
+    return [
+        f"Media layouts: single image {layouts.get('single', 0):,}, album {layouts.get('album', 0):,}, "
+        f"no image {layouts.get('none', 0):,}; video {int(media['has_video'].sum())}; "
+        f"image and video {int((media['has_image'] & media['has_video']).sum())}",
+        f"Media: image count exactly 81 in {int((count == 81).sum())} posts (artifact also in the post "
+        f"file); maximum {count.max()}",
+        f"Media vs post file: posts with photo_count 0 that have a single image: "
+        f"{int((zero & (media['image_layout'] == 'single')).sum())} of {int(zero.sum()):,}; "
+        f"video flags agree in {int((media['has_video'] == posts['has_video']).sum()):,} posts",
+        f"Media vs post file: albums (photo_count >= 2) with the same count {int((count[album] == old[album]).sum())} "
+        f"of {int(album.sum())}; media count larger {int((count[album] > old[album]).sum())}, "
+        f"smaller {int((count[album] < old[album]).sum())}",
+    ]
 
 
 def quirks(posts):
@@ -120,16 +162,18 @@ def quirks(posts):
 def main():
     try:
         posts = load_raw()
+        media = load_media()
     except (FileNotFoundError, ValueError) as error:
         print(f"FAIL  Loading: {error}")
         sys.exit(1)
 
     passed = True
-    for name, ok, detail in integrity_checks(posts) + [check_refuses_changed_file()]:
+    checks = integrity_checks(posts) + [check_refuses_changed_file()] + media_checks(posts, media)
+    for name, ok, detail in checks:
         passed &= ok
         print(f"{'PASS' if ok else 'FAIL'}  {name}: {detail}")
     print()
-    for line in quirks(posts):
+    for line in quirks(posts) + media_notes(posts, media):
         print(f"NOTE  {line}")
     print("\nAll integrity checks passed." if passed else "\nSome integrity checks FAILED.")
     sys.exit(0 if passed else 1)

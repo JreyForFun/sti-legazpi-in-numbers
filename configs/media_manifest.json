@@ -1,0 +1,18 @@
+{
+ "description": "Media of each post (image presence, image count, single image or album, video), collected on 2026-11-30 by automated in-browser extraction because the post file records single images as zero photos. One row per post, matched to the post file by posting time.",
+ "file": "data/raw/sti_legazpi_fb_media_2023-10_to_2026-11.csv",
+ "sha256": "918f325ec1f2cc8fb63c89ec5d17356aa560e0ccbf9098a45e04a2ce63c8dabc",
+ "size_bytes": 54635,
+ "rows": 1850,
+ "columns": [
+  "posted_at",
+  "has_image",
+  "image_count",
+  "image_layout",
+  "has_video"
+ ],
+ "first_posted_at": "2023-10-05 09:25",
+ "last_posted_at": "2026-11-27 22:23",
+ "collected": "2026-11-30",
+ "previous_versions": []
+}
