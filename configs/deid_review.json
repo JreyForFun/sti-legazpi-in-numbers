@@ -1,9 +1,30 @@
 {
- "description": "Manual review of 100 random cleaned captions (src/review_sample.py, seed 20261129), read in full for any remaining personal name and for masks covering non-names. Reviewed on 2026-11-29 against the output of the first complete name list.",
- "sample_size": 100,
- "seed": 20261129,
- "post_ids": [6, 49, 54, 65, 79, 98, 123, 128, 147, 167, 170, 181, 187, 196, 205, 226, 242, 258, 271, 274, 311, 315, 325, 327, 348, 352, 368, 375, 378, 397, 404, 406, 415, 427, 462, 493, 507, 533, 568, 572, 581, 591, 617, 619, 638, 647, 651, 653, 656, 681, 695, 720, 723, 747, 751, 754, 762, 766, 769, 771, 784, 797, 833, 837, 845, 846, 865, 890, 925, 930, 933, 942, 955, 991, 1010, 1054, 1103, 1111, 1138, 1167, 1185, 1190, 1193, 1198, 1212, 1234, 1250, 1263, 1279, 1291, 1321, 1350, 1353, 1372, 1386, 1387, 1406, 1438, 1442, 1452],
- "residual_name_post_ids": [348],
- "over_masked_post_ids": [930, 991, 1372, 1386],
- "corrections": "The residual name (a truncated first name classified as a non-name) was moved to the name list. Three over-masks of a campus or school name were corrected by moving the place words to the non-name list; one ambiguous team name was left masked. A check of every context of other place-like name words led to two further moves to the non-name list."
+ "description": "Manual reviews of 100 random cleaned captions (src/review_sample.py, seed 20261129), each read in full for any remaining personal name and for masks covering non-names. Each review is tied to the raw file it was made on; post ids refer to that file. The latest review of the current raw file is the one reported.",
+ "reviews": [
+  {
+   "name": "Review 1 (first collection)",
+   "date": "2026-11-29",
+   "raw_sha256": "7b799cd50a4cab731354088ab6087e92993360df64949d7a9753e2bda885e77e",
+   "sample_size": 100,
+   "seed": 20261129,
+   "post_ids": [6, 49, 54, 65, 79, 98, 123, 128, 147, 167, 170, 181, 187, 196, 205, 226, 242, 258, 271, 274, 311, 315, 325, 327, 348, 352, 368, 375, 378, 397, 404, 406, 415, 427, 462, 493, 507, 533, 568, 572, 581, 591, 617, 619, 638, 647, 651, 653, 656, 681, 695, 720, 723, 747, 751, 754, 762, 766, 769, 771, 784, 797, 833, 837, 845, 846, 865, 890, 925, 930, 933, 942, 955, 991, 1010, 1054, 1103, 1111, 1138, 1167, 1185, 1190, 1193, 1198, 1212, 1234, 1250, 1263, 1279, 1291, 1321, 1350, 1353, 1372, 1386, 1387, 1406, 1438, 1442, 1452],
+   "residual_name_post_ids": [348],
+   "over_masked_post_ids": [930, 991, 1372, 1386],
+   "corrections": "The residual name (a truncated first name classified as a non-name) was moved to the name list. Three over-masks of a campus or school name were corrected by moving the place words to the non-name list; one ambiguous team name was left masked. A check of every context of other place-like name words led to two further moves to the non-name list.",
+   "superseded_because": "The raw file was re-collected (381 posts added). The revised cleaning also found that lone upper-case words had never been name candidates, which left some surnames unmasked in this version; this review did not detect that."
+  },
+  {
+   "name": "Review 2 (re-collected data)",
+   "date": "2026-11-29",
+   "raw_sha256": "8d156c9543f75d392b03ad0ad929ca9186d8603b433b3038c9af72184dfcec36",
+   "sample_size": 100,
+   "seed": 20261129,
+   "post_ids": [14, 52, 54, 60, 89, 93, 120, 128, 150, 168, 181, 204, 222, 228, 242, 251, 274, 292, 308, 312, 340, 370, 379, 404, 406, 420, 422, 507, 542, 573, 590, 628, 642, 651, 658, 674, 688, 707, 739, 743, 744, 756, 757, 781, 856, 867, 884, 907, 968, 970, 990, 1038, 1058, 1065, 1074, 1079, 1105, 1108, 1116, 1204, 1210, 1215, 1223, 1260, 1279, 1290, 1293, 1331, 1355, 1363, 1378, 1379, 1390, 1455, 1467, 1497, 1501, 1527, 1533, 1534, 1548, 1551, 1567, 1571, 1574, 1584, 1615, 1628, 1662, 1685, 1695, 1698, 1725, 1733, 1753, 1754, 1766, 1799, 1828, 1842],
+   "captions_with_mask": 7,
+   "residual_name_post_ids": [],
+   "over_masked_post_ids": [],
+   "notes": "Judgment calls: a photography business page name (shares albums to the page) and the school mascot's name were kept, consistent with keeping organization and page names. Run-together words were checked across all captions (15 distinct, all brands or acronyms). One caption contains leftover interface text from a page suggestion; it holds no personal data and is listed for the text clean-up in Phase 3.",
+   "corrections": "None needed."
+  }
+ ]
 }
