@@ -38,3 +38,25 @@ version (none, few, many) may be more robust than the raw count. To be decided i
 **Q7. Do the newest posts have complete engagement?** *Open (Phase 1, time split).*
 30 posts were published in the 14 days before the snapshot and may still have been collecting
 engagement.
+
+## Privacy
+
+**Q8. Does the caption field contain text other than the caption?** *Answered.*
+Yes. After Facebook's "See more" mark, the extraction captured page labels, link previews, video
+player times, caption repeats and comments with their authors' names. All text after the mark is
+removed, plus four manual cuts. Evidence: [ethics.md](ethics.md), `src/check_deidentify.py`.
+
+**Q9. Why cut by structure instead of detecting comments?** *Answered.*
+A name or comment detector misses some cases, especially in mixed English and Filipino text.
+Cutting at the mark removes every comment regardless of its wording. Only posts with comments
+can contain comment text, which limited the manual review to 51 untruncated captions.
+
+**Q10. How complete is the name masking?** *Answered.*
+In 100 random cleaned captions, 1 still contained a name (1.0%, 95% CI 0.2–5.4%) and 4 had a
+non-name masked (4.0%, 1.6–9.8%), before the corrections made after the review. Because masking
+cannot be guaranteed complete, no caption text is released.
+Evidence: `src/review_sample.py --summary`, `configs/deid_review.json`.
+
+**Q11. Does masking affect the text analysis (RQ3)?** *Open (Phase 5).*
+Masked names become the token `[NAME]`, which itself marks posts that name individuals (for
+example achievements). The effect on classification is to be checked in Phase 5.

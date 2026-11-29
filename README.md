@@ -20,8 +20,9 @@ classified automatically from captions.
 ## Data and privacy
 
 The raw post data include captions, which may contain names of private individuals. Raw data are
-not stored in this repository. Captions are de-identified by a script before analysis, and only
-de-identified data or derived features will be released.
+not stored in this repository. Captions are cut to the caption text (removing captured comments)
+and personal names are masked before analysis; see [docs/ethics.md](docs/ethics.md). Only
+derived, non-textual features will be released.
 
 ## Setup
 
@@ -50,6 +51,9 @@ venv/bin/python -m pip install -r requirements.txt
 | Command | What it does |
 |---|---|
 | `venv\Scripts\python src\make_manifest.py` | Records the raw file's SHA-256, shape and date range (run once) |
+| `venv\Scripts\python src\deidentify.py` | Cleans captions and masks personal names, writing `data/processed/posts_clean.csv` (needs the private word lists) |
+| `venv\Scripts\python src\deidentify.py --candidates` | Lists name candidates not yet reviewed |
+| `venv\Scripts\python src\review_sample.py` | Draws the 100 captions for the manual review; `--summary` prints the review result |
 
 ## Checks (each prints PASS or FAIL)
 
@@ -57,6 +61,7 @@ venv/bin/python -m pip install -r requirements.txt
 |---|---|
 | `venv\Scripts\python src\check_setup.py` | Python version, pinned packages, a test regression and a test figure |
 | `venv\Scripts\python src\check_raw.py` | The raw data: fingerprint, row count, ids, dates, engagement sums, weekdays; lists data quirks |
+| `venv\Scripts\python src\check_deidentify.py` | De-identification: rules on known examples, no leftover comment text or names, every candidate reviewed |
 
 ## Folders
 

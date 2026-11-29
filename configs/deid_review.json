@@ -1,0 +1,9 @@
+{
+ "description": "Manual review of 100 random cleaned captions (src/review_sample.py, seed 20261129), read in full for any remaining personal name and for masks covering non-names. Reviewed on 2026-11-29 against the output of the first complete name list.",
+ "sample_size": 100,
+ "seed": 20261129,
+ "post_ids": [6, 49, 54, 65, 79, 98, 123, 128, 147, 167, 170, 181, 187, 196, 205, 226, 242, 258, 271, 274, 311, 315, 325, 327, 348, 352, 368, 375, 378, 397, 404, 406, 415, 427, 462, 493, 507, 533, 568, 572, 581, 591, 617, 619, 638, 647, 651, 653, 656, 681, 695, 720, 723, 747, 751, 754, 762, 766, 769, 771, 784, 797, 833, 837, 845, 846, 865, 890, 925, 930, 933, 942, 955, 991, 1010, 1054, 1103, 1111, 1138, 1167, 1185, 1190, 1193, 1198, 1212, 1234, 1250, 1263, 1279, 1291, 1321, 1350, 1353, 1372, 1386, 1387, 1406, 1438, 1442, 1452],
+ "residual_name_post_ids": [348],
+ "over_masked_post_ids": [930, 991, 1372, 1386],
+ "corrections": "The residual name (a truncated first name classified as a non-name) was moved to the name list. Three over-masks of a campus or school name were corrected by moving the place words to the non-name list; one ambiguous team name was left masked. A check of every context of other place-like name words led to two further moves to the non-name list."
+}

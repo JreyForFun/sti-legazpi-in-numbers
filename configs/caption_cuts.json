@@ -1,0 +1,15 @@
+{
+ "description": "Manual cuts for captions without Facebook's cut-off mark whose rendered text continues past the caption. Each value is the number of characters of the normalized caption body to keep. Found by reviewing every untruncated caption of a post with at least one comment (51 posts); posts with no comments cannot contain comment text.",
+ "keep_chars": {
+  "23": 95,
+  "193": 139,
+  "281": 33,
+  "305": 135
+ },
+ "reasons": {
+  "23": "caption repeated, followed by the source page credit",
+  "193": "a comment follows the caption",
+  "281": "a comment follows the caption",
+  "305": "link preview text and a possible comment follow the caption"
+ }
+}

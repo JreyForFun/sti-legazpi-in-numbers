@@ -20,3 +20,6 @@ Thumbs.db
 # Local tools and release bundles
 tools/
 dist/
+
+# Private review lists (contain personal names)
+data/private/

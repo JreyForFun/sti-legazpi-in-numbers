@@ -18,6 +18,12 @@ Reproduce with `src/check_setup.py` and `src/check_raw.py`.
   2026-11-27 22:23; total engagement equals reactions + comments + shares in every row; day of week
   matches every date; no negative counts; a modified copy of the file is refused by the loader.
 
+- 2026-11-29, de-identification (`src/check_deidentify.py`): 10 of 10 rule examples correct; no
+  non-caption markers, styled letters or reviewed name words left; every name candidate reviewed;
+  822 mentions of place and school names unchanged.
+- Manual review of 100 random cleaned captions: 1 with a remaining name (1.0%, 95% CI 0.2-5.4%),
+  4 with a non-name masked (4.0%, 1.6-9.8%); corrected afterwards.
+
 ## Raw data quirks (to handle in cleaning)
 
 - 388 shared posts (26.4%). 28 have no source page and 14 no original time. The 28 list only
@@ -36,14 +42,33 @@ Reproduce with `src/check_setup.py` and `src/check_raw.py`.
 
 ## Story moments
 
+- Every one of the 887 captions with Facebook's "See more" mark kept going after it: page labels,
+  link previews and other people's comments. One rule (cut at the mark) removed all of them.
+- The first cleaning run found zero truncated captions. Unicode normalization had silently turned
+  the "…" mark into "...", so the cut had to move before the normalization.
+- Using the captions as their own dictionary (a word that ever appears in lower case is not a
+  name) cut about 1,400 capitalized phrases down to a list that could be reviewed by hand.
+- A safety stop for unreviewed name candidates fired after the comment cuts: removing comments
+  had removed the only lower-case uses of a few ordinary words.
+
 ## Best figures
 
 ## Method decisions
+
+- Captions are cut at Facebook's "See more" mark before normalization; names are masked with a
+  title rule and a reviewed private word list; raw captions are never released (docs/ethics.md).
+- Over-masking is preferred to under-masking: a masked place costs little, a missed name is a
+  privacy risk.
 
 - Exploration (Phase 2) uses all posts. The newest posts are held out by a time cutoff only for
   the final evaluation of the prediction model.
 
 ## Limitations to state in the paper
+
+- Name masking is not guaranteed complete (1 of 100 reviewed captions had a remaining name before
+  correction); no caption text is released.
+- Automated collection is restricted by Meta's Terms of Service; permission was obtained from the
+  institution, and the data are not redistributed.
 
 - Captions are cut off at Facebook's "See more"; shared posts sometimes repeat the caption.
 - Engagement is a single snapshot (2026-11-29): older posts have had longer to collect engagement,

@@ -51,3 +51,34 @@ Data quirks to be handled in cleaning:
 
 Total engagement is strongly right-skewed (median 34, mean 83, maximum 9,645), which supports
 modeling log(1 + total engagement).
+
+### De-identification
+
+Captions were read from the page's rendered text, so the raw caption field mixes the caption with
+other text. In a review of 45 random captions and a count over all 1,469, the main issue was the
+text after Facebook's "See more" mark: all 887 captions with the mark continue after it, with the
+page category label, link previews, video player times, a repeat of the caption in shared posts,
+and comments with their authors' names. Captions also contained names of students, faculty and
+alumni, styled Unicode letters (1,006 captions) and obfuscation characters (22 captions).
+
+The de-identification procedure, its evaluation and the data release policy are described in
+[ethics.md](ethics.md). In summary:
+
+| Step | Result |
+|---|---|
+| Cut at the "See more" mark and other non-caption markers | 887 captions truncated; 49 marked unavailable; 39 page updates (profile or cover photo) with no caption |
+| Manual cuts of untruncated captions with comment text | 4 of the 51 untruncated captions of posts with comments |
+| Name candidates reviewed | 1,178 distinct candidate words; 174 classified as personal names after the review |
+| Names masked | 122 in 100 captions; personal page names in 15 source page entries |
+| Manual review of 100 random cleaned captions | 1 caption with a remaining name (1.0%, 95% CI 0.2–5.4%); 4 with a masked non-name (4.0%, 1.6–9.8%) |
+
+`src/check_deidentify.py` verifies that the cleaning rules give the expected result on
+constructed examples, that no non-caption marker, styled letter or reviewed name word remains,
+that every candidate was reviewed, that place and school names are not masked, and that post
+counts and engagement are unchanged.
+
+Two implementation details affected the result. NFKC normalization turns the "See more" mark
+into three periods, which authors also type, so the cut is made before normalization; the first
+version normalized first and found no truncated captions. A rule masking any upper-case
+"SURNAME, GIVEN NAME" pattern masked capitalized headlines such as "HELLO, MONDAY, AGAIN!", and
+was replaced by adding such patterns to the reviewed candidates.
