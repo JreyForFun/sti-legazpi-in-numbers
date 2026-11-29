@@ -109,6 +109,24 @@ def by_year(posts, rng):
 
 
 WIDE_TICKS = [0, 3, 10, 30, 100, 300, 1000, 3000, 10000]
+MEDIA_ORDER = ["Neither", "Photos", "Video"]
+ALBUM_ORDER = ["1 photo", "2-9 photos", "10 or more"]
+
+
+def media_type(posts):
+    """Neither, Photos or Video, as defined in docs/hypotheses.md (video takes precedence)."""
+    kind = pd.Series("Neither", index=posts.index)
+    kind[posts["has_image"]] = "Photos"
+    kind[posts["has_video"]] = "Video"
+    return kind
+
+
+def album_size(posts):
+    """Album size band of photo posts without video; missing for other posts."""
+    count = posts["image_count"].where(posts["has_image"] & ~posts["has_video"])
+    return pd.cut(count, bins=[0, 1, 9, np.inf], labels=ALBUM_ORDER)
+
+
 def describe(values, rng):
     """Count, median with bootstrap interval, mean and quartiles of engagement values."""
     values = np.asarray(values, dtype=float)
@@ -196,6 +214,23 @@ def original_shared_figure(groups):
     return ps.save(fig, "original_vs_shared")
 
 
+def media_figure(media, albums):
+    fig, (top, bottom) = ps.figure(height=4.8, nrows=2, sharex=True,
+                                    gridspec_kw={"hspace": 0.6})
+    color = ps.SERIES[0]
+    box_rows(top, [(k, media[k]) for k in MEDIA_ORDER], [color] * 3)
+    box_rows(bottom, [(k, albums[k]) for k in ALBUM_ORDER], [color] * 3)
+    for ax in (top, bottom):
+        log1p_x(ax)
+    bottom.set_xlabel("Total engagement per post (log scale)")
+    ps.title(top, "Media type", "Boxes: middle half of posts; whiskers: 5th to 95th percentile")
+    ps.title(bottom, "Photo posts by number of images")
+    ps.note(fig, "Media from the separately collected media file; image counts are approximate. Posts with "
+                 "video count as video.\nDescriptive only; the comparisons are tested in Phase 4 "
+                 "(hypotheses H2 and H3).")
+    return ps.save(fig, "media_type")
+
+
 def main():
     ps.apply()
     posts = load_clean()
@@ -221,7 +256,12 @@ def main():
     }
     groups = {"original": describe(values[~posts["is_shared"]], rng),
               "shared": describe(values[posts["is_shared"]], rng)}
-    figures += [distribution_figure(posts, distribution), original_shared_figure(groups)]
+    kind = media_type(posts)
+    media = {k: describe(values[kind == k], rng) for k in MEDIA_ORDER}
+    band = album_size(posts)
+    albums = {k: describe(values[band == k], rng) for k in ALBUM_ORDER}
+    figures += [distribution_figure(posts, distribution), original_shared_figure(groups),
+                media_figure(media, albums)]
     summary = {
         "description": "Phase 2 exploration of all posts; written by src/explore.py.",
         "posts": len(posts),
@@ -237,6 +277,8 @@ def main():
         "engagement_by_year": years,
         "engagement_distribution": distribution,
         "original_vs_shared": groups,
+        "media_type": media,
+        "album_size": albums,
         "monthly": [{"month": f"{m:%Y-%m}", "posts": int(r["posts"]), "original": int(r["original"]),
                      "shared": int(r["shared"]), "median": float(r["median"]), "q1": float(r["q1"]),
                      "q3": float(r["q3"])} for m, r in table.iterrows()],
@@ -246,7 +288,7 @@ def main():
     print(f"Saved {SUMMARY.relative_to(ROOT).as_posix()}")
     for path in figures:
         print(f"Saved {path.relative_to(ROOT).as_posix()}")
-    for name, block in [("original/shared", groups)]:
+    for name, block in [("original/shared", groups), ("media", media), ("album", albums)]:
         print(f"Median engagement by {name}:")
         for key, d in block.items():
             print(f"  {key}: {d['median']:.0f} (95% CI {d['median_95ci'][0]:.0f}-"
