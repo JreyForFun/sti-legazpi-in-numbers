@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 
 import captions
+import language
 import text_features
 from data import PROCESSED, ROOT, load_clean
 
@@ -108,6 +109,8 @@ def caption_features(posts, prepared):
         "exclamations": [t.count("!") for t in plain],
         "questions": [t.count("?") for t in plain],
         "capital_share": np.divide(upper, letters, out=np.zeros(len(text)), where=letters > 0).round(4),
+        "uses_filipino": pd.array([language.uses_filipino(t) for t in text], dtype="boolean"),
+        "filipino_share": pd.array([language.filipino_share(t) for t in text], dtype="Float64").round(4),
         "page_update": posts["page_update"],
         "content_unavailable": posts["caption_unavailable"],
     }, index=posts.index)
@@ -133,8 +136,9 @@ def describe(table):
     skip = {"post_id", "posted_at", "log_engagement", *OUTCOMES}
     for column in table.columns.difference(list(skip), sort=False):
         values = table[column]
-        if values.dtype == bool:
-            categorical[column] = {"true": int(values.sum()), "false": int((~values).sum())}
+        if values.dtype == bool or str(values.dtype) == "boolean":
+            categorical[column] = {"true": int((values == True).sum()), "false": int((values == False).sum()),  # noqa: E712
+                                   "missing": int(values.isna().sum())}
         elif pd.api.types.is_numeric_dtype(values) and column not in {"hour", "year"}:
             v = values.dropna()
             numeric[column] = {"missing": int(values.isna().sum()), "min": float(v.min()),

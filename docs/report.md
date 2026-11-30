@@ -339,3 +339,28 @@ characters in only 37 of the 1,850 raw captions (mostly reels credited to STI's 
 so a count would measure the post format rather than emoji use. Hashtags are often cut off with
 the rest of a truncated caption, so the hashtag count covers the visible part only.
 
+### Language
+
+`src/language.py` marks whether a caption uses Filipino (Tagalog) or Bikol: at least two words
+from a list of common function and everyday words of the two languages, not counting words that
+are also English ("at", "an", "may", "man", "o") or words inside quotation marks (titles).
+Captions under three words are not classified. The share of such words is kept as a second,
+exploratory feature.
+
+The rule was validated by hand labeling in two rounds (`configs/language_labels.json`). Each
+sample was stratified by predicted class and read in shuffled order without the prediction.
+
+| Round | Rule | Result |
+|---|---|---|
+| 1 (superseded) | Three groups by share: English below 5%, mixed 5–25%, Filipino 25% or more | English 20 of 20; mixed 5 of 15; Filipino 8 of 15 |
+| 2 | Uses Filipino or Bikol: two or more listed words outside quotation marks | Predicted yes 23 of 25 (95% CI 75–98%); predicted no 25 of 25 (87–100%) |
+
+In round 1, event and film titles ("Tagisan ng Talino", "Daragang Magayon") and single Filipino
+words in short captions placed English captions in the mixed group, and the Filipino threshold
+placed mixed captions in the Filipino group, since the list covers function words, about half of
+a Filipino sentence. The rule was replaced by the two-class version, which adds five common words
+to the list, and validated on a new sample that excludes the round 1 posts. The two disagreements
+in round 2 are English captions with two Filipino words in an unquoted event name.
+
+96 captions use Filipino or Bikol, 1,652 do not and 102 are too short to classify.
+

@@ -100,6 +100,11 @@ Reproduce with the four `src/check_*.py` scripts.
   caption with the repository files, and catches that sentence.
 - Reels credited to STI's national page carry the caption twice; the credit sits at the end of
   the second copy, so it has to be read before the copy is removed.
+- The first language rule (English / mixed / Filipino by word share) failed its hand-labeled
+  validation: 10 of 15 "mixed" captions were English, thrown off by event titles such as
+  "Tagisan ng Talino". Replaced by a yes/no rule (two or more Filipino or Bikol words outside
+  quotation marks) and validated on a new sample with the first round's posts excluded: 23 of 25
+  and 25 of 25. The first redraw had overlapped the first round by 7 posts.
 - The emoji feature came out at 0.5% of posts. The extraction never captured emojis (Facebook
   draws them as images): only 37 raw captions contain emoji characters. Dropped as a feature.
 - Lone upper-case words were never name candidates, so "[NAME] P. SURNAME" slipped through; the

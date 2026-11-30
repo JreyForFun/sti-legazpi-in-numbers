@@ -30,6 +30,8 @@
   "exclamations",
   "questions",
   "capital_share",
+  "uses_filipino",
+  "filipino_share",
   "page_update",
   "content_unavailable",
   "reactions",
@@ -134,6 +136,14 @@
    "mean": 0.303,
    "max": 1.0,
    "share_nonzero": 0.9724
+  },
+  "filipino_share": {
+   "missing": 102,
+   "min": 0.0,
+   "median": 0.0,
+   "mean": 0.02,
+   "max": 1.0,
+   "share_nonzero": 0.1076
   }
  },
  "categorical": {
@@ -194,7 +204,8 @@
   },
   "is_weekend": {
    "true": 172,
-   "false": 1678
+   "false": 1678,
+   "missing": 0
   },
   "hour": {
    "0": 5,
@@ -227,7 +238,8 @@
   },
   "is_shared": {
    "true": 481,
-   "false": 1369
+   "false": 1369,
+   "missing": 0
   },
   "source_type": {
    "not_shared": 1369,
@@ -238,7 +250,8 @@
   },
   "credited_page": {
    "true": 13,
-   "false": 1837
+   "false": 1837,
+   "missing": 0
   },
   "media_type": {
    "none": 91,
@@ -253,23 +266,33 @@
   },
   "has_video": {
    "true": 202,
-   "false": 1648
+   "false": 1648,
+   "missing": 0
   },
   "caption_truncated": {
    "true": 1711,
-   "false": 139
+   "false": 139,
+   "missing": 0
   },
   "names_present": {
    "true": 125,
-   "false": 1725
+   "false": 1725,
+   "missing": 0
+  },
+  "uses_filipino": {
+   "true": 96,
+   "false": 1652,
+   "missing": 102
   },
   "page_update": {
    "true": 43,
-   "false": 1807
+   "false": 1807,
+   "missing": 0
   },
   "content_unavailable": {
    "true": 60,
-   "false": 1790
+   "false": 1790,
+   "missing": 0
   }
  }
 }
