@@ -11,6 +11,9 @@ project write-up.
   18.
 - Media (separate collection, 2026-11-30): 871 single images, 691 albums, 288 without an image;
   202 videos. The post file's photo count recorded single images as 0 and is not used.
+- RQ1 confirmatory model (all posts, adjusted): original vs shared +330% (288-378); photos vs no
+  media +308% (195-465); 10+ images vs 1 +33% (19-49); names +32% (8-59); all four supported
+  (Holm). Class period vs break +4% (-13 to +23), exploratory. R-squared 0.44.
 - Phase 2 (all posts, medians with 95% bootstrap intervals): engagement median 31, mean 82; top
   10% of posts hold 56% of engagement; by year 45 (2024), 36 (2025), 20 (2026); original 48 vs
   shared 9; photos 34, video 27, no media 7; photo posts 1 image 30, 2-9 35, 10+ 49; weekday and
@@ -118,6 +121,8 @@ Reproduce with the four `src/check_*.py` scripts.
   first manual review did not catch it, a scan of every word next to a mask did.
 
 ## Best figures
+
+- `rq1_effects.png`: the pre-registered test in one picture.
 
 - `engagement_over_time.png`: the decline in engagement per post, the main context for every
   other result.

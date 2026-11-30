@@ -75,6 +75,12 @@ venv/bin/python -m pip install -r requirements.txt
 | `venv\Scripts\python src\language.py --summary` | Agreement of the language rule with the hand labels (`--sample` draws the blind validation sample) |
 | `venv\Scripts\python src\features.py` | Builds the feature table `data/processed/features.csv` (no text) and the feature distributions in `results/phase3_summary.json` |
 
+### Phase 4: models
+
+| Command | What it does |
+|---|---|
+| `venv\Scripts\python src\rq1_model.py` | The confirmatory RQ1 regression: effects, intervals, Holm-corrected tests (`results/rq1_results.json`, `figures/rq1_effects.png`) |
+
 Walkthroughs: `notebooks/01_data_checks.ipynb`, `notebooks/02_exploration.ipynb` and
 `notebooks/03_features.ipynb`. How to read
 each figure: [docs/figures.md](docs/figures.md).

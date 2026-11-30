@@ -8,6 +8,27 @@ and equal distances mean equal ratios. Intervals are 95% bootstrap intervals (5,
 seed 20261129), rounded to whole numbers. The figures are descriptive: the RQ1 hypotheses are
 tested in Phase 4 with a model that controls for time and other features.
 
+## Phase 4: models
+
+### `rq1_effects.png` — Post features and engagement: the pre-registered test
+
+**Shows.** The five effects of the confirmatory regression (H1–H4) and the exploratory H5, each
+with its 95% bootstrap interval.
+
+**How to read it.** Each effect is the difference in (1 + total engagement) between the two groups
+with all other features of the model held constant (posting month, weekday, time of day, page
+updates and the other hypotheses' features). The axis is logarithmic, so +100% (twice as much)
+and −50% (half as much) are equally far from 0%. Blue rows are confirmatory and carry the verdict
+of the pre-specified rule; the gray row is exploratory.
+
+**Key result.** Original posts +330% over shared posts; photo posts +308% over posts without an
+image or video; albums of 10 or more images +33% over single images; posts naming a person +32%.
+All four confirmatory hypotheses are supported. No difference between class periods and breaks
+(+4%, −13% to +23%).
+
+**Caveat.** Associations, not effects of the page's choices. The H2 comparison group is small (91
+posts) and mostly content that is no longer available (Q17).
+
 ## Phase 2: exploration
 
 ### `posts_per_month.png` — Posts per month

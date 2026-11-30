@@ -1,0 +1,83 @@
+{
+ "description": "Confirmatory RQ1 model (docs/hypotheses.md; coding in docs/report.md); written by src/rq1_model.py.",
+ "outcome": "log(1 + total engagement)",
+ "method": "OLS; HC3 two-sided p-values; Holm across H1-H4; 95% percentile bootstrap intervals",
+ "bootstrap": {
+  "draws": 5000,
+  "seed": 20261129
+ },
+ "model": {
+  "posts": 1850,
+  "parameters": 55,
+  "r_squared": 0.4379,
+  "h2_band_weights": {
+   "band[2-9]": 0.2222,
+   "band[10+]": 0.2197
+  }
+ },
+ "effects": {
+  "H1": {
+   "label": "Original vs shared",
+   "estimate": 1.457569,
+   "percent": 329.55,
+   "percent_95ci": [
+    288.25,
+    378.02
+   ],
+   "se_hc3": 0.054767,
+   "p": 4.6465599556263023e-156,
+   "p_holm": 1.858623982250521e-155,
+   "supported": true
+  },
+  "H2": {
+   "label": "Photos vs no image or video",
+   "estimate": 1.406533,
+   "percent": 308.18,
+   "percent_95ci": [
+    195.21,
+    465.1
+   ],
+   "se_hc3": 0.169962,
+   "p": 1.278303575201601e-16,
+   "p_holm": 3.8349107256048024e-16,
+   "supported": true
+  },
+  "H3": {
+   "label": "10 or more images vs 1 image",
+   "estimate": 0.286627,
+   "percent": 33.19,
+   "percent_95ci": [
+    18.75,
+    49.3
+   ],
+   "se_hc3": 0.059874,
+   "p": 1.6916601512907483e-06,
+   "p_holm": 3.3833203025814966e-06,
+   "supported": true
+  },
+  "H4": {
+   "label": "Names a person vs not",
+   "estimate": 0.274763,
+   "percent": 31.62,
+   "percent_95ci": [
+    8.2,
+    59.12
+   ],
+   "se_hc3": 0.099637,
+   "p": 0.005822106301866874,
+   "p_holm": 0.005822106301866874,
+   "supported": true
+  },
+  "H5": {
+   "label": "Class period vs break",
+   "estimate": 0.037039,
+   "percent": 3.77,
+   "percent_95ci": [
+    -12.7,
+    22.97
+   ],
+   "se_hc3": 0.088066,
+   "p": 0.6740629154395049
+  }
+ }
+}

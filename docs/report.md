@@ -456,3 +456,25 @@ differs (senior high opened on 2026-06-29, college on 2026-08-03), so a "break" 
 period for basic-education students. Under the pre-specified rule, H5 is exploratory; its analysis
 in Phase 4 will also be shown with documented breaks only.
 
+## Phase 4: models (2026-12-01, in progress)
+
+### RQ1: confirmatory test
+
+The regression fixed in [hypotheses.md](hypotheses.md), coded as recorded above, was fitted to
+all 1,850 posts (`src/rq1_model.py`, `results/rq1_results.json`, `figures/rq1_effects.png`; 55
+parameters, R² 0.44). Effects are differences in (1 + total engagement) with the other features
+held constant.
+
+| | Comparison | Effect (95% bootstrap CI) | p (Holm) | Result |
+|---|---|---|---|---|
+| H1 | Original vs shared | +330% (+288% to +378%) | < 10⁻¹⁰⁰ | supported |
+| H2 | Photos vs no image or video | +308% (+195% to +465%) | 4 × 10⁻¹⁶ | supported |
+| H3 | 10 or more images vs 1 image | +33% (+19% to +49%) | 3 × 10⁻⁶ | supported |
+| H4 | Names a person vs not | +32% (+8% to +59%) | 0.006 | supported |
+| H5 | Class period vs break (exploratory) | +4% (−13% to +23%) | 0.67 (unadjusted) | — |
+
+All four confirmatory hypotheses are supported. The comparison for H2 rests on 91 posts without
+an image or video, 58 of which show content that is no longer available (Q17); the sensitivity
+analyses below test whether the result depends on them. The data are observational, so the
+effects are associations: for example, posts with large albums may cover larger events.
+
