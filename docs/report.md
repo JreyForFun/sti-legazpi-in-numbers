@@ -364,3 +364,33 @@ in round 2 are English captions with two Filipino words in an unquoted event nam
 
 96 captions use Filipino or Bikol, 1,652 do not and 102 are too short to classify.
 
+### Academic periods
+
+The academic calendars could not be obtained, so the breaks of the college calendar were inferred
+from the page's own posts (start-of-classes, break, resumption and examination posts) and recorded
+with their evidence in `configs/calendar_periods.json`; `src/calendar_periods.py` assigns each post
+to a class period or a break. Each break is graded by its evidence: documented (both ends stated
+or shown by posts), approximate (one end documented, the other bounded by posts) or assumed.
+Single days without classes for weather or holidays are not breaks.
+
+| Break | Dates | Evidence |
+|---|---|---|
+| Christmas break 2023 | 2023-12-21 to 2024-01-02 | assumed (holiday season; no posts in these days) |
+| Semester break, AY 2023–2024 | 2024-01-22 to 2024-02-05 | approximate |
+| Summer break 2024 | 2024-06-01 to 2024-08-11 | assumed start; end bounded by the opening-of-classes posts |
+| Semester break, AY 2024–2025 | 2024-12-21 to 2025-01-19 | approximate (classes resumed 2025-01-20) |
+| Easter break 2025 | 2025-04-14 to 2025-04-19 | documented |
+| Summer break 2025 | 2025-05-20 to 2025-07-27 | approximate (first day of classes 2025-07-28) |
+| Mental health break 2025 | 2025-10-03 to 2025-10-12 | approximate |
+| Semester break, AY 2025–2026 | 2025-12-12 to 2026-01-18 | approximate (classes resumed 2026-01-19) |
+| Easter break 2026 | 2026-03-30 to 2026-04-05 | documented |
+| Summer break 2026 | 2026-06-06 to 2026-08-02 | documented |
+| Wellness break 2026 | 2026-10-08 to 2026-10-18 | documented |
+
+567 posts fall in a break (154 in documented, 330 in approximate and 83 in assumed breaks) and
+1,283 in class periods. The page posts throughout breaks, mostly enrollment and event posts in the
+summer. The periods follow the college calendar; the junior and senior high school calendar
+differs (senior high opened on 2026-06-29, college on 2026-08-03), so a "break" may be a class
+period for basic-education students. Under the pre-specified rule, H5 is exploratory; its analysis
+in Phase 4 will also be shown with documented breaks only.
+

@@ -2,6 +2,10 @@
 
 Terms used in the code, documents and paper, in alphabetical order.
 
+**Academic period.** Whether a post was published during a class period or a break of the college
+calendar, as inferred from the page's own posts (`configs/calendar_periods.json`); each break has
+an evidence grade (documented, approximate, assumed).
+
 **Album.** A post with two or more images (media file layout "album").
 
 **Bootstrap interval.** An interval for a statistic such as a median, found by resampling the posts

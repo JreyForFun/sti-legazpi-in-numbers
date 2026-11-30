@@ -10,6 +10,8 @@
   "is_weekend",
   "hour",
   "time_block",
+  "academic_period",
+  "break_evidence",
   "days_since_start",
   "age_days",
   "posts_previous_7_days",
@@ -235,6 +237,15 @@
    "09-12": 767,
    "13-17": 670,
    "18-23": 201
+  },
+  "academic_period": {
+   "break": 567,
+   "class": 1283
+  },
+  "break_evidence": {
+   "approximate": 330,
+   "assumed": 83,
+   "documented": 154
   },
   "is_shared": {
    "true": 481,

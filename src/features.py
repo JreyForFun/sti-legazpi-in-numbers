@@ -1,8 +1,9 @@
 """Builds the feature table (Phase 3): one row per post, with information available when the post
 was published, plus the engagement outcomes. No text columns are written.
 
-Inputs are the de-identified table (data/processed/posts_clean.csv) and the caption text prepared
-for features (data/processed/feature_text.csv). Counts of earlier posts use strictly earlier
+Inputs are the de-identified table (data/processed/posts_clean.csv), the caption text prepared
+for features (data/processed/feature_text.csv) and the breaks inferred from the page's posts
+(configs/calendar_periods.json). Counts of earlier posts use strictly earlier
 posting times. Writes data/processed/features.csv and the distributions of the features to
 results/phase3_summary.json.
 
@@ -16,6 +17,7 @@ import re
 import numpy as np
 import pandas as pd
 
+import calendar_periods
 import captions
 import language
 import text_features
@@ -126,6 +128,9 @@ def build():
     table = pd.concat([posts[["post_id", "posted_at"]], time_features(posts),
                        sharing_features(posts, prepared), media_features(posts),
                        caption_features(posts, prepared), posts[OUTCOMES]], axis=1)
+    period, grade = calendar_periods.academic_period(posts["posted_at"], calendar_periods.load_breaks(posts))
+    table.insert(table.columns.get_loc("days_since_start"), "academic_period", period)
+    table.insert(table.columns.get_loc("days_since_start"), "break_evidence", grade)
     table["log_engagement"] = np.log1p(table["total_engagement"]).round(6)
     return table
 

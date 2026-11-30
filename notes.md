@@ -105,6 +105,9 @@ Reproduce with the four `src/check_*.py` scripts.
   "Tagisan ng Talino". Replaced by a yes/no rule (two or more Filipino or Bikol words outside
   quotation marks) and validated on a new sample with the first round's posts excluded: 23 of 25
   and 25 of 25. The first redraw had overlapped the first round by 7 posts.
+- Without the academic calendars, 11 college breaks were reconstructed from the page's own posts
+  ("Sem break starts today", "Vacation mode: activated", "Break's done"); 5 are documented at both
+  ends, 4 approximate and 2 assumed. Senior high runs on a different calendar.
 - The emoji feature came out at 0.5% of posts. The extraction never captured emojis (Facebook
   draws them as images): only 37 raw captions contain emoji characters. Dropped as a feature.
 - Lone upper-case words were never name candidates, so "[NAME] P. SURNAME" slipped through; the
@@ -152,6 +155,8 @@ Reproduce with the four `src/check_*.py` scripts.
   the caption.
 - Engagement is a single snapshot (2026-11-29): older posts have had longer to collect engagement,
   and the page's follower count grew over the period.
+- Class periods are inferred from the page's posts, not from the institution's calendars, and follow
+  the college calendar; H5 is exploratory.
 - Emoji use could not be measured (emojis are rendered as images and were not captured).
 - Image counts are approximate (read from image accessibility labels) and come from a second
   collection on 2026-11-30, matched to the posts by posting time; the first collection did not
