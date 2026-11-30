@@ -44,6 +44,9 @@ Reproduce with the four `src/check_*.py` scripts.
   reviewed name word in any repository file (a planted fragment and a planted name were both
   caught).
 
+- 2026-12-01, feature table (`src/features.py`): 1,850 posts, 35 columns, no text columns; posts
+  in the previous 7 days and hours since the previous post match a brute-force count exactly.
+
 ## Raw data quirks (to handle in cleaning)
 
 - Completeness: every month's first collected post is on day 1 to 6; 59 of 62 re-shared own
@@ -97,6 +100,8 @@ Reproduce with the four `src/check_*.py` scripts.
   caption with the repository files, and catches that sentence.
 - Reels credited to STI's national page carry the caption twice; the credit sits at the end of
   the second copy, so it has to be read before the copy is removed.
+- The emoji feature came out at 0.5% of posts. The extraction never captured emojis (Facebook
+  draws them as images): only 37 raw captions contain emoji characters. Dropped as a feature.
 - Lone upper-case words were never name candidates, so "[NAME] P. SURNAME" slipped through; the
   first manual review did not catch it, a scan of every word next to a mask did.
 
@@ -142,6 +147,7 @@ Reproduce with the four `src/check_*.py` scripts.
   the caption.
 - Engagement is a single snapshot (2026-11-29): older posts have had longer to collect engagement,
   and the page's follower count grew over the period.
+- Emoji use could not be measured (emojis are rendered as images and were not captured).
 - Image counts are approximate (read from image accessibility labels) and come from a second
   collection on 2026-11-30, matched to the posts by posting time; the first collection did not
   register single images (Revision 2).

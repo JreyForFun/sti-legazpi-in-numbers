@@ -72,6 +72,7 @@ venv/bin/python -m pip install -r requirements.txt
 | Command | What it does |
 |---|---|
 | `venv\Scripts\python src\text_features.py` | Prepares the caption text for caption features, writing `data/processed/feature_text.csv` (not committed) |
+| `venv\Scripts\python src\features.py` | Builds the feature table `data/processed/features.csv` (no text) and the feature distributions in `results/phase3_summary.json` |
 
 Walkthroughs: `notebooks/01_data_checks.ipynb` and `notebooks/02_exploration.ipynb`. How to read
 each figure: [docs/figures.md](docs/figures.md).

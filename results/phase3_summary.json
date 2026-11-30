@@ -1,0 +1,275 @@
+{
+ "description": "Phase 3 feature distributions; written by src/features.py.",
+ "posts": 1850,
+ "columns": [
+  "post_id",
+  "posted_at",
+  "posting_month",
+  "year",
+  "weekday",
+  "is_weekend",
+  "hour",
+  "time_block",
+  "days_since_start",
+  "age_days",
+  "posts_previous_7_days",
+  "hours_since_previous_post",
+  "is_shared",
+  "source_type",
+  "credited_page",
+  "media_type",
+  "image_band",
+  "image_count",
+  "has_video",
+  "caption_chars",
+  "caption_words",
+  "caption_truncated",
+  "hashtags",
+  "links",
+  "names_present",
+  "exclamations",
+  "questions",
+  "capital_share",
+  "page_update",
+  "content_unavailable",
+  "reactions",
+  "comments",
+  "shares",
+  "total_engagement",
+  "log_engagement"
+ ],
+ "numeric": {
+  "days_since_start": {
+   "missing": 0,
+   "min": 0.0,
+   "median": 655.6138888888888,
+   "mean": 647.563,
+   "max": 1149.5402777777779,
+   "share_nonzero": 0.9995
+  },
+  "age_days": {
+   "missing": 0,
+   "min": 1.0673611111111112,
+   "median": 494.99375,
+   "mean": 503.044,
+   "max": 1150.607638888889,
+   "share_nonzero": 1.0
+  },
+  "posts_previous_7_days": {
+   "missing": 0,
+   "min": 0.0,
+   "median": 13.0,
+   "mean": 13.925,
+   "max": 36.0,
+   "share_nonzero": 0.9957
+  },
+  "hours_since_previous_post": {
+   "missing": 1,
+   "min": 0.016666666666666666,
+   "median": 5.116666666666666,
+   "mean": 14.921,
+   "max": 294.0833333333333,
+   "share_nonzero": 1.0
+  },
+  "image_count": {
+   "missing": 0,
+   "min": 0.0,
+   "median": 1.0,
+   "mean": 7.788,
+   "max": 247.0,
+   "share_nonzero": 0.8443
+  },
+  "caption_chars": {
+   "missing": 0,
+   "min": 0.0,
+   "median": 87.0,
+   "mean": 94.584,
+   "max": 319.0,
+   "share_nonzero": 0.9757
+  },
+  "caption_words": {
+   "missing": 0,
+   "min": 0.0,
+   "median": 15.0,
+   "mean": 15.66,
+   "max": 50.0,
+   "share_nonzero": 0.9746
+  },
+  "hashtags": {
+   "missing": 0,
+   "min": 0.0,
+   "median": 0.0,
+   "mean": 0.105,
+   "max": 10.0,
+   "share_nonzero": 0.0562
+  },
+  "links": {
+   "missing": 0,
+   "min": 0.0,
+   "median": 0.0,
+   "mean": 0.021,
+   "max": 2.0,
+   "share_nonzero": 0.0205
+  },
+  "exclamations": {
+   "missing": 0,
+   "min": 0.0,
+   "median": 0.0,
+   "mean": 0.412,
+   "max": 5.0,
+   "share_nonzero": 0.3638
+  },
+  "questions": {
+   "missing": 0,
+   "min": 0.0,
+   "median": 0.0,
+   "mean": 0.096,
+   "max": 4.0,
+   "share_nonzero": 0.087
+  },
+  "capital_share": {
+   "missing": 0,
+   "min": 0.0,
+   "median": 0.1875,
+   "mean": 0.303,
+   "max": 1.0,
+   "share_nonzero": 0.9724
+  }
+ },
+ "categorical": {
+  "posting_month": {
+   "2023-10": 24,
+   "2023-11": 26,
+   "2023-12": 29,
+   "2024-01": 49,
+   "2024-02": 23,
+   "2024-03": 39,
+   "2024-04": 30,
+   "2024-05": 77,
+   "2024-06": 39,
+   "2024-07": 32,
+   "2024-08": 24,
+   "2024-09": 9,
+   "2024-10": 23,
+   "2024-11": 49,
+   "2024-12": 63,
+   "2025-01": 30,
+   "2025-02": 34,
+   "2025-03": 57,
+   "2025-04": 40,
+   "2025-05": 70,
+   "2025-06": 87,
+   "2025-07": 99,
+   "2025-08": 36,
+   "2025-09": 84,
+   "2025-10": 66,
+   "2025-11": 55,
+   "2025-12": 41,
+   "2026-01": 52,
+   "2026-02": 34,
+   "2026-03": 24,
+   "2026-04": 32,
+   "2026-05": 55,
+   "2026-06": 84,
+   "2026-07": 66,
+   "2026-08": 51,
+   "2026-09": 74,
+   "2026-10": 83,
+   "2026-11": 60
+  },
+  "year": {
+   "2023": 79,
+   "2024": 457,
+   "2025": 699,
+   "2026": 615
+  },
+  "weekday": {
+   "Friday": 386,
+   "Monday": 310,
+   "Saturday": 110,
+   "Sunday": 62,
+   "Thursday": 336,
+   "Tuesday": 315,
+   "Wednesday": 331
+  },
+  "is_weekend": {
+   "true": 172,
+   "false": 1678
+  },
+  "hour": {
+   "0": 5,
+   "1": 2,
+   "5": 1,
+   "6": 15,
+   "7": 19,
+   "8": 170,
+   "9": 267,
+   "10": 247,
+   "11": 209,
+   "12": 44,
+   "13": 153,
+   "14": 130,
+   "15": 124,
+   "16": 161,
+   "17": 102,
+   "18": 73,
+   "19": 38,
+   "20": 23,
+   "21": 32,
+   "22": 27,
+   "23": 8
+  },
+  "time_block": {
+   "00-08": 212,
+   "09-12": 767,
+   "13-17": 670,
+   "18-23": 201
+  },
+  "is_shared": {
+   "true": 481,
+   "false": 1369
+  },
+  "source_type": {
+   "not_shared": 1369,
+   "other": 91,
+   "own": 62,
+   "sti_legazpi": 54,
+   "sti_network": 274
+  },
+  "credited_page": {
+   "true": 13,
+   "false": 1837
+  },
+  "media_type": {
+   "none": 91,
+   "photos": 1557,
+   "video": 202
+  },
+  "image_band": {
+   "1": 869,
+   "10+": 342,
+   "2-9": 346,
+   "no_photos": 293
+  },
+  "has_video": {
+   "true": 202,
+   "false": 1648
+  },
+  "caption_truncated": {
+   "true": 1711,
+   "false": 139
+  },
+  "names_present": {
+   "true": 125,
+   "false": 1725
+  },
+  "page_update": {
+   "true": 43,
+   "false": 1807
+  },
+  "content_unavailable": {
+   "true": 60,
+   "false": 1790
+  }
+ }
+}

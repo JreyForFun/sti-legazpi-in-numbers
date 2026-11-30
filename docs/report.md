@@ -319,3 +319,23 @@ copy. Only page names that occur in the data's page-name columns are removed. Th
 posts are original posts (not shares) whose content comes from STI's national page. The prepared
 text contains caption text and stays in `data/processed/`.
 
+### Feature table
+
+`src/features.py` writes one row per post to `data/processed/features.csv` (no text columns) and
+the distribution of each feature to `results/phase3_summary.json`. The engagement counts and
+log(1 + total engagement) are included as outcomes, never as inputs.
+
+| Group | Features | Notes |
+|---|---|---|
+| Time | posting month, year, weekday, weekend, hour, time block (00–08, 09–12, 13–17, 18–23), days since the first post, post age in days | Post age and days since the first post carry the same information (age = snapshot − posting time) |
+| Posting rhythm | posts in the previous 7 days, hours since the previous post | Only strictly earlier posts are counted; median 13 posts in the previous week |
+| Sharing | shared, source type (not shared 1,369; STI network 274; other 91; own re-share 62; STI Legazpi 54), credited page (13) | Source type is assigned from the source page name; a few local organizations without "STI" in their name fall under "other" |
+| Media | media type (photos 1,557; video 202; none 91), image band among photo posts (1: 869; 2–9: 346; 10 or more: 342), image count, video | From the media file |
+| Caption | visible length in characters (median 87) and words (median 15), truncated (1,711), hashtags (5.6% of posts), links (2.1%), names present (125), exclamation marks (36.4%), question marks (8.7%), share of capital letters (median 0.19) | Measured on the prepared text; Facebook's cut-off limits the visible length |
+| Flags | page update (43), content unavailable (60) | |
+
+Emojis are not a feature. Facebook renders emojis as images, and the extraction captured emoji
+characters in only 37 of the 1,850 raw captions (mostly reels credited to STI's national page),
+so a count would measure the post format rather than emoji use. Hashtags are often cut off with
+the rest of a truncated caption, so the hashtag count covers the visible part only.
+
