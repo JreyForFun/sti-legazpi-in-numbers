@@ -44,6 +44,21 @@ whose content is no longer available, and rises among original posts only.
 **Caveat.** The logistic analysis (top quarter of engagement) is not shown; there, H3 is not
 supported.
 
+### `rq2_cv.png` — Prediction on training posts: cross-validation
+
+**Shows.** For each baseline and model (best grid setting), the mean cross-validated score on the
+training posts with one standard error: mean absolute error of log engagement (left) and ROC AUC
+for high engagement (right).
+
+**How to read it.** Lower error and higher AUC are better; AUC 0.5 is guessing. Blue marks the
+model chosen by the protocol's rule, which prefers a simpler model within one standard error of
+the best. Light gray marks baselines. The test posts are not used.
+
+**Key result.** For regression the original-or-shared baseline is selected (MAE 0.889; best model
+0.859); for classification, logistic regression (AUC 0.687; best 0.701).
+
+**Caveat.** Standard errors are large because each fold covers a different period.
+
 ## Phase 2: exploration
 
 ### `posts_per_month.png` — Posts per month

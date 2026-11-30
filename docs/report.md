@@ -528,3 +528,38 @@ than photo posts. Captions under three words (102 posts: 43 page updates such as
 changes, 52 single-image posts and 10 albums, nearly all original) have higher engagement than
 English captions, with page updates and the other features held constant. Language, weekday and time of day show no clear differences.
 
+### RQ2: model selection on the training posts
+
+`src/rq2_models.py` (`results/rq2_cv.json`, `figures/rq2_cv.png`) compared the baselines and models
+of the [protocol](rq2_protocol.md) with the five-fold expanding-window cross-validation on the
+1,516 training posts (fits of 256 to 1,264 posts, each validated on the next 252). The test posts
+were not used. Best setting of each model, mean over folds (standard error):
+
+| | Regression: MAE, log scale | R² | Classification: ROC AUC |
+|---|---|---|---|
+| B1 training median / base rate | 1.040 (0.077) | −0.11 | 0.500 |
+| B2 weekday | 1.049 (0.076) | −0.13 | 0.467 (0.013) |
+| B3 original or shared | 0.889 (0.041) | 0.12 | 0.634 (0.031) |
+| B4 trend | 1.004 (0.066) | −0.05 | 0.471 (0.051) |
+| M1 ridge / logistic | 0.863 (0.025) | 0.17 | 0.687 (0.053) |
+| M2 random forest | **0.859** (0.040) | 0.20 | **0.701** (0.054) |
+| M3 gradient boosting | 0.879 (0.050) | 0.16 | 0.676 (0.038) |
+| M4 trend plus boosting | 0.877 (0.047) | 0.17 | — |
+
+The protocol's rule selects a simpler model within one standard error of the best. For
+regression, the best mean is the random forest (depth 8, at least 5 posts per leaf; MAE 0.859),
+and the original-or-shared baseline (0.889) lies within one standard error of it (0.040), so **B3
+is selected**. For classification, the best is the random forest (AUC 0.701), and **logistic
+regression (C = 10; AUC 0.687)** is selected; the original-or-shared baseline (0.634) is more than
+one standard error below. Balanced accuracy, with a post predicted high when its predicted
+probability is at least the training share of high posts (fixed before computing), is reported
+in the results file.
+
+Three observations. First, the models improve only modestly on knowing whether a post is original
+or shared (MAE 0.86 against 0.89; cross-validated R² at most 0.20): most of the variation between
+posts is not captured by features known at posting time. Second, the trend baseline is worse than
+the plain median, because engagement did not fall at a steady rate, so a line fitted to earlier
+posts does not extrapolate to the next block. Third, the fold-to-fold spread is large (standard
+errors 0.02 to 0.08 in MAE) because each fold covers a different period, which makes the
+one-standard-error rule favor simple models.
+

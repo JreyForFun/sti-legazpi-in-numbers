@@ -14,6 +14,10 @@ project write-up.
 - RQ1 confirmatory model (all posts, adjusted): original vs shared +330% (288-378); photos vs no
   media +308% (195-465); 10+ images vs 1 +33% (19-49); names +32% (8-59); all four supported
   (Holm). Class period vs break +4% (-13 to +23), exploratory. R-squared 0.44.
+- RQ2 cross-validation (training posts): MAE log scale B1 1.040, B3 original/shared 0.889, ridge
+  0.863, random forest 0.859 (best), boosting 0.879, trend+boosting 0.877; R-squared at most 0.20.
+  One-SE rule selects B3 for regression; logistic (AUC 0.687) for classification (best RF 0.701,
+  B3 0.634).
 - RQ1 sensitivity: H1 and H4 robust everywhere; H2 falls to +122% (40-251) without unavailable
   content but stays supported; H3 not supported in the top-quarter logistic version (OR 1.13);
   H5 +4% with months but +26% with a spline (breaks coincide with months), -6% with documented
@@ -77,6 +81,10 @@ Reproduce with the four `src/check_*.py` scripts.
 - Posts per month range from 9 to 99. 30 posts fall in the 14 days before the snapshot.
 
 ## Story moments
+
+- The pre-registered selection rule picked a baseline: knowing only whether a post is original or
+  shared predicts almost as well as a random forest with 32 features (MAE 0.889 vs 0.859, within
+  one standard error).
 
 - Median engagement in the test period (18) is half that of the training period (36): the page's
   posts get less engagement lately. A model that only learns the old average would fail.

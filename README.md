@@ -79,6 +79,7 @@ venv/bin/python -m pip install -r requirements.txt
 
 | Command | What it does |
 |---|---|
+| `venv\Scripts\python src\rq2_models.py` | RQ2 model selection by time-ordered cross-validation on the training posts (`results/rq2_cv.json`, `figures/rq2_cv.png`) |
 | `venv\Scripts\python src\rq1_sensitivity.py` | Sensitivity analyses and exploratory effects for RQ1 (`results/rq1_sensitivity.json`, `figures/rq1_sensitivity.png`) |
 | `venv\Scripts\python src\rq1_model.py` | The confirmatory RQ1 regression: effects, intervals, Holm-corrected tests (`results/rq1_results.json`, `figures/rq1_effects.png`) |
 
