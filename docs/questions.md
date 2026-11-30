@@ -89,7 +89,9 @@ mid-word, and differ from captions without a mark, so every caption with a mark 
 truncated (1,711). The first collection dropped the mark from 454 of these captions.
 Evidence: [report.md](report.md) (De-identification).
 
-**Q17. Does unavailable content distort the media comparison (H2)?** *Open (Phase 4).*
+**Q17. Does unavailable content distort the media comparison (H2)?** *Answered (Phase 4).*
+Partly. Without the 60 posts whose content is no longer available, the H2 effect falls from +308%
+to +122% (+40% to +251%); H2 remains supported. Originally:
 Of the 91 posts without an image or video, 58 show content that is no longer available (28 of
 them page status updates), so their original media are unknown. H2 compares photo posts with
 this group. A sensitivity analysis excluding posts with unavailable content will be reported

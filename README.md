@@ -79,6 +79,7 @@ venv/bin/python -m pip install -r requirements.txt
 
 | Command | What it does |
 |---|---|
+| `venv\Scripts\python src\rq1_sensitivity.py` | Sensitivity analyses and exploratory effects for RQ1 (`results/rq1_sensitivity.json`, `figures/rq1_sensitivity.png`) |
 | `venv\Scripts\python src\rq1_model.py` | The confirmatory RQ1 regression: effects, intervals, Holm-corrected tests (`results/rq1_results.json`, `figures/rq1_effects.png`) |
 
 Walkthroughs: `notebooks/01_data_checks.ipynb`, `notebooks/02_exploration.ipynb` and

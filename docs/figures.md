@@ -29,6 +29,21 @@ All four confirmatory hypotheses are supported. No difference between class peri
 **Caveat.** Associations, not effects of the page's choices. The H2 comparison group is small (91
 posts) and mostly content that is no longer available (Q17).
 
+### `rq1_sensitivity.png` — The confirmatory effects across sensitivity analyses
+
+**Shows.** H1–H4 in the main analysis (blue) and in five sensitivity analyses (gray), one panel per
+hypothesis.
+
+**How to read it.** Each row changes one thing from the main analysis, named by its label. Rows are
+the same in every panel; H1 has no estimate among original posts. The axis is logarithmic, as in
+`rq1_effects.png`.
+
+**Key result.** H1, H3 and H4 barely move. H2 stays well above 0% but falls to +122% without posts
+whose content is no longer available, and rises among original posts only.
+
+**Caveat.** The logistic analysis (top quarter of engagement) is not shown; there, H3 is not
+supported.
+
 ## Phase 2: exploration
 
 ### `posts_per_month.png` — Posts per month

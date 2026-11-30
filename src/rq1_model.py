@@ -67,7 +67,8 @@ def design(table, time_control="month"):
         X = X.join(time_control)
     X = X.join(dummies(table["weekday"], "Monday", "weekday"))
     X = X.join(dummies(table["time_block"], "09-12", "block"))
-    return X, table["log_engagement"].to_numpy(dtype=float)
+    empty = [c for c in X.columns if c != "const" and X[c].abs().sum() == 0]
+    return X.drop(columns=empty), table["log_engagement"].to_numpy(dtype=float)
 
 
 def contrasts(X, table):
@@ -83,13 +84,16 @@ def contrasts(X, table):
             v[columns.index(name)] = w
         return v
 
-    return {
-        "H1": vector({"shared": -1.0}),
-        "H2": vector({"media[photos]": 1.0, **weights}),
-        "H3": vector({"band[10+]": 1.0}),
-        "H4": vector({"names_present": 1.0}),
-        "H5": vector({"break": -1.0}),
-    }, {k: round(float(v), 4) for k, v in weights.items()}
+    terms = {
+        "H1": {"shared": -1.0},
+        "H2": {"media[photos]": 1.0, **weights},
+        "H3": {"band[10+]": 1.0},
+        "H4": {"names_present": 1.0},
+        "H5": {"break": -1.0},
+    }
+    # a hypothesis whose terms are absent from the design (for example H1 among original posts) is skipped
+    return ({h: vector(t) for h, t in terms.items() if all(name in columns for name in t)},
+            {k: round(float(v), 4) for k, v in weights.items()})
 
 
 def bootstrap(X, y, vectors, seed=SEED, draws=BOOTSTRAP):

@@ -478,3 +478,52 @@ an image or video, 58 of which show content that is no longer available (Q17); t
 analyses below test whether the result depends on them. The data are observational, so the
 effects are associations: for example, posts with large albums may cover larger events.
 
+### RQ1: sensitivity analyses
+
+`src/rq1_sensitivity.py` (`results/rq1_sensitivity.json`, `figures/rq1_sensitivity.png`) repeats
+the confirmatory model with one change at a time; analyses 1–4 were pre-specified and 5–6 added
+before the model was fitted. Effects with 95% bootstrap intervals; "supported" applies the same
+rule (expected direction, Holm-adjusted p < 0.05 across the hypotheses in the analysis).
+
+| Analysis | Posts | H1 | H2 | H3 | H4 | H5 (exploratory) |
+|---|---:|---|---|---|---|---|
+| Main | 1,850 | +330% | +308% | +33% | +32% | +4% |
+| 1. Without posts under 7 days old | 1,831 | +327% | +308% | +33% | +32% | +4% |
+| 3. Spline of time in place of month | 1,850 | +343% | +303% | +34% | +26% | +26% (+12% to +43%) |
+| 4. Original posts only | 1,369 | — | +677% | +23% | +39% | +7% |
+| 5. Without unavailable content (added) | 1,790 | +359% | +122% (+40% to +251%) | +35% | +33% | −1% |
+| 6. Documented breaks only (added) | 1,437 | +341% | +320% | +30% | +34% | −6% |
+
+Analysis 2, logistic regression for total engagement above the 75th percentile (77), gives odds
+ratios of 25.0 for H1 (13.5–46.2), 5.0 for H2 (2.0–12.1), 1.13 for H3 (0.79–1.63) and 2.1 for
+H4 (1.3–3.5); H1, H2 and H4 are supported, H3 is not.
+
+H1 and H4 are supported in every analysis with similar effects. H2 is supported in every analysis,
+but without the 60 posts whose content is no longer available its effect falls from +308% to
++122%: part of the main estimate comes from posts whose media cannot be seen (Q17). H3 is
+supported in every regression of log engagement but not in the logistic analysis: large albums
+raise typical engagement, but do not clearly raise the chance of reaching the top quarter. H5 shows
+no difference in the main analysis but +26% with a smooth time trend in place of posting month,
+because breaks coincide with particular months; with documented breaks only it is −6% (−34% to
++34%). There is no robust evidence for a difference between class periods and breaks.
+
+### RQ1: exploratory effects
+
+From the confirmatory model and an extended model with source type, credited page and language
+(HC3 95% intervals; no decision rule):
+
+| Comparison | Effect (95% CI) |
+|---|---|
+| Video vs photo posts | −35% (−47% to −21%) |
+| Shared from STI's network / own re-share / STI Legazpi pages / other pages, vs original | −80% / −81% / −72% / −62% |
+| Credited to STI's national page vs not (original posts) | −86% (−91% to −78%) |
+| Captions under three words vs English | +77% (+25% to +152%) |
+| Caption in Filipino or Bikol vs English | +7% (−11% to +29%) |
+| Weekdays vs Monday | −5% to +11%, all intervals include 0; Sunday +25% (−5% to +63%) |
+| Time blocks vs 09–12 | 00–08 −5%, 13–17 +2%, 18–23 +17% (−1% to +39%) |
+
+Every kind of shared post has far lower engagement than original posts, and so do original posts
+credited to STI's national page, which carry national content. Video posts have lower engagement
+than photo posts. Captions under three words, mostly photo albums with a short title, have higher
+engagement than English captions. Language, weekday and time of day show no clear differences.
+

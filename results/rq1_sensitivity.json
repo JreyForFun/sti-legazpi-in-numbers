@@ -1,0 +1,465 @@
+{
+ "description": "RQ1 sensitivity analyses (1-4 pre-specified, 5-6 added) and exploratory effects; written by src/rq1_sensitivity.py.",
+ "sensitivity": [
+  {
+   "number": "1",
+   "label": "Without posts under 7 days old",
+   "posts": 1831,
+   "effects": {
+    "H1": {
+     "percent": 326.5,
+     "percent_95ci": [
+      283.11,
+      376.08
+     ],
+     "p": 2.0692744499849848e-151,
+     "p_holm": 8.277097799939939e-151,
+     "supported": true
+    },
+    "H2": {
+     "percent": 308.38,
+     "percent_95ci": [
+      197.4,
+      468.6
+     ],
+     "p": 1.1496616634299607e-16,
+     "p_holm": 3.448984990289882e-16,
+     "supported": true
+    },
+    "H3": {
+     "percent": 32.76,
+     "percent_95ci": [
+      17.84,
+      49.18
+     ],
+     "p": 2.6401976770771783e-06,
+     "p_holm": 5.280395354154357e-06,
+     "supported": true
+    },
+    "H4": {
+     "percent": 31.98,
+     "percent_95ci": [
+      8.54,
+      60.4
+     ],
+     "p": 0.005754078458317132,
+     "p_holm": 0.005754078458317132,
+     "supported": true
+    },
+    "H5": {
+     "percent": 3.74,
+     "percent_95ci": [
+      -12.99,
+      22.86
+     ],
+     "p": 0.6763952497420969
+    }
+   }
+  },
+  {
+   "number": "2",
+   "label": "Logistic, top 25% of engagement",
+   "posts": 1850,
+   "threshold": 77.0,
+   "high_share": 0.2497,
+   "odds_ratios": {
+    "H1": {
+     "odds_ratio": 24.958,
+     "odds_ratio_95ci": [
+      13.475,
+      46.224
+     ],
+     "p": 1.4431247232402053e-24,
+     "p_holm": 5.772498892960821e-24,
+     "supported": true
+    },
+    "H2": {
+     "odds_ratio": 4.965,
+     "odds_ratio_95ci": [
+      2.036,
+      12.111
+     ],
+     "p": 0.00042711272369704353,
+     "p_holm": 0.0012813381710911306,
+     "supported": true
+    },
+    "H3": {
+     "odds_ratio": 1.132,
+     "odds_ratio_95ci": [
+      0.787,
+      1.63
+     ],
+     "p": 0.5031447188036204,
+     "p_holm": 0.5031447188036204,
+     "supported": false
+    },
+    "H4": {
+     "odds_ratio": 2.121,
+     "odds_ratio_95ci": [
+      1.277,
+      3.523
+     ],
+     "p": 0.003675018174459002,
+     "p_holm": 0.007350036348918004,
+     "supported": true
+    },
+    "H5": {
+     "odds_ratio": 0.95,
+     "odds_ratio_95ci": [
+      0.615,
+      1.467
+     ],
+     "p": 0.8172012802938946
+    }
+   }
+  },
+  {
+   "number": "3",
+   "label": "Spline of time in place of month",
+   "posts": 1850,
+   "effects": {
+    "H1": {
+     "percent": 343.03,
+     "percent_95ci": [
+      299.53,
+      391.85
+     ],
+     "p": 9.479814797025027e-166,
+     "p_holm": 3.791925918810011e-165,
+     "supported": true
+    },
+    "H2": {
+     "percent": 302.98,
+     "percent_95ci": [
+      191.61,
+      449.42
+     ],
+     "p": 2.7002849646076112e-17,
+     "p_holm": 8.100854893822834e-17,
+     "supported": true
+    },
+    "H3": {
+     "percent": 33.46,
+     "percent_95ci": [
+      19.41,
+      48.84
+     ],
+     "p": 7.033224249970088e-07,
+     "p_holm": 1.4066448499940177e-06,
+     "supported": true
+    },
+    "H4": {
+     "percent": 25.97,
+     "percent_95ci": [
+      3.5,
+      52.88
+     ],
+     "p": 0.020764566434155727,
+     "p_holm": 0.020764566434155727,
+     "supported": true
+    },
+    "H5": {
+     "percent": 26.19,
+     "percent_95ci": [
+      11.97,
+      43.19
+     ],
+     "p": 0.00018902018564826497
+    }
+   }
+  },
+  {
+   "number": "4",
+   "label": "Original posts only",
+   "posts": 1369,
+   "effects": {
+    "H2": {
+     "percent": 677.05,
+     "percent_95ci": [
+      423.4,
+      1042.04
+     ],
+     "p": 2.1736665912272137e-23,
+     "p_holm": 6.520999773681641e-23,
+     "supported": true
+    },
+    "H3": {
+     "percent": 23.15,
+     "percent_95ci": [
+      6.76,
+      42.42
+     ],
+     "p": 0.0051892919669914534,
+     "p_holm": 0.010378583933982907,
+     "supported": true
+    },
+    "H4": {
+     "percent": 39.13,
+     "percent_95ci": [
+      8.59,
+      79.71
+     ],
+     "p": 0.012512136463495483,
+     "p_holm": 0.012512136463495483,
+     "supported": true
+    },
+    "H5": {
+     "percent": 6.91,
+     "percent_95ci": [
+      -13.14,
+      29.73
+     ],
+     "p": 0.5246239869329377
+    }
+   }
+  },
+  {
+   "number": "5",
+   "label": "Without unavailable content (added)",
+   "posts": 1790,
+   "effects": {
+    "H1": {
+     "percent": 358.63,
+     "percent_95ci": [
+      313.71,
+      411.03
+     ],
+     "p": 1.0314958625761777e-168,
+     "p_holm": 4.125983450304711e-168,
+     "supported": true
+    },
+    "H2": {
+     "percent": 122.52,
+     "percent_95ci": [
+      39.59,
+      250.53
+     ],
+     "p": 0.0008446612816763397,
+     "p_holm": 0.0016893225633526794,
+     "supported": true
+    },
+    "H3": {
+     "percent": 34.95,
+     "percent_95ci": [
+      20.07,
+      52.14
+     ],
+     "p": 5.453572894798024e-07,
+     "p_holm": 1.6360718684394071e-06,
+     "supported": true
+    },
+    "H4": {
+     "percent": 33.01,
+     "percent_95ci": [
+      9.23,
+      61.5
+     ],
+     "p": 0.004710846383318565,
+     "p_holm": 0.004710846383318565,
+     "supported": true
+    },
+    "H5": {
+     "percent": -0.85,
+     "percent_95ci": [
+      -17.05,
+      17.44
+     ],
+     "p": 0.9240514891064369
+    }
+   }
+  },
+  {
+   "number": "6",
+   "label": "Documented breaks only (added)",
+   "posts": 1437,
+   "effects": {
+    "H1": {
+     "percent": 340.51,
+     "percent_95ci": [
+      293.74,
+      395.84
+     ],
+     "p": 1.2721738809697275e-134,
+     "p_holm": 5.08869552387891e-134,
+     "supported": true
+    },
+    "H2": {
+     "percent": 319.78,
+     "percent_95ci": [
+      186.3,
+      518.36
+     ],
+     "p": 1.5045641742268565e-12,
+     "p_holm": 4.51369252268057e-12,
+     "supported": true
+    },
+    "H3": {
+     "percent": 29.76,
+     "percent_95ci": [
+      14.03,
+      47.32
+     ],
+     "p": 9.89188446445465e-05,
+     "p_holm": 0.000197837689289093,
+     "supported": true
+    },
+    "H4": {
+     "percent": 33.59,
+     "percent_95ci": [
+      7.76,
+      65.55
+     ],
+     "p": 0.01000073821682393,
+     "p_holm": 0.01000073821682393,
+     "supported": true
+    },
+    "H5": {
+     "percent": -5.74,
+     "percent_95ci": [
+      -34.32,
+      33.72
+     ],
+     "p": 0.7507829496457599
+    }
+   }
+  }
+ ],
+ "exploratory": {
+  "video vs photo posts": {
+   "percent": -35.28,
+   "percent_95ci": [
+    -47.16,
+    -20.73
+   ],
+   "p": 2.6234474593703804e-05
+  },
+  "Friday vs Monday": {
+   "percent": -4.87,
+   "percent_95ci": [
+    -18.31,
+    10.78
+   ],
+   "p": 0.520339871456698
+  },
+  "Saturday vs Monday": {
+   "percent": 4.65,
+   "percent_95ci": [
+    -16.94,
+    31.86
+   ],
+   "p": 0.6998742155999251
+  },
+  "Sunday vs Monday": {
+   "percent": 24.52,
+   "percent_95ci": [
+    -4.92,
+    63.08
+   ],
+   "p": 0.11108691899213587
+  },
+  "Thursday vs Monday": {
+   "percent": -4.87,
+   "percent_95ci": [
+    -19.14,
+    11.93
+   ],
+   "p": 0.5476199857423203
+  },
+  "Tuesday vs Monday": {
+   "percent": 10.05,
+   "percent_95ci": [
+    -7.12,
+    30.39
+   ],
+   "p": 0.268703110874256
+  },
+  "Wednesday vs Monday": {
+   "percent": 11.32,
+   "percent_95ci": [
+    -4.71,
+    30.04
+   ],
+   "p": 0.1764006063423501
+  },
+  "00-08 vs 09-12": {
+   "percent": -4.85,
+   "percent_95ci": [
+    -18.59,
+    11.19
+   ],
+   "p": 0.5314410778158964
+  },
+  "13-17 vs 09-12": {
+   "percent": 1.9,
+   "percent_95ci": [
+    -8.88,
+    13.96
+   ],
+   "p": 0.7410050745830159
+  },
+  "18-23 vs 09-12": {
+   "percent": 17.27,
+   "percent_95ci": [
+    -1.2,
+    39.21
+   ],
+   "p": 0.0685307129578859
+  },
+  "shared from other vs original": {
+   "percent": -62.14,
+   "percent_95ci": [
+    -69.1,
+    -53.61
+   ],
+   "p": 7.183779320699287e-21
+  },
+  "shared from own vs original": {
+   "percent": -81.34,
+   "percent_95ci": [
+    -85.34,
+    -76.24
+   ],
+   "p": 3.028898873788828e-42
+  },
+  "shared from sti_legazpi vs original": {
+   "percent": -71.81,
+   "percent_95ci": [
+    -77.26,
+    -65.05
+   ],
+   "p": 7.544861529505758e-31
+  },
+  "shared from sti_network vs original": {
+   "percent": -80.06,
+   "percent_95ci": [
+    -82.54,
+    -77.23
+   ],
+   "p": 3.1877101528840187e-125
+  },
+  "credited to STI's national page vs not": {
+   "percent": -85.74,
+   "percent_95ci": [
+    -90.94,
+    -77.56
+   ],
+   "p": 3.8505506208902816e-17
+  },
+  "language filipino vs English": {
+   "percent": 6.95,
+   "percent_95ci": [
+    -11.16,
+    28.75
+   ],
+   "p": 0.47774593891065853
+  },
+  "language too_short vs English": {
+   "percent": 77.18,
+   "percent_95ci": [
+    24.7,
+    151.77
+   ],
+   "p": 0.0014161065221416445
+  }
+ }
+}

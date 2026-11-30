@@ -14,6 +14,11 @@ project write-up.
 - RQ1 confirmatory model (all posts, adjusted): original vs shared +330% (288-378); photos vs no
   media +308% (195-465); 10+ images vs 1 +33% (19-49); names +32% (8-59); all four supported
   (Holm). Class period vs break +4% (-13 to +23), exploratory. R-squared 0.44.
+- RQ1 sensitivity: H1 and H4 robust everywhere; H2 falls to +122% (40-251) without unavailable
+  content but stays supported; H3 not supported in the top-quarter logistic version (OR 1.13);
+  H5 +4% with months but +26% with a spline (breaks coincide with months), -6% with documented
+  breaks only. Exploratory: video -35% vs photos; credited national-page posts -86%; captions
+  under three words +77%; language, weekday, time of day unclear.
 - Phase 2 (all posts, medians with 95% bootstrap intervals): engagement median 31, mean 82; top
   10% of posts hold 56% of engagement; by year 45 (2024), 36 (2025), 20 (2026); original 48 vs
   shared 9; photos 34, video 27, no media 7; photo posts 1 image 30, 2-9 35, 10+ 49; weekday and
@@ -151,6 +156,9 @@ Reproduce with the four `src/check_*.py` scripts.
   the final evaluation of the prediction model.
 
 ## Limitations to state in the paper
+
+- The H2 effect depends partly on posts whose content is no longer available (+308% with them,
+  +122% without); H3 holds for typical engagement but not for reaching the top quarter.
 
 - The freshness check compares small groups of recent posts (19 and 11); a sensitivity analysis
   without posts under 7 days accompanies the test evaluation.
