@@ -7,7 +7,7 @@ predicted from information available at posting time, and whether post categorie
 classified automatically from captions.
 
 **Status:** in progress. Phase 1 (setup, data checks, de-identification, time split; revised
-twice after re-collections) and Phase 2 (exploration) are complete; see
+twice after re-collections), Phase 2 (exploration) and Phase 3 (features) are complete; see
 [docs/report.md](docs/report.md). The RQ1 hypotheses were fixed before exploration in
 [docs/hypotheses.md](docs/hypotheses.md).
 
@@ -75,7 +75,8 @@ venv/bin/python -m pip install -r requirements.txt
 | `venv\Scripts\python src\language.py --summary` | Agreement of the language rule with the hand labels (`--sample` draws the blind validation sample) |
 | `venv\Scripts\python src\features.py` | Builds the feature table `data/processed/features.csv` (no text) and the feature distributions in `results/phase3_summary.json` |
 
-Walkthroughs: `notebooks/01_data_checks.ipynb` and `notebooks/02_exploration.ipynb`. How to read
+Walkthroughs: `notebooks/01_data_checks.ipynb`, `notebooks/02_exploration.ipynb` and
+`notebooks/03_features.ipynb`. How to read
 each figure: [docs/figures.md](docs/figures.md).
 
 ## Checks (each prints PASS or FAIL)
@@ -87,6 +88,7 @@ each figure: [docs/figures.md](docs/figures.md).
 | `venv\Scripts\python src\check_deidentify.py` | De-identification: rules on known examples, no leftover comment text or names, every candidate reviewed |
 | `venv\Scripts\python src\check_split.py` | The time split: reproducible, disjoint, every training post older than every test post, frozen |
 | `venv\Scripts\python src\check_explore.py` | The exploration: summary and figures reproducible, counts consistent, no caption text (any 40-character run) or personal names in repository files |
+| `venv\Scripts\python src\check_features.py` | The feature table: reproducible, no text columns, no information from later posts or from engagement, values in range |
 | `venv\Scripts\python src\check_text.py` | The caption text for features: rules on known examples, nothing left to clean, text only removed, output not committed |
 
 ## Folders

@@ -47,6 +47,10 @@ Reproduce with the four `src/check_*.py` scripts.
 - 2026-12-01, feature table (`src/features.py`): 1,850 posts, 35 columns, no text columns; posts
   in the previous 7 days and hours since the previous post match a brute-force count exactly.
 
+- 2026-12-01, features (`src/check_features.py`): reproducible; features of the 1,516 posts before
+  2026-07-01 identical without the later posts; shuffling engagement changes no input feature; a
+  planted feature counting next week's posts was caught.
+
 ## Raw data quirks (to handle in cleaning)
 
 - Completeness: every month's first collected post is on day 1 to 6; 59 of 62 re-shared own
@@ -132,6 +136,9 @@ Reproduce with the four `src/check_*.py` scripts.
 - Replacing the raw file, or re-making the frozen split, requires a stated reason, and the
   replaced version stays on record (manifest, split file, review record).
 
+- Features use only information available at posting time; leakage is tested by rebuilding
+  without later posts and with shuffled engagement. RQ1 uses posting month as categories; RQ2 uses
+  days since the first post as a trend, since test months do not occur in training.
 - Figures are descriptive; no Phase 2 comparison is a hypothesis test. Medians with bootstrap
   intervals, engagement on the log(1 + x) scale, heatmap cells with fewer than five posts left
   uncolored.

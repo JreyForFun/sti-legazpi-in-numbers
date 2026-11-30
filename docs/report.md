@@ -5,7 +5,7 @@ decisions and open questions are collected in [questions.md](questions.md). The 
 analysis plan were fixed before exploration in [hypotheses.md](hypotheses.md) (2026-11-30).
 
 **Status (2026-11-30):** Phase 1 complete, revised twice (Revision 1: re-collection of the
-posts; Revision 2: re-collection of the media). Phase 2 complete; Phase 3 in progress.
+posts; Revision 2: re-collection of the media). Phases 2 and 3 complete.
 
 ## Phase 1: setup, data checks and de-identification (2026-11-29)
 
@@ -295,10 +295,27 @@ photo count records single images as zero (no post had a count of 1). The figure
 and no engagement comparison by media type was examined; the media were re-collected (Revision
 2) and the figure was drawn from the media file. H2 and H3 are tested as written.
 
-## Phase 3: feature engineering (2026-12-01, in progress)
+## Phase 3: feature engineering (2026-12-01)
 
 Features use only information available when a post was published; engagement is the target and
 never an input.
+
+### Work
+
+| Step | Output |
+|---|---|
+| Text for features | `src/text_features.py` (rules in `src/captions.py`) -> `data/processed/feature_text.csv`, not committed; `src/check_text.py` |
+| Feature table | `src/features.py` -> `data/processed/features.csv` (32 features, 5 outcomes, no text) and `results/phase3_summary.json` |
+| Language | `src/language.py`; hand labels in `configs/language_labels.json` |
+| Academic periods | `configs/calendar_periods.json`; `src/calendar_periods.py` |
+| Checks | `src/check_features.py`: reproducible, no text, no information from later posts or from engagement, values in range |
+| Notebook | `notebooks/03_features.ipynb` |
+
+**Leakage tests.** The features of the 1,516 posts before the test period (1 July 2026) were
+rebuilt as if the later posts did not exist and are identical to those of the full build; a
+feature that looked at later posts would change. The features were also rebuilt with the
+engagement counts shuffled across posts, and no input feature changed. A deliberately planted
+feature counting the posts of the following week was detected by the first test.
 
 ### Text for features
 

@@ -118,9 +118,13 @@ def caption_features(posts, prepared):
     }, index=posts.index)
 
 
-def build():
-    posts = load_clean()
-    prepared = pd.read_csv(text_features.OUTPUT, keep_default_na=False, na_values=[""])
+def build(posts=None, prepared=None, check_evidence=True):
+    """The feature table. Inputs default to the saved de-identified table and prepared text;
+    check_evidence=False skips matching the calendar's evidence posts (for subsets of posts)."""
+    posts = load_clean() if posts is None else posts.reset_index(drop=True)
+    if prepared is None:
+        prepared = pd.read_csv(text_features.OUTPUT, keep_default_na=False, na_values=[""])
+    prepared = prepared.reset_index(drop=True)
     if list(prepared["post_id"]) != list(posts["post_id"]):
         raise ValueError(f"{text_features.OUTPUT.name} does not match the posts; rerun src/text_features.py")
     if not posts["posted_at"].is_monotonic_increasing:
@@ -128,7 +132,7 @@ def build():
     table = pd.concat([posts[["post_id", "posted_at"]], time_features(posts),
                        sharing_features(posts, prepared), media_features(posts),
                        caption_features(posts, prepared), posts[OUTCOMES]], axis=1)
-    period, grade = calendar_periods.academic_period(posts["posted_at"], calendar_periods.load_breaks(posts))
+    period, grade = calendar_periods.academic_period(posts["posted_at"], calendar_periods.load_breaks(posts if check_evidence else None))
     table.insert(table.columns.get_loc("days_since_start"), "academic_period", period)
     table.insert(table.columns.get_loc("days_since_start"), "break_evidence", grade)
     table["log_engagement"] = np.log1p(table["total_engagement"]).round(6)
