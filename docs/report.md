@@ -524,6 +524,7 @@ From the confirmatory model and an extended model with source type, credited pag
 
 Every kind of shared post has far lower engagement than original posts, and so do original posts
 credited to STI's national page, which carry national content. Video posts have lower engagement
-than photo posts. Captions under three words, mostly photo albums with a short title, have higher
-engagement than English captions. Language, weekday and time of day show no clear differences.
+than photo posts. Captions under three words (102 posts: 43 page updates such as cover-photo
+changes, 52 single-image posts and 10 albums, nearly all original) have higher engagement than
+English captions, with page updates and the other features held constant. Language, weekday and time of day show no clear differences.
 

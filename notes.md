@@ -18,7 +18,7 @@ project write-up.
   content but stays supported; H3 not supported in the top-quarter logistic version (OR 1.13);
   H5 +4% with months but +26% with a spline (breaks coincide with months), -6% with documented
   breaks only. Exploratory: video -35% vs photos; credited national-page posts -86%; captions
-  under three words +77%; language, weekday, time of day unclear.
+  under three words +77% (43 page updates, 52 single images); language, weekday, time of day unclear.
 - Phase 2 (all posts, medians with 95% bootstrap intervals): engagement median 31, mean 82; top
   10% of posts hold 56% of engagement; by year 45 (2024), 36 (2025), 20 (2026); original 48 vs
   shared 9; photos 34, video 27, no media 7; photo posts 1 image 30, 2-9 35, 10+ 49; weekday and
@@ -120,6 +120,8 @@ Reproduce with the four `src/check_*.py` scripts.
 - Without the academic calendars, 11 college breaks were reconstructed from the page's own posts
   ("Sem break starts today", "Vacation mode: activated", "Break's done"); 5 are documented at both
   ends, 4 approximate and 2 assumed. Senior high runs on a different calendar.
+- "Captions under three words are mostly photo albums" was another assumption; counting showed 43
+  page updates, 52 single-image posts and only 10 albums among the 102.
 - The emoji feature came out at 0.5% of posts. The extraction never captured emojis (Facebook
   draws them as images): only 37 raw captions contain emoji characters. Dropped as a feature.
 - Lone upper-case words were never name candidates, so "[NAME] P. SURNAME" slipped through; the
