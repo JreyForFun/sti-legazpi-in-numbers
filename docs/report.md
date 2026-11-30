@@ -5,7 +5,7 @@ decisions and open questions are collected in [questions.md](questions.md). The 
 analysis plan were fixed before exploration in [hypotheses.md](hypotheses.md) (2026-11-30).
 
 **Status (2026-11-30):** Phase 1 complete, revised twice (Revision 1: re-collection of the
-posts; Revision 2: re-collection of the media). Phases 2 and 3 complete.
+posts; Revision 2: re-collection of the media). Phases 2 and 3 complete; Phase 4 in progress.
 
 ## Phase 1: setup, data checks and de-identification (2026-11-29)
 
@@ -294,6 +294,51 @@ pre-specified plan and is not a deviation from it.
 photo count records single images as zero (no post had a count of 1). The figure was not drawn
 and no engagement comparison by media type was examined; the media were re-collected (Revision
 2) and the figure was drawn from the media file. H2 and H3 are tested as written.
+
+**Coding of the RQ1 model (2026-12-01, before any model was fitted).** The model in
+[hypotheses.md](hypotheses.md) is coded as follows:
+
+- **Data and outcome.** All 1,850 posts; outcome log(1 + total engagement); ordinary least squares.
+- **Predictors and reference levels.**
+  - shared (reference: original)
+  - media type (reference: neither; levels photos, video)
+  - image band for photo posts (reference: one image; levels 2–9 and 10 or more; zero for posts
+    without photos)
+  - names present
+  - academic period (reference: class period)
+- **Controls.** Posting month as categories (reference: the first month), weekday (reference:
+  Monday), time block (reference: 09–12) and page update.
+- **The four confirmatory effects.** Because image band is nested in media type, the photos
+  coefficient alone compares single-image posts with posts without media. H2 is therefore tested
+  as the average photo effect: the photos coefficient plus the band coefficients weighted by each
+  band's share of photo posts (869, 346 and 342 of 1,557). This reading matches the wording of
+  H2 and was chosen before the model was fitted.
+  - **H1:** original vs shared, the negative of the shared coefficient.
+  - **H2:** the weighted photo contrast.
+  - **H3:** 10 or more images vs one image.
+  - **H4:** names present.
+
+  Each is reported as exp(effect) − 1.
+- **Exploratory.** H5 (class period vs break) is reported the same way, with no decision rule.
+- **Inference.**
+  - p-values are two-sided, from HC3 standard errors, with the Holm correction across H1–H4.
+  - Intervals are percentile intervals from 5,000 case-resampling bootstrap refits (seed 20261129),
+    with the design matrix of the full data; a category absent from a resample gets a zero
+    column, solved by least squares.
+- **Sensitivity analyses (pre-specified).**
+  1. Without posts under 7 days old.
+  2. Logistic regression for total engagement above the 75th percentile of all posts.
+  3. A natural cubic spline of days since the first post (8 degrees of freedom) in place of
+     posting month.
+  4. Original posts only, for H2–H4.
+- **Additions, reported as such.**
+  5. Without posts whose content is no longer available (Q17).
+  6. H5 with the breaks of documented evidence only: posts in approximate or assumed breaks are
+     left out.
+
+**Prediction protocol (2026-12-01).** The features, models, tuning grids, metrics and selection
+rule for RQ2 were fixed in [rq2_protocol.md](rq2_protocol.md) before any prediction model was
+fitted.
 
 ## Phase 3: feature engineering (2026-12-01)
 

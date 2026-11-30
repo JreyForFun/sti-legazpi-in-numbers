@@ -31,6 +31,7 @@ FIGURES = ["posts_per_month", "engagement_over_time", "engagement_distribution",
 SNIPPET = 40  # characters of caption text that count as a leak
 TEXT_SUFFIXES = {".py", ".md", ".json", ".ipynb", ".txt", ".cff", ".csv", ".toml", ".yml", ".yaml"}
 FICTIONAL = {"dela"}  # parts of the made-up names in the cleaning rule examples
+TECHNICAL = {"MAE"}  # mean absolute error; the same letters as a first name in upper case
 
 
 def rerun_outputs():
@@ -80,7 +81,7 @@ def privacy_scan(files):
     names = deidentify.read_word_list(deidentify.NAME_WORDS) - FICTIONAL
     name_pattern = re.compile(r"(?<!\w)(?:" + "|".join(
         re.escape(f) for w in sorted(names, key=len, reverse=True) if len(w) > 2
-        for f in (w.capitalize(), w.upper())) + r")(?!\w)")
+        for f in (w.capitalize(), w.upper()) if f not in TECHNICAL) + r")(?!\w)")
     leaks, named = [], []
     for path in files:
         text = path.read_text(encoding="utf-8", errors="ignore")

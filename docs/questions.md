@@ -95,6 +95,12 @@ them page status updates), so their original media are unknown. H2 compares phot
 this group. A sensitivity analysis excluding posts with unavailable content will be reported
 in Phase 4 as an addition to the pre-specified analyses.
 
+**Q18. How is H2 tested when the model also contains image band?** *Answered.*
+Image band is nested in media type, so the photos coefficient alone compares single-image posts
+with posts without media. H2 is tested as the average photo effect, weighting the bands by their
+share of photo posts, which matches the wording of the hypothesis. Decided before any model was
+fitted; see [report.md](report.md) (Coding of the RQ1 model).
+
 ## Privacy
 
 **Q8. Does the caption field contain text other than the caption?** *Answered.*
