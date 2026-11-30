@@ -70,7 +70,11 @@ tool was corrected and the page re-collected (1,850 posts, 381 added), every mon
 September 2025) may have been deleted. Evidence: `src/check_raw.py` (completeness notes),
 [report.md](report.md) (Revision 1).
 
-**Q14. What text clean-up is still needed for features?** *Open (Phase 3).*
+**Q14. What text clean-up is still needed for features?** *Partly answered (Phase 3).*
+Done for captions: 24 repeated caption copies, 13 closing page credits and 1 page-suggestion
+block removed, 4 letter-spaced headings collapsed, 39 links replaced by `[LINK]`
+(`src/text_features.py`, `src/check_text.py`). The remaining items are handled as features in
+Phase 3. Originally listed:
 Letter-spaced headings ("A D V I S O R Y", 4 captions), links (38 captions, to replace by a
 token), captions repeated within the text of shared posts, re-shares of own posts (62), the
 photo-count artifact (Q6), and one caption with leftover interface text from a page suggestion

@@ -92,6 +92,11 @@ Reproduce with the four `src/check_*.py` scripts.
   pixels, and the notebook shows the committed figures instead of redrawing them.
 - "Posts without media are mostly status updates" was an assumption; counting showed that 58 of
   the 91 show content that is no longer available, so their media are unknown.
+- A test example copied from a real caption slipped past the privacy scan, which compared only
+  the opening and middle of each caption. The scan now compares every 40-character run of every
+  caption with the repository files, and catches that sentence.
+- Reels credited to STI's national page carry the caption twice; the credit sits at the end of
+  the second copy, so it has to be read before the copy is removed.
 - Lone upper-case words were never name candidates, so "[NAME] P. SURNAME" slipped through; the
   first manual review did not catch it, a scan of every word next to a mask did.
 

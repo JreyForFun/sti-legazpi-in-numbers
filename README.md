@@ -67,6 +67,12 @@ venv/bin/python -m pip install -r requirements.txt
 |---|---|
 | `venv\Scripts\python src\explore.py` | Writes the six exploration figures to `figures/` and every number to `results/phase2_summary.json` |
 
+### Phase 3: features
+
+| Command | What it does |
+|---|---|
+| `venv\Scripts\python src\text_features.py` | Prepares the caption text for caption features, writing `data/processed/feature_text.csv` (not committed) |
+
 Walkthroughs: `notebooks/01_data_checks.ipynb` and `notebooks/02_exploration.ipynb`. How to read
 each figure: [docs/figures.md](docs/figures.md).
 
@@ -78,7 +84,8 @@ each figure: [docs/figures.md](docs/figures.md).
 | `venv\Scripts\python src\check_raw.py` | The raw post and media files: fingerprints, row count, ids, dates, engagement sums, weekdays, media consistency; lists data quirks |
 | `venv\Scripts\python src\check_deidentify.py` | De-identification: rules on known examples, no leftover comment text or names, every candidate reviewed |
 | `venv\Scripts\python src\check_split.py` | The time split: reproducible, disjoint, every training post older than every test post, frozen |
-| `venv\Scripts\python src\check_explore.py` | The exploration: summary and figures reproducible, counts consistent, no caption text or personal names in repository files |
+| `venv\Scripts\python src\check_explore.py` | The exploration: summary and figures reproducible, counts consistent, no caption text (any 40-character run) or personal names in repository files |
+| `venv\Scripts\python src\check_text.py` | The caption text for features: rules on known examples, nothing left to clean, text only removed, output not committed |
 
 ## Folders
 

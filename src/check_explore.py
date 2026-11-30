@@ -57,17 +57,20 @@ def repository_files():
             and (ROOT / f).is_file()]
 
 
+def windows(text, size=SNIPPET):
+    """Every run of `size` characters in the text, after whitespace is evened out."""
+    text = re.sub(r"\s+", " ", text).strip()
+    return {text[i:i + size] for i in range(len(text) - size + 1)}
+
+
 def caption_snippets():
-    """Fragments of every raw and cleaned caption long enough to identify a leak."""
+    """Every 40-character run of every raw caption body and cleaned caption."""
     raw = load_raw()
     bodies, _ = deidentify.caption_bodies(raw)
     clean = load_clean()["caption_clean"].fillna("").tolist()
     snippets = set()
     for text in bodies + clean:
-        text = re.sub(r"\s+", " ", text).strip()
-        if len(text) >= SNIPPET:
-            middle = (len(text) - SNIPPET) // 2
-            snippets.update({text[:SNIPPET], text[middle:middle + SNIPPET]})
+        snippets |= windows(text)
     return snippets
 
 
@@ -80,8 +83,8 @@ def privacy_scan(files):
         for f in (w.capitalize(), w.upper())) + r")(?!\w)")
     leaks, named = [], []
     for path in files:
-        text = re.sub(r"\s+", " ", path.read_text(encoding="utf-8", errors="ignore"))
-        if any(s in text for s in snippets):
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        if windows(text) & snippets:
             leaks.append(path.relative_to(ROOT).as_posix())
         if name_pattern.search(text):
             named.append(path.relative_to(ROOT).as_posix())
@@ -117,7 +120,7 @@ def main():
         ("No caption text read", not re.search(r"[\"']caption", source),
          "src/explore.py refers to no caption column"),
         ("No caption text in repository files", not leaks,
-         f"{len(files)} files scanned for {SNIPPET}-character caption fragments" if not leaks
+         f"{len(files)} files scanned for any {SNIPPET}-character run of caption text" if not leaks
          else f"fragments found in: {', '.join(leaks)}"),
         ("No personal names in repository files", not named,
          f"{len(files)} files scanned for reviewed name words" if not named

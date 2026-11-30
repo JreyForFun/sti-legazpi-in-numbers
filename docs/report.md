@@ -5,7 +5,7 @@ decisions and open questions are collected in [questions.md](questions.md). The 
 analysis plan were fixed before exploration in [hypotheses.md](hypotheses.md) (2026-11-30).
 
 **Status (2026-11-30):** Phase 1 complete, revised twice (Revision 1: re-collection of the
-posts; Revision 2: re-collection of the media). Phase 2 complete.
+posts; Revision 2: re-collection of the media). Phase 2 complete; Phase 3 in progress.
 
 ## Phase 1: setup, data checks and de-identification (2026-11-29)
 
@@ -294,3 +294,28 @@ pre-specified plan and is not a deviation from it.
 photo count records single images as zero (no post had a count of 1). The figure was not drawn
 and no engagement comparison by media type was examined; the media were re-collected (Revision
 2) and the figure was drawn from the media file. H2 and H3 are tested as written.
+
+## Phase 3: feature engineering (2026-12-01, in progress)
+
+Features use only information available when a post was published; engagement is the target and
+never an input.
+
+### Text for features
+
+Caption features are measured on a prepared version of the de-identified captions
+(`src/text_features.py`, rules in `src/captions.py`; checked by `src/check_text.py`). The
+preparation removes text that the extraction captured with the caption and evens out formatting:
+
+| Step | Captions affected | Reason |
+|---|---:|---|
+| Remove a repeated second copy of the caption | 24 | Reels credited to STI's national page show the caption twice, the second time with emojis |
+| Remove a closing page credit ("STI (Official Fan Page) ·") | 13 | Interface text naming the credited page; kept as a feature |
+| Remove a page-suggestion block ("Page · Tagline · Follow") | 1 | Interface text |
+| Collapse letter-spaced headings ("A D V I S O R Y") | 4 | So that word and capital-letter counts are not distorted |
+| Replace links with `[LINK]` | 38 (39 links) | Links are counted as a feature; their text is not caption content |
+
+Page credits are read before the repeated copy is removed, because the credit closes the second
+copy. Only page names that occur in the data's page-name columns are removed. The 13 credited
+posts are original posts (not shares) whose content comes from STI's national page. The prepared
+text contains caption text and stays in `data/processed/`.
+

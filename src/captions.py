@@ -142,3 +142,64 @@ def mask_names(text, name_pattern, common):
     text = HONORIFIC.sub(titled, text)
     text, n = name_pattern.subn(MASK, text)
     return text, count + n
+
+
+# Text for features ---------------------------------------------------------------------------
+# Applied to the de-identified captions before caption features are measured. Removes text that
+# the extraction captured with the caption (a repeated copy of the caption, a page-suggestion
+# block, a page credit) and evens out formatting (letter-spaced headings, links).
+
+SPACED_LETTERS = re.compile(r"(?<!\S)(?:[A-Za-z] ){3,}[A-Za-z](?!\S)")  # "A D V I S O R Y"
+LINK = re.compile(r"https?://\S+|www\.\S+|(?<![\w@./])[a-z0-9-]+(?:\.[a-z0-9-]+)*\."
+                  r"(?:com|edu|net|org|gov|io)(?:\.ph)?(?:/\S*)?(?![\w.])")
+LINK_TOKEN = "[LINK]"
+REPEAT_MIN = 30  # characters: an opening this long that appears again marks a repeated caption
+SUGGESTION = re.compile(r"(?:[A-Z][\w.']*\s+)+· ")  # "Page Name · Tagline ... · Follow"
+
+
+def cut_repeat(text, min_len=REPEAT_MIN):
+    """Text up to where its opening appears again (a second copy of the caption); and whether
+    a copy was removed."""
+    for length in range(min(len(text) // 2, 200), min_len - 1, -1):
+        again = text.find(text[:length], length)
+        if again != -1:
+            return text[:again].rstrip(), True
+    return text, False
+
+
+def cut_suggestions(text):
+    """Text before a page-suggestion block ("Page · Tagline ... · Follow"), if there is one."""
+    if "· Follow" not in text:
+        return text, False
+    match = SUGGESTION.search(text)
+    return (text[:match.start()].rstrip(), True) if match else (text, False)
+
+
+def cut_page_credit(text, pages):
+    """Text without a closing page credit ("... Page Name ·"); returns the credited page or None.
+    Only names found in the data's page-name columns are removed."""
+    body = text.rstrip()
+    if not body.endswith("·"):
+        return text, None
+    body = body[:-1].rstrip()
+    for page in sorted(pages, key=len, reverse=True):
+        if body.endswith(page):
+            return body[:-len(page)].rstrip(), page
+    return text, None
+
+
+def feature_text(text, pages):
+    """Caption text for features, and what was changed.
+
+    Order: page credit (it closes the second copy of a repeated caption, so it is read first),
+    repeated copy, page-suggestion block, letter-spaced headings, links.
+    """
+    text, credit = cut_page_credit(text, pages)
+    text, repeated = cut_repeat(text)
+    text, suggestion = cut_suggestions(text)
+    spaced = len(SPACED_LETTERS.findall(text))
+    text = SPACED_LETTERS.sub(lambda m: m.group().replace(" ", ""), text)
+    links = len(LINK.findall(text))
+    text = re.sub(r"\s+", " ", LINK.sub(LINK_TOKEN, text)).strip()
+    return text, {"repeat_removed": repeated, "suggestion_removed": suggestion,
+                  "credited_page": credit, "spaced_headings": spaced, "links": links}
