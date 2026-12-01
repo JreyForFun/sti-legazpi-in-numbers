@@ -563,3 +563,12 @@ posts does not extrapolate to the next block. Third, the fold-to-fold spread is 
 errors 0.02 to 0.08 in MAE) because each fold covers a different period, which makes the
 one-standard-error rule favor simple models.
 
+
+**Addition declared before the test evaluation (2026-12-01).** The rule selected the
+original-or-shared baseline for regression and logistic regression for classification. The best
+cross-validated models are also evaluated on the test posts: the random forest with depth 8 and at
+least 5 posts per leaf (regression) and the random forest with unlimited depth and at least 1 post
+per leaf (classification). For each, the difference in test MAE (or AUC) from the selected model is
+reported with a 95% bootstrap interval. Permutation importance is computed for the random forest
+regression and for the selected logistic regression; the selected regression baseline uses only
+whether a post is original or shared. This addition was recorded before the test posts were used.
