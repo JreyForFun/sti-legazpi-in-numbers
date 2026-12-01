@@ -5,7 +5,7 @@ decisions and open questions are collected in [questions.md](questions.md). The 
 analysis plan were fixed before exploration in [hypotheses.md](hypotheses.md) (2026-11-30).
 
 **Status (2026-11-30):** Phase 1 complete, revised twice (Revision 1: re-collection of the
-posts; Revision 2: re-collection of the media). Phases 2, 3 and 4 complete.
+posts; Revision 2: re-collection of the media). Phases 2, 3 and 4 complete; Phase 5 in progress.
 
 ## Phase 1: setup, data checks and de-identification (2026-11-29)
 
@@ -659,4 +659,30 @@ intervals but small in absolute terms.
 The first test run stored the undefined Spearman correlation of the constant training-median
 prediction as a non-numeric value. The script was corrected to record it as undefined and rerun
 with the same seeds; every other value was identical to the first run.
+
+## Phase 5: post categories (2026-12-01, in progress)
+
+### Decisions before labeling
+
+The [codebook](codebook.md) fixes the seven categories (Achievement, Event, Enrollment and
+admissions, Advisory, Greeting and observance, Feature and engagement, Other), the labeling
+procedure, the classifier and the H6 analysis. It was committed before any post was labeled.
+
+- **Labels from text only.** Each post is labeled from its prepared caption text, the same input
+  the classifier receives.
+- **Sample.** 200 posts at random from the 1,748 with at least three caption words; a second coder
+  labels a random 60 of them blind, for Cohen's kappa. The primary coder's labels are used.
+- **Classifier.** TF-IDF of word and character n-grams with logistic regression, against a
+  most-common-category baseline and keyword rules fixed in the codebook; repeated stratified
+  cross-validation, macro-F1 as the primary metric.
+- **No transformer.** A multilingual transformer was considered and not used: with 200 labels,
+  fine-tuning tends to overfit, the captions carry strong keyword signals, Bikol is barely covered
+  by such models, and the model would add a large dependency and weaken exact reproducibility.
+- **H6.** Tested on all 1,748 categorizable posts, with hand labels where available and predicted
+  labels elsewhere; least squares of log(1 + engagement) on the categories with posting month,
+  weekday, time block, page update and shared as controls. The contrast compares the
+  size-weighted means of Achievement and Event with those of Advisory and Greeting and observance;
+  bootstrap interval and HC3 p-value; supported if positive with p < 0.05. Sensitivity analyses:
+  hand-labeled posts only, and adding the RQ1 features. Media type and names present are left out
+  of the main model because they are part of what distinguishes the categories.
 

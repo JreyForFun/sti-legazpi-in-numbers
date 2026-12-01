@@ -112,6 +112,13 @@ differences that exclude zero. The paper reports the selected models as the prot
 the declared comparison as evidence that the extra flexibility helps on new posts.
 Evidence: `results/rq2_test.json`, [report.md](report.md).
 
+**Q20. Why no transformer for the category classifier?** *Answered.*
+With about 200 labels, fine-tuning a transformer tends to overfit; institutional captions carry
+strong keyword signals that TF-IDF captures; multilingual models barely cover Bikol; and the model
+would add a large dependency and weaken the exact reproducibility of the other results. A small
+sentence-embedding model would have been a fair middle option and is named as further work.
+Decided before labeling; see [codebook.md](codebook.md).
+
 ## Privacy
 
 **Q8. Does the caption field contain text other than the caption?** *Answered.*
