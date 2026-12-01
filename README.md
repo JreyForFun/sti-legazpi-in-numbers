@@ -97,6 +97,7 @@ venv/bin/python -m pip install -r requirements.txt
 
 | Command | What it does |
 |---|---|
+| `venv\Scripts\python src\plot_paper.py` | Draws the five print-size figures of the paper from the results files (`paper/figures/*.pdf`) |
 | `venv\Scripts\python src\paper_numbers.py` | Writes every number quoted in the paper as a LaTeX macro (`paper/numbers.tex`) and as text (`results/paper_numbers.json`) |
 
 Walkthroughs: `notebooks/01_data_checks.ipynb`, `notebooks/02_exploration.ipynb`,

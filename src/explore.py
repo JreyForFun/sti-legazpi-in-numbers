@@ -199,7 +199,7 @@ def box_rows(ax, rows, colors):
             artist.set_linewidth(1)
     for pos, (_, d) in zip(positions, rows):
         low, high = d["median_95ci"]
-        ax.annotate(f"median {d['median']:.0f} (95% CI {low:.0f}-{high:.0f})", (d["p95"], pos),
+        ax.annotate(f"median {d['median']:g} (95% CI {low:.0f}-{high:.0f})", (d["p95"], pos),
                     xytext=(6, 0), textcoords="offset points", va="center", color=ps.INK, fontsize=8)
     ax.set_yticks(positions)
     ax.set_yticklabels([s["label"] for s in stats])
