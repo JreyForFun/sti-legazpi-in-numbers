@@ -838,7 +838,8 @@ sources before the paper is submitted elsewhere.
 ## LinkedIn carousel (2026-12-01)
 
 The results are summarized for LinkedIn in ten 4:5 cards (`figures/carousel/carousel.pdf`, one
-page per card) and a post text (`docs/linkedin_post.md`), both written by `src/carousel.py`. Each
+page per card) and a post text, both written by `src/carousel.py`; the post text is kept
+locally and is not part of the repository. Each
 card states one finding as its headline, gives the numbers in a subtitle, shows one chart, and
 ends with a takeaway line and a short method note; the cards are set in Merriweather and Nunito
 Sans on STI blue with one yellow accent, without the institution's logo. No caption is quoted.

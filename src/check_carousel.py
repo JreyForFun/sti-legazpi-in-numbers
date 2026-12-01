@@ -90,7 +90,7 @@ def main():
         ("Clean layout", not problems and caught,
          "no text outside the margins or overlapping; a planted overlap was caught" if not problems
          else "; ".join(problems[:5])),
-        ("Post text current", post_current, "docs/linkedin_post.md equals a fresh fill of the template"),
+        ("Post text current", post_current, "tools/linkedin_post.md (local, not in Git) equals a fresh fill of the template"),
     ]
     passed = True
     for name, ok, detail in results:
