@@ -26,6 +26,7 @@ from matplotlib.backends.backend_pdf import PdfPages  # noqa: E402
 from matplotlib.font_manager import FontProperties  # noqa: E402
 from matplotlib.textpath import TextToPath  # noqa: E402
 
+import paper_numbers  # noqa: E402
 from data import ROOT  # noqa: E402
 
 OUTPUT = ROOT / "figures" / "carousel"
@@ -75,7 +76,7 @@ def formatted(text, fmt):
         year, month = text.split("-")[:2]
         return f"{MONTHS[int(month) - 1]} {year}"
     if fmt == "unsigned":
-        return text.lstrip("+")
+        return text.lstrip("+-")
     return text
 
 
@@ -178,6 +179,68 @@ class Card:
             self.text(x + 34, y, label, "sans", 22, SUBTITLE)
             x += 34 + width(label, "sans", 22) + 34
 
+    def dumbbell(self, rows, legend, ticks, limits, axis_label, label_width=150):
+        """One row per group (label, sublabel, muted value, accent value) on a log axis."""
+        self.legend([("dot", ACCENT, legend[0]), ("dot", MUTED, legend[1])], self.top)
+        left, right = MARGIN + label_width, W - MARGIN - 60
+        low, high = limits
+
+        def x_of(v):
+            return left + (right - left) * (np.log(v) - np.log(low)) / (np.log(high) - np.log(low))
+        space = self.bottom - 60 - self.top - 80
+        row_step = min(140, space / len(rows))
+        top = self.top + 80 + (space - len(rows) * row_step) / 3
+        for i, (label, sublabel, muted, accent) in enumerate(rows):
+            y = top + i * row_step + 20
+            self.text(left - 40, y, label, "sans-bold", 28, HEADLINE, ha="right", va="center_baseline")
+            self.text(left - 40, y + 30, sublabel, "sans", 18, NOTE, ha="right", va="center_baseline")
+            self.line(x_of(muted), y, x_of(accent), y, RULE, 4)
+            self.dot(x_of(muted), y, MUTED)
+            self.dot(x_of(accent), y, ACCENT)
+            outward = 1 if accent >= muted else -1
+            self.text(x_of(muted) - 20 * outward, y, short(muted), "sans-bold", 24, SUBTITLE,
+                      ha="right" if outward > 0 else "left", va="center_baseline")
+            self.text(x_of(accent) + 20 * outward, y, short(accent), "sans-bold", 24, HEADLINE,
+                      ha="left" if outward > 0 else "right", va="center_baseline")
+        axis_y = top + len(rows) * row_step - 10
+        self.line(left, axis_y, right, axis_y, RULE, 1.5, cap="butt")
+        for tick in ticks:
+            self.line(x_of(tick), axis_y, x_of(tick), axis_y + 8, RULE, 1.5, cap="butt")
+            self.text(x_of(tick), axis_y + 14, str(tick), "sans", 17, NOTE, ha="center")
+        self.text((left + right) / 2, axis_y + 40, axis_label, "sans", 18, NOTE, ha="center")
+
+    def effects(self, rows, limits, ticks, label_width=330):
+        """Regression effects (label, percent, interval, highlighted) as dots with 95% intervals on a
+        ratio scale, with the no-difference line and the effect printed at the right."""
+        left, right = MARGIN + label_width, W - MARGIN - 130
+        low, high = (np.log(1 + p / 100) for p in limits)
+
+        def x_of(p):
+            return left + (right - left) * (np.log(1 + p / 100) - low) / (high - low)
+        space = self.bottom - 70 - self.top - 50
+        row_step = min(92, space / len(rows))
+        top = self.top + 50 + (space - len(rows) * row_step) / 3
+        zero = x_of(0)
+        axis_y = top + len(rows) * row_step
+        self.line(zero, top - 16, zero, axis_y - 20, RULE, 2, cap="butt")
+        self.text(zero, top - 26, "no difference", "sans-bold", 20, SUBTITLE, ha="center", va="bottom")
+        for i, (label, percent, interval, highlighted) in enumerate(rows):
+            y = top + i * row_step + 24
+            color = ACCENT if highlighted else MUTED
+            self.text(left - 36, y, label, "sans", 25, HEADLINE if highlighted else SUBTITLE, ha="right",
+                      va="center_baseline")
+            self.line(x_of(interval[0]), y, x_of(interval[1]), y, color, 4)
+            self.dot(x_of(percent), y, color, 18)
+            shown = paper_numbers.pct(percent, signed=True).replace("-", "−")
+            self.text(W - MARGIN, y, shown, "sans-bold", 25, HEADLINE if highlighted else SUBTITLE, ha="right",
+                      va="center_baseline")
+        for tick in ticks:
+            label = "0" if tick == 0 else paper_numbers.pct(tick, signed=True).replace("-", "−")
+            self.line(x_of(tick), axis_y - 6, x_of(tick), axis_y + 2, RULE, 1.5, cap="butt")
+            self.text(x_of(tick), axis_y + 10, label, "sans", 17, NOTE, ha="center")
+        self.text((left + right) / 2, axis_y + 36, "difference in engagement, other things equal", "sans", 18, NOTE,
+                  ha="center")
+
     def save(self, pdf):
         assert self.bottom > self.top + 200, f"card {self.number}: no room for the chart"
         OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -230,33 +293,13 @@ def card_original():
                 "Medians by year of posting; older posts had longer to collect engagement. The "
                 "{HOneEffect|unsigned} is from a regression that holds posting month, media and other features "
                 "fixed (95% interval {HOneCI}).")
-    features = pd.read_csv(ROOT / "data" / "processed" / "features.csv")
+    features = load_features()
     medians = features.groupby(["year", "is_shared"])["total_engagement"].median().unstack()
     sizes = features.groupby("year").size()
-    card.legend([("dot", ACCENT, "original posts"), ("dot", MUTED, "shared posts")], card.top)
-    left, right = MARGIN + 150, W - MARGIN - 60
-    low, high = 3, 300  # log axis limits
-    def x_of(v):
-        return left + (right - left) * (np.log(v) - np.log(low)) / (np.log(high) - np.log(low))
-    rows = list(medians.index)
-    row_step = min(140, (card.bottom - 60 - card.top - 80) / len(rows))
-    top = card.top + 80 + (card.bottom - 60 - card.top - 80 - len(rows) * row_step) / 3
-    for i, year in enumerate(rows):
-        y = top + i * row_step + 20
-        card.text(left - 40, y, str(year), "sans-bold", 30, HEADLINE, ha="right", va="center_baseline")
-        card.text(left - 40, y + 30, f"{sizes[year]:,} posts", "sans", 18, NOTE, ha="right", va="center_baseline")
-        shared, original = medians.loc[year, True], medians.loc[year, False]
-        card.line(x_of(shared), y, x_of(original), y, RULE, 4)
-        card.dot(x_of(shared), y, MUTED)
-        card.dot(x_of(original), y, ACCENT)
-        card.text(x_of(shared) - 20, y, short(shared), "sans-bold", 24, SUBTITLE, ha="right", va="center_baseline")
-        card.text(x_of(original) + 20, y, short(original), "sans-bold", 24, HEADLINE, va="center_baseline")
-    axis_y = top + len(rows) * row_step - 10
-    card.line(left, axis_y, right, axis_y, RULE, 1.5, cap="butt")
-    for tick in (5, 10, 20, 50, 100, 200):
-        card.line(x_of(tick), axis_y, x_of(tick), axis_y + 8, RULE, 1.5, cap="butt")
-        card.text(x_of(tick), axis_y + 14, str(tick), "sans", 17, NOTE, ha="center")
-    card.text((left + right) / 2, axis_y + 40, "median engagement per post (log scale)", "sans", 18, NOTE, ha="center")
+    rows = [(str(year), f"{sizes[year]:,} posts", medians.loc[year, True], medians.loc[year, False])
+            for year in medians.index]
+    card.dumbbell(rows, ("original posts", "shared posts"), (5, 10, 20, 50, 100, 200), (3, 300),
+                  "median engagement per post (log scale)")
     return card
 
 
@@ -291,7 +334,106 @@ def card_media():
     return card
 
 
-CARDS = [card_posts, card_original, card_media]
+def card_albums():
+    card = Card(4, "Only the biggest albums stand out",
+                "Engagement barely changes from one photo to nineteen. Albums of twenty or more are the "
+                "exception.",
+                "Other things equal, albums of 10 or more photos got {HThreeEffect|unsigned} more engagement "
+                "than single photos.",
+                "Medians of photo posts by number of photos. The effect did not carry over to reaching the top "
+                "quarter of engagement (odds ratio {HThreeLogisticOR}, 95% interval {HThreeLogisticORCI}).")
+    photos = load_features().query("image_count > 0")
+    bands = [("1 photo", 1, 1), ("2", 2, 2), ("3 to 4", 3, 4), ("5 to 9", 5, 9), ("10 to 19", 10, 19),
+             ("20 or more", 20, None)]
+    rows = []
+    for label, low, high in bands:
+        group = photos[(photos.image_count >= low) & ((photos.image_count <= high) if high else True)]
+        rows.append((label, len(group), group["total_engagement"].median()))
+    largest = max(r[2] for r in rows)
+    baseline = card.bottom - 70
+    top = card.top + 70
+    step = TEXT_WIDTH / len(rows)
+    for i, (label, size, median) in enumerate(rows):
+        x = MARGIN + (i + 0.5) * step
+        height = (baseline - top) * median / largest
+        card.line(x, baseline, x, baseline - height, ACCENT if high_band(label) else MUTED, 24)
+        card.text(x, baseline - height - 14, short(median), "sans-bold", 28, HEADLINE, ha="center", va="bottom")
+        card.text(x, baseline + 16, label, "sans-bold" if high_band(label) else "sans", 22,
+                  HEADLINE if high_band(label) else SUBTITLE, ha="center")
+        card.text(x, baseline + 46, f"{size:,} posts", "sans", 17, NOTE, ha="center")
+    return card
+
+
+def high_band(label):
+    return label == "20 or more"
+
+
+def card_names():
+    card = Card(5, "Naming people helps",
+                "{NNamesPresent} of the {NPosts} posts name a person, for example a student or a teacher. "
+                "Those names are masked in the data.",
+                "Other things equal, posts that name a person got {HFourEffect|unsigned} more engagement.",
+                "Medians per post. Names were found in the captions and replaced by a mask before the analysis; "
+                "the 95% interval of the effect is {HFourCI}.")
+    features = load_features()
+    groups = [("All posts", features), ("Original posts", features[~features.is_shared]),
+              ("Shared posts", features[features.is_shared]), ("Photo posts", features[features.media_type == "photos"])]
+    rows = []
+    for label, group in groups:
+        named = group[group.names_present]
+        rows.append((label, f"{len(named):,} name a person", group.loc[~group.names_present, "total_engagement"].median(),
+                     named["total_engagement"].median()))
+    card.dumbbell(rows, ("names a person", "no name"), (5, 10, 20, 50, 100), (4, 120),
+                  "median engagement per post (log scale)", label_width=260)
+    return card
+
+
+def card_timing():
+    card = Card(6, "When the page posts barely matters",
+                "Posts on other days and at other hours did about as well as posts on Monday mornings, "
+                "and class periods about as well as breaks.",
+                "No day, time of day or school period stood out once the other features were held fixed.",
+                "Regression effects with 95% intervals, compared with Monday, 9 AM to noon, and school breaks; "
+                "every interval crosses zero. Only the school-period test was set in advance.")
+    rq1 = results("rq1_results")["effects"]
+    ex = results("rq1_sensitivity")["exploratory"]
+    rows = [(f"{day}", ex[f"{day} vs Monday"]["percent"], ex[f"{day} vs Monday"]["percent_95ci"], False)
+            for day in ("Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")]
+    rows += [(label, ex[key]["percent"], ex[key]["percent_95ci"], False)
+             for label, key in (("Midnight to 9 AM", "00-08 vs 09-12"), ("1 PM to 6 PM", "13-17 vs 09-12"),
+                                ("6 PM to midnight", "18-23 vs 09-12"))]
+    rows.append(("Class period", rq1["H5"]["percent"], rq1["H5"]["percent_95ci"], False))
+    card.effects(rows, (-30, 75), (-20, 0, 20, 50))
+    return card
+
+
+def card_everything():
+    card = Card(7, "What goes with more engagement",
+                "One model, all features at once. Who made the post and whether it has photos matter far more "
+                "than anything else.",
+                "Original posts and photos are the two big levers; crediting STI's national page goes with "
+                "{CreditedEffect|unsigned} less.",
+                "One regression of {NPosts} posts that also holds posting month fixed; dots are effects with 95% "
+                "intervals, and the faded row could be chance. The first four were set before the analysis.")
+    rq1 = results("rq1_results")["effects"]
+    ex = results("rq1_sensitivity")["exploratory"]
+
+    def row(label, effect):
+        low, high = effect["percent_95ci"]
+        return (label, effect["percent"], effect["percent_95ci"], low > 0 or high < 0)
+    rows = [row("Original, not shared", rq1["H1"]), row("Photos", rq1["H2"]), row("10+ photos, not 1", rq1["H3"]),
+            row("Names a person", rq1["H4"]), row("Very short caption", ex["language too_short vs English"]),
+            row("Class period", rq1["H5"]), row("Video, not photos", ex["video vs photo posts"]),
+            row("Credits STI's national page", ex["credited to STI's national page vs not"])]
+    card.effects(rows, (-93, 520), (-90, -50, 0, 300), label_width=340)
+    return card
+
+
+def load_features():
+    return pd.read_csv(ROOT / "data" / "processed" / "features.csv")
+
+
+CARDS = [card_posts, card_original, card_media, card_albums, card_names, card_timing, card_everything]
 
 
 def draw_all():
