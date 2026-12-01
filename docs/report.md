@@ -826,7 +826,8 @@ figure file is included and a fresh drawing from the results files reproduces it
 `CITATION.cff` gives the paper's title and author; and the paper compiles with Tectonic without
 undefined references or overfull lines, with the same page count as the committed PDF (8 pages).
 A planted typed result ("0.831", "330%", "1,850") was detected by the typed-number rule. The same script checks
-that every value in the README's table of key results is a value from `results/paper_numbers.json`.
+that every number in the README's write-up is a value from `results/paper_numbers.json`; it
+catches a number that is not in the paper, though not a paper number used in the wrong place.
 The bibliography was trimmed to the ten works the paper relies on: the context studies, the
 pre-registration rationale, the statistical procedures, random forests and the two software
 libraries.
