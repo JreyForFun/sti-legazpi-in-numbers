@@ -5,7 +5,7 @@ decisions and open questions are collected in [questions.md](questions.md). The 
 analysis plan were fixed before exploration in [hypotheses.md](hypotheses.md) (2026-11-30).
 
 **Status (2026-11-30):** Phase 1 complete, revised twice (Revision 1: re-collection of the
-posts; Revision 2: re-collection of the media). Phases 2 and 3 complete; Phase 4 in progress.
+posts; Revision 2: re-collection of the media). Phases 2, 3 and 4 complete.
 
 ## Phase 1: setup, data checks and de-identification (2026-11-29)
 
@@ -456,7 +456,42 @@ differs (senior high opened on 2026-06-29, college on 2026-08-03), so a "break" 
 period for basic-education students. Under the pre-specified rule, H5 is exploratory; its analysis
 in Phase 4 will also be shown with documented breaks only.
 
-## Phase 4: models (2026-12-01, in progress)
+## Phase 4: models (2026-12-01)
+
+### Work
+
+| Step | Output |
+|---|---|
+| Protocols | RQ1 coding recorded in this report and the RQ2 protocol (`docs/rq2_protocol.md`), both before any model was fitted; `statsmodels` added |
+| RQ1 confirmatory test | `src/rq1_model.py` -> `results/rq1_results.json`, `figures/rq1_effects.png` |
+| RQ1 sensitivity and exploration | `src/rq1_sensitivity.py` -> `results/rq1_sensitivity.json`, `figures/rq1_sensitivity.png` |
+| RQ2 model selection | `src/rq2_models.py` -> `results/rq2_cv.json`, `figures/rq2_cv.png` |
+| RQ2 test evaluation | `src/rq2_test.py` -> `results/rq2_test.json`, `figures/rq2_test.png`, `figures/rq2_importance.png` |
+| Checks | `src/check_rq1.py`, `src/check_rq2.py` |
+| Notebook | `notebooks/04_models.ipynb` |
+
+**Checks.** `src/check_rq1.py` refits the confirmatory model with its 5,000 bootstrap refits and
+compares every value with the saved results, confirms the coding and the decision rule, refits the
+sensitivity analyses, and confirms that `docs/hypotheses.md` has a single commit.
+`src/check_rq2.py` confirms that the protocol has a single commit, that no test post entered model
+selection, that the selection rule reproduces from the saved fold scores, that the addition was
+committed before the test results, that the test script refuses a second run, and that the test
+metrics reproduce from fresh fits. P-values are compared to a relative tolerance of 10⁻⁹ and
+random-forest fold scores differ by at most 10⁻¹⁵ between runs, because floating-point sums depend
+on the environment and on parallel computation; no rounded value changes.
+
+**Key findings.**
+
+| Question | Finding |
+|---|---|
+| RQ1, H1 original vs shared | +330% (+288% to +378%); supported and robust |
+| RQ1, H2 photos vs no media | +308% (+195% to +465%); supported, +122% without unavailable content |
+| RQ1, H3 large albums vs single images | +33% (+19% to +49%); supported, not for reaching the top quarter |
+| RQ1, H4 names a person | +32% (+8% to +59%); supported and robust |
+| RQ1, H5 class period vs break | no robust evidence (exploratory) |
+| RQ2, regression | selected original-or-shared baseline: test MAE 0.897; random forest (declared addition) 0.831, R² 0.30 |
+| RQ2, classification | selected logistic regression: test AUC 0.688; random forest 0.793 |
+| RQ2, what predicts | source type (whether and from where a post was shared), then media type |
 
 ### RQ1: confirmatory test
 

@@ -167,8 +167,9 @@ def cross_validate(train, folds):
             model = clone(estimator).fit(fit_part, fit_part["log_engagement"])
             pred, true = model.predict(val_part), val_part["log_engagement"].to_numpy()
             scores.append({"mae": mean_absolute_error(true, pred), "rmse": mean_squared_error(true, pred) ** 0.5,
-                           "r2": r2_score(true, pred), "spearman": float(spearmanr(true, pred).statistic)
-                           if np.std(pred) > 0 else 0.0})
+                           "r2": r2_score(true, pred),
+                           # undefined (None) for a constant prediction, such as the training median
+                           "spearman": float(spearmanr(true, pred).statistic) if np.ptp(pred) > 1e-9 else None})
         regression[name] = {"family": family, "folds": scores}
         print(f"  {name:<44} MAE {np.mean([s['mae'] for s in scores]):.4f}")
     for family, name, estimator in classification_candidates():
@@ -191,8 +192,12 @@ def cross_validate(train, folds):
 def summarize(results, metric, lower_is_better):
     for r in results.values():
         values = np.array([s[metric] for s in r["folds"]], dtype=float)
-        r["mean"] = {k: round(float(np.nanmean([s[k] for s in r["folds"]])), 4)
-                     for k in r["folds"][0] if k not in ("threshold", "validation_high_share")}
+        r["mean"] = {}
+        for k in r["folds"][0]:
+            if k in ("threshold", "validation_high_share"):
+                continue
+            defined = [s[k] for s in r["folds"] if s[k] is not None]
+            r["mean"][k] = round(float(np.nanmean(defined)), 4) if defined else None
         r["se"] = round(float(np.nanstd(values, ddof=1) / np.sqrt(np.sum(~np.isnan(values)))), 4)
     sign = 1 if lower_is_better else -1
     best = min(results, key=lambda n: sign * results[n]["mean"][metric])

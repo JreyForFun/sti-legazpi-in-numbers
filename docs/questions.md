@@ -103,6 +103,15 @@ with posts without media. H2 is tested as the average photo effect, weighting th
 share of photo posts, which matches the wording of the hypothesis. Decided before any model was
 fitted; see [report.md](report.md) (Coding of the RQ1 model).
 
+**Q19. Which RQ2 result should the paper lead with?** *Answered.*
+Both, in order. The pre-specified rule selected the original-or-shared baseline (regression) and
+logistic regression (classification), because no model beat them by more than one standard error
+in cross-validation. The random forests, declared as an addition before the test, did better on
+the test posts (MAE 0.831 against 0.897; AUC 0.793 against 0.688), with intervals for the
+differences that exclude zero. The paper reports the selected models as the protocol's answer and
+the declared comparison as evidence that the extra flexibility helps on new posts.
+Evidence: `results/rq2_test.json`, [report.md](report.md).
+
 ## Privacy
 
 **Q8. Does the caption field contain text other than the caption?** *Answered.*

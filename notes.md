@@ -67,6 +67,10 @@ Reproduce with the four `src/check_*.py` scripts.
   2026-07-01 identical without the later posts; shuffling engagement changes no input feature; a
   planted feature counting next week's posts was caught.
 
+- 2026-12-01, models (`src/check_rq1.py`, `src/check_rq2.py`): confirmatory model reproduced with
+  its bootstrap; hypotheses and protocol files have one commit each; no test post in model
+  selection; declaration committed before the test results; test run refused a second time.
+
 ## Raw data quirks (to handle in cleaning)
 
 - Completeness: every month's first collected post is on day 1 to 6; 59 of 62 re-shared own
@@ -134,6 +138,11 @@ Reproduce with the four `src/check_*.py` scripts.
   ends, 4 approximate and 2 assumed. Senior high runs on a different calendar.
 - "Captions under three words are mostly photo albums" was another assumption; counting showed 43
   page updates, 52 single-image posts and only 10 albums among the 102.
+- A check that passed when run directly failed inside the notebook: unrounded p-values differed in
+  the 13th digit between the two process environments. The check now compares p-values to a
+  relative 1e-9 and everything else exactly.
+- The constant training-median baseline has no Spearman correlation; the first runs stored it as NaN
+  (invalid JSON) or 0.0 depending on floating-point noise. It is now recorded as undefined.
 - The emoji feature came out at 0.5% of posts. The extraction never captured emojis (Facebook
   draws them as images): only 37 raw captions contain emoji characters. Dropped as a feature.
 - Lone upper-case words were never name candidates, so "[NAME] P. SURNAME" slipped through; the
