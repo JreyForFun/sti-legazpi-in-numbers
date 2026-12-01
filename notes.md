@@ -98,8 +98,8 @@ Reproduce with the four `src/check_*.py` scripts.
 
 ## Story moments
 
-- H6 expected advisories to engage least; they engage among the most (median 52). A "no classes
-  tomorrow" post is news every student wants.
+- H6 expected advisories to engage least; they engage among the most (median 52), plausibly
+  because notices such as "no classes tomorrow" matter to every student (not tested).
 
 - A TF-IDF classifier tuned by cross-validation did exactly as well as short keyword lists
   written before any post was labeled (macro-F1 0.544 vs 0.545): the page's captions announce their
