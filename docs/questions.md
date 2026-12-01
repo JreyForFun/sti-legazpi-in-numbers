@@ -119,6 +119,12 @@ would add a large dependency and weaken the exact reproducibility of the other r
 sentence-embedding model would have been a fair middle option and is named as further work.
 Decided before labeling; see [codebook.md](codebook.md).
 
+**Q21. Was agreement between coders measured?** *Answered.*
+No. The planned blind second coding of 60 posts was not carried out, so all 200 category labels
+come from one coder and Cohen's kappa is not available. This is a deviation from the codebook and a
+limitation of RQ3: the categories reflect one reading of the definitions.
+Evidence: `configs/category_labels.json`, [report.md](report.md).
+
 ## Privacy
 
 **Q8. Does the caption field contain text other than the caption?** *Answered.*

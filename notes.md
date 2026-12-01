@@ -183,6 +183,9 @@ Reproduce with the four `src/check_*.py` scripts.
 
 ## Limitations to state in the paper
 
+- RQ3 categories were labeled by one coder; agreement between coders was not measured (the planned
+  second coding was not done).
+
 - Prediction is modest (test R-squared at most 0.30) and all models overestimate the lower-engagement
   test period; the one-SE rule selected models that the declared random forest outperformed on test.
 

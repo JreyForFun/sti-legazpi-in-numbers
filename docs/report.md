@@ -686,3 +686,17 @@ procedure, the classifier and the H6 analysis. It was committed before any post 
   hand-labeled posts only, and adding the RQ1 features. Media type and names present are left out
   of the main model because they are part of what distinguishes the categories.
 
+### Deviation: no second coder
+
+The codebook planned a blind second coding of 60 of the 200 labeled posts to measure agreement
+between coders (Cohen's kappa). The second coding was not carried out, so agreement was not
+measured, and all 200 labels come from one coder. The labels are therefore one reading of the
+codebook; how consistently another reader would apply it is unknown. The classifier and H6 use
+these labels as planned. In the labeling, posts announcing institutional partnerships fitted none
+of the six purposes and were labeled Other, and mental-health guidance (how to help someone) was
+labeled Feature and engagement as information and tips.
+
+Labeled categories (200 posts): Event 65, Enrollment and admissions 36, Feature and engagement 33,
+Advisory 21, Achievement 18, Other 16, Greeting and observance 11. Every category has at least five
+labels, so none is merged into Other.
+
