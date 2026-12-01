@@ -30,7 +30,7 @@ project write-up.
   0.863, random forest 0.859 (best), boosting 0.879, trend+boosting 0.877; R-squared at most 0.20.
   One-SE rule selects B3 for regression; logistic (AUC 0.687) for classification (best RF 0.701,
   B3 0.634).
-- RQ1 sensitivity: H1 and H4 robust everywhere; H2 falls to +122% (40-251) without unavailable
+- RQ1 sensitivity: H1 and H4 robust everywhere; H2 falls to +123% (40-251) without unavailable
   content but stays supported; H3 not supported in the top-quarter logistic version (OR 1.13);
   H5 +4% with months but +26% with a spline (breaks coincide with months), -6% with documented
   breaks only. Exploratory: video -35% vs photos; credited national-page posts -86%; captions
@@ -152,8 +152,8 @@ Reproduce with the four `src/check_*.py` scripts.
   quotation marks) and validated on a new sample with the first round's posts excluded: 23 of 25
   and 25 of 25. The first redraw had overlapped the first round by 7 posts.
 - Without the academic calendars, 11 college breaks were reconstructed from the page's own posts
-  ("Sem break starts today", "Vacation mode: activated", "Break's done"); 5 are documented at both
-  ends, 4 approximate and 2 assumed. Senior high runs on a different calendar.
+  ("Sem break starts today", "Vacation mode: activated", "Break's done"); 4 are documented at both
+  ends, 5 approximate and 2 assumed. Senior high runs on a different calendar.
 - "Captions under three words are mostly photo albums" was another assumption; counting showed 43
   page updates, 52 single-image posts and only 10 albums among the 102.
 - A check that passed when run directly failed inside the notebook: unrounded p-values differed in
@@ -208,7 +208,7 @@ Reproduce with the four `src/check_*.py` scripts.
   test period; the one-SE rule selected models that the declared random forest outperformed on test.
 
 - The H2 effect depends partly on posts whose content is no longer available (+308% with them,
-  +122% without); H3 holds for typical engagement but not for reaching the top quarter.
+  +123% without); H3 holds for typical engagement but not for reaching the top quarter.
 
 - The freshness check compares small groups of recent posts (19 and 11); a sensitivity analysis
   without posts under 7 days accompanies the test evaluation.

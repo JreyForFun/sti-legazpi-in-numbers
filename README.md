@@ -93,6 +93,12 @@ venv/bin/python -m pip install -r requirements.txt
 | `venv\Scripts\python src\rq3_h6.py` | Tests H6 and summarizes engagement by category (`results/rq3_h6.json`, `figures/rq3_h6.png`) |
 | `venv\Scripts\python src\rq3_classifier.py` | Cross-validates the category classifier, predicts categories for all posts (`results/rq3_classifier.json`, figures) |
 
+### Phase 6: paper
+
+| Command | What it does |
+|---|---|
+| `venv\Scripts\python src\paper_numbers.py` | Writes every number quoted in the paper as a LaTeX macro (`paper/numbers.tex`) and as text (`results/paper_numbers.json`) |
+
 Walkthroughs: `notebooks/01_data_checks.ipynb`, `notebooks/02_exploration.ipynb`,
 `notebooks/03_features.ipynb`, `notebooks/04_models.ipynb` and `notebooks/05_categories.ipynb`. How to read
 each figure: [docs/figures.md](docs/figures.md).

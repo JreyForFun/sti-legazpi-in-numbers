@@ -5,7 +5,7 @@ decisions and open questions are collected in [questions.md](questions.md). The 
 analysis plan were fixed before exploration in [hypotheses.md](hypotheses.md) (2026-11-30).
 
 **Status (2026-11-30):** Phase 1 complete, revised twice (Revision 1: re-collection of the
-posts; Revision 2: re-collection of the media). Phases 2 to 5 complete.
+posts; Revision 2: re-collection of the media). Phases 2 to 5 complete; Phase 6 in progress.
 
 ## Phase 1: setup, data checks and de-identification (2026-11-29)
 
@@ -485,7 +485,7 @@ on the environment and on parallel computation; no rounded value changes.
 | Question | Finding |
 |---|---|
 | RQ1, H1 original vs shared | +330% (+288% to +378%); supported and robust |
-| RQ1, H2 photos vs no media | +308% (+195% to +465%); supported, +122% without unavailable content |
+| RQ1, H2 photos vs no media | +308% (+195% to +465%); supported, +123% without unavailable content |
 | RQ1, H3 large albums vs single images | +33% (+19% to +49%); supported, not for reaching the top quarter |
 | RQ1, H4 names a person | +32% (+8% to +59%); supported and robust |
 | RQ1, H5 class period vs break | no robust evidence (exploratory) |
@@ -526,7 +526,7 @@ rule (expected direction, Holm-adjusted p < 0.05 across the hypotheses in the an
 | 1. Without posts under 7 days old | 1,831 | +327% | +308% | +33% | +32% | +4% |
 | 3. Spline of time in place of month | 1,850 | +343% | +303% | +34% | +26% | +26% (+12% to +43%) |
 | 4. Original posts only | 1,369 | — | +677% | +23% | +39% | +7% |
-| 5. Without unavailable content (added) | 1,790 | +359% | +122% (+40% to +251%) | +35% | +33% | −1% |
+| 5. Without unavailable content (added) | 1,790 | +359% | +123% (+40% to +251%) | +35% | +33% | −1% |
 | 6. Documented breaks only (added) | 1,437 | +341% | +320% | +30% | +34% | −6% |
 
 Analysis 2, logistic regression for total engagement above the 75th percentile (77), gives odds
@@ -535,7 +535,7 @@ H4 (1.3–3.5); H1, H2 and H4 are supported, H3 is not.
 
 H1 and H4 are supported in every analysis with similar effects. H2 is supported in every analysis,
 but without the 60 posts whose content is no longer available its effect falls from +308% to
-+122%: part of the main estimate comes from posts whose media cannot be seen (Q17). H3 is
++123%: part of the main estimate comes from posts whose media cannot be seen (Q17). H3 is
 supported in every regression of log engagement but not in the logistic analysis: large albums
 raise typical engagement, but do not clearly raise the chance of reaching the top quarter. H5 shows
 no difference in the main analysis but +26% with a smooth time trend in place of posting month,
@@ -777,4 +777,13 @@ against the expectation behind H6; enrollment and admissions posts have the lowe
 combines condolences, partnership announcements and posts of unclear purpose and is not
 interpretable as a group. Predicted labels carry classifier errors (macro-F1 0.54), which tend to
 blur differences between categories.
+
+## Phase 6: paper and data release (2026-12-01, in progress)
+
+The paper is written for the project repository (no venue template), and the derived dataset is
+released under CC BY 4.0. Every number in the paper is a LaTeX macro written by
+`src/paper_numbers.py` from the results and configuration files (`paper/numbers.tex`; the same
+numbers as text in `results/paper_numbers.json`), so the text cannot drift from the results.
+Writing the script corrected two values in these documents: four breaks, not five, are documented
+at both ends, and the H2 effect without unavailable content is +123% (122.5%), not +122%.
 

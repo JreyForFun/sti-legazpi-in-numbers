@@ -80,7 +80,7 @@ hypothesis.
 the same in every panel; H1 has no estimate among original posts. The axis is logarithmic, as in
 `rq1_effects.png`.
 
-**Key result.** H1, H3 and H4 barely move. H2 stays well above 0% but falls to +122% without posts
+**Key result.** H1, H3 and H4 barely move. H2 stays well above 0% but falls to +123% without posts
 whose content is no longer available, and rises among original posts only.
 
 **Caveat.** The logistic analysis (top quarter of engagement) is not shown; there, H3 is not
