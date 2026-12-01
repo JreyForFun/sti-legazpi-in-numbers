@@ -59,6 +59,35 @@ the best. Light gray marks baselines. The test posts are not used.
 
 **Caveat.** Standard errors are large because each fold covers a different period.
 
+### `rq2_test.png` — Prediction on the test posts
+
+**Shows.** Test mean absolute error (left) and ROC AUC (right) of the baselines, the models
+selected by the protocol (blue) and the declared addition (orange), with 95% bootstrap intervals.
+
+**How to read it.** The test posts (July to November 2026) were used once, after the models were
+chosen on the training posts. Lower error and higher AUC are better; AUC 0.5 is guessing.
+
+**Key result.** The selected original-or-shared baseline reaches MAE 0.897; the random forest
+0.831. For classification, the selected logistic regression (AUC 0.688) matches the
+original-or-shared rate (0.697); the random forest reaches 0.793.
+
+**Caveat.** All models overestimate engagement in the test period, which was lower than the
+training period.
+
+### `rq2_importance.png` — What the random forest relies on
+
+**Shows.** The increase in test error when one feature at a time is shuffled, for the ten most
+important features of the random forest regression.
+
+**How to read it.** A longer bar means the model leans more on that feature; the line is one
+standard deviation over 30 shuffles.
+
+**Key result.** Source type dominates (+0.42 MAE); media type follows far behind (+0.036); every
+other feature adds less than 0.01.
+
+**Caveat.** Importance describes what the model uses to predict, not what causes engagement.
+Correlated features share importance.
+
 ## Phase 2: exploration
 
 ### `posts_per_month.png` — Posts per month

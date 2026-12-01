@@ -572,3 +572,56 @@ per leaf (classification). For each, the difference in test MAE (or AUC) from th
 reported with a 95% bootstrap interval. Permutation importance is computed for the random forest
 regression and for the selected logistic regression; the selected regression baseline uses only
 whether a post is original or shared. This addition was recorded before the test posts were used.
+
+### RQ2: the test evaluation
+
+`src/rq2_test.py` (`results/rq2_test.json`, `figures/rq2_test.png`, `figures/rq2_importance.png`)
+refitted the models on all 1,516 training posts and evaluated them once on the 334 test posts
+(July to November 2026), with 95% bootstrap intervals over test posts. The high-engagement
+threshold from the training posts is 85; 11.1% of the test posts exceed it, against 25% of the
+training posts.
+
+| Regression | Test MAE, log scale (95% CI) | R² | Mean error |
+|---|---|---|---|
+| B1 training median | 1.181 (1.089–1.277) | −0.29 | +0.70 |
+| B2 weekday median | 1.181 (1.093–1.276) | −0.28 | +0.68 |
+| B3 original or shared median (selected) | 0.897 (0.817–0.984) | 0.16 | +0.48 |
+| B4 linear trend | 1.060 (0.976–1.146) | −0.01 | +0.12 |
+| Random forest (declared addition) | 0.831 (0.759–0.908) | 0.30 | +0.36 |
+
+| Classification | Test ROC AUC (95% CI) | Balanced accuracy |
+|---|---|---|
+| B1 training base rate | 0.500 | 0.500 |
+| B2 weekday rate | 0.484 (0.382–0.587) | 0.519 |
+| B3 original or shared rate | 0.697 (0.669–0.724) | 0.697 |
+| B4 logistic trend | 0.524 (0.422–0.626) | 0.500 |
+| Logistic regression (selected) | 0.688 (0.616–0.759) | 0.537 |
+| Random forest (declared addition) | 0.793 (0.730–0.853) | 0.703 |
+
+The selected regression baseline performed on the test posts as in cross-validation (MAE 0.897
+against 0.889). The random forest, declared as an addition before the test, was better: its MAE
+was 0.067 lower (95% CI 0.025 to 0.110) and it explained 30% of the variance on the test posts.
+For classification, the selected logistic regression did no better than the original-or-shared
+rate (AUC 0.688 against 0.697), while the random forest reached 0.793, 0.105 above the selected
+model (95% CI 0.036 to 0.174). Without the 19 test posts under 7 days old the results are nearly
+unchanged (selected regression 0.908, random forest 0.844; logistic AUC 0.689, random forest
+0.798).
+
+Every model overestimated engagement in the test period (mean errors +0.12 to +0.70 on the log
+scale): engagement was lower from July 2026 than in the training period, and no feature known at
+posting time anticipates that drop. The trend baseline has the smallest bias but the most noise.
+Permutation importance shows that the random forest relies almost entirely on source type
+(shuffling it raises the test MAE by 0.42) and, far behind, media type (0.036); every other
+feature adds less than 0.01. The selected logistic regression relies on source type, original or
+shared and the number of images.
+
+In short, a post's engagement can be predicted only modestly from information available at
+posting time, and almost all of what can be predicted comes from whether and from where a post
+was shared. The pre-specified one-standard-error rule chose the simplest adequate models; on the
+test posts, the more flexible random forest did better, by a margin that is clear in the
+intervals but small in absolute terms.
+
+The first test run stored the undefined Spearman correlation of the constant training-median
+prediction as a non-numeric value. The script was corrected to record it as undefined and rerun
+with the same seeds; every other value was identical to the first run.
+

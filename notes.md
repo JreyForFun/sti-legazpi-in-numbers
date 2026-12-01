@@ -14,6 +14,10 @@ project write-up.
 - RQ1 confirmatory model (all posts, adjusted): original vs shared +330% (288-378); photos vs no
   media +308% (195-465); 10+ images vs 1 +33% (19-49); names +32% (8-59); all four supported
   (Holm). Class period vs break +4% (-13 to +23), exploratory. R-squared 0.44.
+- RQ2 test (334 posts, used once): MAE selected B3 0.897 (0.817-0.984), random forest 0.831
+  (0.759-0.908; R-squared 0.30), difference -0.067 (-0.110 to -0.025). AUC selected logistic 0.688,
+  B3 0.697, random forest 0.793 (difference +0.105, 0.036-0.174). All models overestimate the test
+  period (mean error +0.12 to +0.70). Importance: source type 0.42, media type 0.036, rest < 0.01.
 - RQ2 cross-validation (training posts): MAE log scale B1 1.040, B3 original/shared 0.889, ridge
   0.863, random forest 0.859 (best), boosting 0.879, trend+boosting 0.877; R-squared at most 0.20.
   One-SE rule selects B3 for regression; logistic (AUC 0.687) for classification (best RF 0.701,
@@ -137,6 +141,9 @@ Reproduce with the four `src/check_*.py` scripts.
 
 ## Best figures
 
+- `rq2_test.png` and `rq2_importance.png`: the prediction answer, and why it is mostly
+  "original or shared, and from where".
+
 - `rq1_effects.png`: the pre-registered test in one picture.
 
 - `engagement_over_time.png`: the decline in engagement per post, the main context for every
@@ -166,6 +173,9 @@ Reproduce with the four `src/check_*.py` scripts.
   the final evaluation of the prediction model.
 
 ## Limitations to state in the paper
+
+- Prediction is modest (test R-squared at most 0.30) and all models overestimate the lower-engagement
+  test period; the one-SE rule selected models that the declared random forest outperformed on test.
 
 - The H2 effect depends partly on posts whose content is no longer available (+308% with them,
   +122% without); H3 holds for typical engagement but not for reaching the top quarter.

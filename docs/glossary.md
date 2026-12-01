@@ -53,6 +53,9 @@ refuse a file that does not match.
 **Median.** The middle value: half of the posts have more engagement and half less. Unlike the
 mean, it is not pulled up by a few very large values.
 
+**Mean absolute error (MAE).** The average size of a prediction's error. On the log(1 + engagement)
+scale, an MAE of 0.9 means predictions are off by a factor of about 2.5 on average.
+
 **Multiple comparisons.** When many groups are compared, some differ by chance alone; the more
 comparisons, the more chance findings.
 
@@ -62,8 +65,14 @@ the page's share of another post, including re-shares of its own earlier posts.
 **Over-masking.** Masking a word that is not a personal name. Preferred to under-masking, since a
 missed name is a privacy risk.
 
+**Permutation importance.** How much a model's test error grows when one feature's values are
+shuffled across posts, breaking its link with the outcome.
+
 **Pre-registration.** Writing down hypotheses and the analysis plan before examining the data,
 here in [hypotheses.md](hypotheses.md), committed on 2026-11-30.
+
+**ROC AUC.** The probability that a model ranks a randomly chosen high-engagement post above a
+randomly chosen other post; 0.5 is guessing and 1 is perfect.
 
 **SHA-256.** A fingerprint of a file's exact contents; any change to the file changes it.
 

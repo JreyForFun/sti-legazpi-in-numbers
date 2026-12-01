@@ -1,0 +1,578 @@
+{
+ "description": "Single RQ2 test evaluation (docs/rq2_protocol.md plus the addition declared in docs/report.md); written by src/rq2_test.py.",
+ "selected": {
+  "regression": "B3 original or shared median",
+  "classification": "M1 logistic C=10"
+ },
+ "declared_addition": {
+  "regression": "M2 random forest depth=8 leaf=5",
+  "classification": "M2 random forest depth=None leaf=1"
+ },
+ "setup": {
+  "training_posts": 1516,
+  "test_posts": 334,
+  "test_under_7_days": 19,
+  "high_threshold": 85.0,
+  "test_high_share": 0.1108,
+  "balanced_accuracy_cut": 0.2467
+ },
+ "bootstrap": {
+  "draws": 5000,
+  "seed": 20261129
+ },
+ "regression": {
+  "B1 training median": {
+   "test": {
+    "mae": 1.1814,
+    "rmse": 1.472,
+    "r2": -0.2883,
+    "mean_error": 0.6963,
+    "spearman": null
+   },
+   "test_95ci": {
+    "mae": [
+     1.0886,
+     1.277
+    ],
+    "rmse": [
+     1.3646,
+     1.5775
+    ],
+    "r2": [
+     -0.4329,
+     -0.1813
+    ],
+    "mean_error": [
+     0.5568,
+     0.8348
+    ],
+    "spearman": null
+   },
+   "without_under_7_days": {
+    "mae": 1.18,
+    "rmse": 1.4749,
+    "r2": -0.2854,
+    "mean_error": 0.6949,
+    "spearman": null
+   }
+  },
+  "B2 weekday median": {
+   "test": {
+    "mae": 1.1808,
+    "rmse": 1.4666,
+    "r2": -0.2788,
+    "mean_error": 0.6804,
+    "spearman": -0.002
+   },
+   "test_95ci": {
+    "mae": [
+     1.0925,
+     1.2755
+    ],
+    "rmse": [
+     1.3646,
+     1.5731
+    ],
+    "r2": [
+     -0.4226,
+     -0.1745
+    ],
+    "mean_error": [
+     0.5446,
+     0.8218
+    ],
+    "spearman": [
+     -0.1066,
+     0.1016
+    ]
+   },
+   "without_under_7_days": {
+    "mae": 1.1795,
+    "rmse": 1.4692,
+    "r2": -0.2755,
+    "mean_error": 0.6798,
+    "spearman": 0.0104
+   }
+  },
+  "B3 original or shared median": {
+   "test": {
+    "mae": 0.8971,
+    "rmse": 1.1904,
+    "r2": 0.1575,
+    "mean_error": 0.4799,
+    "spearman": 0.5852
+   },
+   "test_95ci": {
+    "mae": [
+     0.8165,
+     0.9835
+    ],
+    "rmse": [
+     1.0745,
+     1.3083
+    ],
+    "r2": [
+     0.0195,
+     0.2788
+    ],
+    "mean_error": [
+     0.36,
+     0.5966
+    ],
+    "spearman": [
+     0.5137,
+     0.6517
+    ]
+   },
+   "without_under_7_days": {
+    "mae": 0.9083,
+    "rmse": 1.2092,
+    "r2": 0.136,
+    "mean_error": 0.4851,
+    "spearman": 0.5682
+   }
+  },
+  "B4 linear trend": {
+   "test": {
+    "mae": 1.0595,
+    "rmse": 1.3041,
+    "r2": -0.0112,
+    "mean_error": 0.1153,
+    "spearman": -0.024
+   },
+   "test_95ci": {
+    "mae": [
+     0.9761,
+     1.1456
+    ],
+    "rmse": [
+     1.2056,
+     1.4006
+    ],
+    "r2": [
+     -0.044,
+     0.0018
+    ],
+    "mean_error": [
+     -0.0169,
+     0.2531
+    ],
+    "spearman": [
+     -0.1349,
+     0.0818
+    ]
+   },
+   "without_under_7_days": {
+    "mae": 1.0582,
+    "rmse": 1.3085,
+    "r2": -0.0117,
+    "mean_error": 0.1184,
+    "spearman": -0.031
+   }
+  },
+  "M2 random forest depth=8 leaf=5": {
+   "test": {
+    "mae": 0.8306,
+    "rmse": 1.0865,
+    "r2": 0.2982,
+    "mean_error": 0.3571,
+    "spearman": 0.6246
+   },
+   "test_95ci": {
+    "mae": [
+     0.7589,
+     0.9079
+    ],
+    "rmse": [
+     0.9909,
+     1.1873
+    ],
+    "r2": [
+     0.1779,
+     0.3972
+    ],
+    "mean_error": [
+     0.2494,
+     0.464
+    ],
+    "spearman": [
+     0.5577,
+     0.6799
+    ]
+   },
+   "without_under_7_days": {
+    "mae": 0.8444,
+    "rmse": 1.1054,
+    "r2": 0.2779,
+    "mean_error": 0.3637,
+    "spearman": 0.6112
+   }
+  }
+ },
+ "classification": {
+  "B1 training base rate": {
+   "test": {
+    "auc": 0.5,
+    "balanced_accuracy": 0.5
+   },
+   "test_95ci": {
+    "auc": [
+     0.5,
+     0.5
+    ],
+    "balanced_accuracy": [
+     0.5,
+     0.5
+    ]
+   },
+   "without_under_7_days": {
+    "auc": 0.5,
+    "balanced_accuracy": 0.5
+   }
+  },
+  "B2 weekday rate": {
+   "test": {
+    "auc": 0.4835,
+    "balanced_accuracy": 0.519
+   },
+   "test_95ci": {
+    "auc": [
+     0.3815,
+     0.5872
+    ],
+    "balanced_accuracy": [
+     0.4464,
+     0.5988
+    ]
+   },
+   "without_under_7_days": {
+    "auc": 0.4867,
+    "balanced_accuracy": 0.535
+   }
+  },
+  "B3 original or shared rate": {
+   "test": {
+    "auc": 0.697,
+    "balanced_accuracy": 0.697
+   },
+   "test_95ci": {
+    "auc": [
+     0.6694,
+     0.7243
+    ],
+    "balanced_accuracy": [
+     0.6694,
+     0.7243
+    ]
+   },
+   "without_under_7_days": {
+    "auc": 0.694,
+    "balanced_accuracy": 0.694
+   }
+  },
+  "B4 logistic trend": {
+   "test": {
+    "auc": 0.5236,
+    "balanced_accuracy": 0.5
+   },
+   "test_95ci": {
+    "auc": [
+     0.4224,
+     0.6261
+    ],
+    "balanced_accuracy": [
+     0.5,
+     0.5
+    ]
+   },
+   "without_under_7_days": {
+    "auc": 0.5431,
+    "balanced_accuracy": 0.5
+   }
+  },
+  "M1 logistic C=10": {
+   "test": {
+    "auc": 0.6879,
+    "balanced_accuracy": 0.5373
+   },
+   "test_95ci": {
+    "auc": [
+     0.6163,
+     0.7588
+    ],
+    "balanced_accuracy": [
+     0.4854,
+     0.5998
+    ]
+   },
+   "without_under_7_days": {
+    "auc": 0.6891,
+    "balanced_accuracy": 0.5451
+   }
+  },
+  "M2 random forest depth=None leaf=1": {
+   "test": {
+    "auc": 0.7926,
+    "balanced_accuracy": 0.7033
+   },
+   "test_95ci": {
+    "auc": [
+     0.7301,
+     0.8529
+    ],
+    "balanced_accuracy": [
+     0.6262,
+     0.7756
+    ]
+   },
+   "without_under_7_days": {
+    "auc": 0.798,
+    "balanced_accuracy": 0.7044
+   }
+  }
+ },
+ "regression_difference": {
+  "definition": "MAE(random forest) - MAE(selected baseline); negative favors the forest",
+  "value": -0.0665,
+  "95ci": [
+   -0.1099,
+   -0.0251
+  ]
+ },
+ "classification_difference": {
+  "definition": "AUC(random forest) - AUC(selected logistic); positive favors the forest",
+  "value": 0.1047,
+  "95ci": [
+   0.0362,
+   0.1739
+  ]
+ },
+ "permutation_importance": {
+  "M2 random forest depth=8 leaf=5": {
+   "scoring": "increase in MAE",
+   "features": {
+    "source_type": {
+     "mean": 0.4238,
+     "sd": 0.0352
+    },
+    "media_type": {
+     "mean": 0.036,
+     "sd": 0.0107
+    },
+    "log_image_count": {
+     "mean": 0.0075,
+     "sd": 0.003
+    },
+    "capital_share": {
+     "mean": 0.0073,
+     "sd": 0.0032
+    },
+    "caption_chars": {
+     "mean": 0.0049,
+     "sd": 0.0054
+    },
+    "has_video": {
+     "mean": 0.0019,
+     "sd": 0.0007
+    },
+    "time_block": {
+     "mean": 0.0017,
+     "sd": 0.001
+    },
+    "posts_previous_7_days": {
+     "mean": 0.0016,
+     "sd": 0.0021
+    },
+    "image_band": {
+     "mean": 0.001,
+     "sd": 0.0009
+    },
+    "caption_truncated": {
+     "mean": 0.0007,
+     "sd": 0.0004
+    },
+    "hours_since_previous_post": {
+     "mean": 0.0005,
+     "sd": 0.0047
+    },
+    "credited_page": {
+     "mean": 0.0003,
+     "sd": 0.0002
+    },
+    "hour": {
+     "mean": 0.0002,
+     "sd": 0.0086
+    },
+    "page_update": {
+     "mean": 0.0002,
+     "sd": 0.0
+    },
+    "is_weekend": {
+     "mean": 0.0001,
+     "sd": 0.0001
+    },
+    "names_present": {
+     "mean": 0.0,
+     "sd": 0.0001
+    },
+    "hashtags": {
+     "mean": 0.0,
+     "sd": 0.0
+    },
+    "links": {
+     "mean": 0.0,
+     "sd": 0.0
+    },
+    "days_since_start": {
+     "mean": -0.0,
+     "sd": 0.0
+    },
+    "filipino_share": {
+     "mean": -0.0,
+     "sd": 0.0001
+    },
+    "academic_period": {
+     "mean": -0.0,
+     "sd": 0.0004
+    },
+    "language": {
+     "mean": -0.0001,
+     "sd": 0.0001
+    },
+    "questions": {
+     "mean": -0.0001,
+     "sd": 0.0006
+    },
+    "weekday": {
+     "mean": -0.0009,
+     "sd": 0.0023
+    },
+    "caption_words": {
+     "mean": -0.0021,
+     "sd": 0.0021
+    },
+    "exclamations": {
+     "mean": -0.0029,
+     "sd": 0.0026
+    },
+    "is_shared": {
+     "mean": -0.0045,
+     "sd": 0.0024
+    }
+   }
+  },
+  "M1 logistic C=10": {
+   "scoring": "decrease in ROC AUC",
+   "features": {
+    "source_type": {
+     "mean": 0.0595,
+     "sd": 0.0361
+    },
+    "is_shared": {
+     "mean": 0.0579,
+     "sd": 0.0312
+    },
+    "log_image_count": {
+     "mean": 0.0368,
+     "sd": 0.022
+    },
+    "time_block": {
+     "mean": 0.005,
+     "sd": 0.0125
+    },
+    "academic_period": {
+     "mean": 0.0038,
+     "sd": 0.0064
+    },
+    "credited_page": {
+     "mean": 0.0024,
+     "sd": 0.0076
+    },
+    "page_update": {
+     "mean": 0.0019,
+     "sd": 0.0067
+    },
+    "hour": {
+     "mean": 0.0013,
+     "sd": 0.0021
+    },
+    "hashtags": {
+     "mean": 0.0001,
+     "sd": 0.0009
+    },
+    "questions": {
+     "mean": -0.0002,
+     "sd": 0.0002
+    },
+    "hours_since_previous_post": {
+     "mean": -0.0003,
+     "sd": 0.0021
+    },
+    "links": {
+     "mean": -0.0003,
+     "sd": 0.0006
+    },
+    "caption_truncated": {
+     "mean": -0.0005,
+     "sd": 0.01
+    },
+    "posts_previous_7_days": {
+     "mean": -0.0007,
+     "sd": 0.0026
+    },
+    "filipino_share": {
+     "mean": -0.0016,
+     "sd": 0.0013
+    },
+    "is_weekend": {
+     "mean": -0.0018,
+     "sd": 0.0016
+    },
+    "caption_words": {
+     "mean": -0.002,
+     "sd": 0.0059
+    },
+    "names_present": {
+     "mean": -0.0029,
+     "sd": 0.0085
+    },
+    "language": {
+     "mean": -0.0029,
+     "sd": 0.0039
+    },
+    "weekday": {
+     "mean": -0.0039,
+     "sd": 0.0102
+    },
+    "days_since_start": {
+     "mean": -0.0042,
+     "sd": 0.005
+    },
+    "has_video": {
+     "mean": -0.0058,
+     "sd": 0.0061
+    },
+    "exclamations": {
+     "mean": -0.0061,
+     "sd": 0.013
+    },
+    "caption_chars": {
+     "mean": -0.0075,
+     "sd": 0.0164
+    },
+    "capital_share": {
+     "mean": -0.008,
+     "sd": 0.0025
+    },
+    "media_type": {
+     "mean": -0.0126,
+     "sd": 0.0147
+    },
+    "image_band": {
+     "mean": -0.048,
+     "sd": 0.0226
+    }
+   }
+  }
+ }
+}
