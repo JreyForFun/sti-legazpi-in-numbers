@@ -1,0 +1,276 @@
+{
+ "description": "H6 and engagement by category (docs/codebook.md); written by src/rq3_h6.py.",
+ "h6": "achievement and event posts receive more engagement than advisories and greetings",
+ "main": {
+  "posts": 1748,
+  "parameters": 54,
+  "r_squared": 0.4012,
+  "weights": {
+   "Achievement": 0.1604,
+   "Event": 0.8396,
+   "Advisory": 0.6575,
+   "Greeting and observance": 0.3425
+  },
+  "estimate": -0.052891,
+  "percent": -5.15,
+  "percent_95ci": [
+   -18.6,
+   10.63
+  ],
+  "se_hc3": 0.077741,
+  "p": 0.49628748197829053,
+  "p_note": null,
+  "supported": false,
+  "category_effects_vs_other": {
+   "Achievement": {
+    "percent_vs_other": -20.82,
+    "percent_95ci_hc3": [
+     -42.12,
+     8.31
+    ]
+   },
+   "Event": {
+    "percent_vs_other": -29.77,
+    "percent_95ci_hc3": [
+     -46.05,
+     -8.57
+    ]
+   },
+   "Enrollment and admissions": {
+    "percent_vs_other": -49.26,
+    "percent_95ci_hc3": [
+     -61.99,
+     -32.27
+    ]
+   },
+   "Advisory": {
+    "percent_vs_other": -16.37,
+    "percent_95ci_hc3": [
+     -37.84,
+     12.5
+    ]
+   },
+   "Greeting and observance": {
+    "percent_vs_other": -38.0,
+    "percent_95ci_hc3": [
+     -56.52,
+     -11.58
+    ]
+   },
+   "Feature and engagement": {
+    "percent_vs_other": -36.57,
+    "percent_95ci_hc3": [
+     -52.16,
+     -15.88
+    ]
+   }
+  }
+ },
+ "sensitivity": {
+  "1 hand-labeled posts only": {
+   "posts": 200,
+   "parameters": 54,
+   "r_squared": 0.5349,
+   "weights": {
+    "Achievement": 0.2169,
+    "Event": 0.7831,
+    "Advisory": 0.6562,
+    "Greeting and observance": 0.3438
+   },
+   "estimate": 0.238554,
+   "percent": 26.94,
+   "percent_95ci": [
+    -34.67,
+    145.58
+   ],
+   "se_hc3": null,
+   "p": null,
+   "p_note": "HC3 standard error undefined: 2 posts have leverage 1 (the only labeled post of their month); the bootstrap interval is reported",
+   "supported": null,
+   "category_effects_vs_other": {
+    "Achievement": {
+     "percent_vs_other": -55.13,
+     "percent_95ci_hc3": null
+    },
+    "Event": {
+     "percent_vs_other": -61.0,
+     "percent_95ci_hc3": null
+    },
+    "Enrollment and admissions": {
+     "percent_vs_other": -73.18,
+     "percent_95ci_hc3": null
+    },
+    "Advisory": {
+     "percent_vs_other": -63.74,
+     "percent_95ci_hc3": null
+    },
+    "Greeting and observance": {
+     "percent_vs_other": -75.55,
+     "percent_95ci_hc3": null
+    },
+    "Feature and engagement": {
+     "percent_vs_other": -73.95,
+     "percent_95ci_hc3": null
+    }
+   }
+  },
+  "2 adding the RQ1 features": {
+   "posts": 1748,
+   "parameters": 60,
+   "r_squared": 0.4595,
+   "weights": {
+    "Achievement": 0.1604,
+    "Event": 0.8396,
+    "Advisory": 0.6575,
+    "Greeting and observance": 0.3425
+   },
+   "estimate": -0.115602,
+   "percent": -10.92,
+   "percent_95ci": [
+    -23.64,
+    4.59
+   ],
+   "se_hc3": 0.079205,
+   "p": 0.1444228149136688,
+   "p_note": null,
+   "supported": false,
+   "category_effects_vs_other": {
+    "Achievement": {
+     "percent_vs_other": -27.04,
+     "percent_95ci_hc3": [
+      -45.87,
+      -1.65
+     ]
+    },
+    "Event": {
+     "percent_vs_other": -30.86,
+     "percent_95ci_hc3": [
+      -46.08,
+      -11.33
+     ]
+    },
+    "Enrollment and admissions": {
+     "percent_vs_other": -41.02,
+     "percent_95ci_hc3": [
+      -55.49,
+      -21.86
+     ]
+    },
+    "Advisory": {
+     "percent_vs_other": -14.3,
+     "percent_95ci_hc3": [
+      -35.47,
+      13.82
+     ]
+    },
+    "Greeting and observance": {
+     "percent_vs_other": -34.19,
+     "percent_95ci_hc3": [
+      -53.08,
+      -7.7
+     ]
+    },
+    "Feature and engagement": {
+     "percent_vs_other": -35.59,
+     "percent_95ci_hc3": [
+      -50.83,
+      -15.63
+     ]
+    }
+   }
+  }
+ },
+ "engagement_by_category": {
+  "Achievement": {
+   "posts": 129,
+   "median": 31.0,
+   "median_95ci": [
+    15.0,
+    56.0
+   ],
+   "mean": 79.5,
+   "p5": 1.0,
+   "q1": 7.0,
+   "q3": 109.0,
+   "p95": 341.79999999999984
+  },
+  "Event": {
+   "posts": 675,
+   "median": 34.0,
+   "median_95ci": [
+    30.0,
+    39.0
+   ],
+   "mean": 68.2,
+   "p5": 3.0,
+   "q1": 12.0,
+   "q3": 75.5,
+   "p95": 200.29999999999995
+  },
+  "Enrollment and admissions": {
+   "posts": 281,
+   "median": 22.0,
+   "median_95ci": [
+    19.0,
+    26.0
+   ],
+   "mean": 55.8,
+   "p5": 3.0,
+   "q1": 10.0,
+   "q3": 46.0,
+   "p95": 161.0
+  },
+  "Advisory": {
+   "posts": 144,
+   "median": 52.0,
+   "median_95ci": [
+    44.0,
+    73.5
+   ],
+   "mean": 87.7,
+   "p5": 6.15,
+   "q1": 28.75,
+   "q3": 113.0,
+   "p95": 245.94999999999985
+  },
+  "Greeting and observance": {
+   "posts": 75,
+   "median": 33.0,
+   "median_95ci": [
+    23.0,
+    38.0
+   ],
+   "mean": 52.0,
+   "p5": 7.7,
+   "q1": 15.5,
+   "q3": 66.0,
+   "p95": 194.99999999999986
+  },
+  "Feature and engagement": {
+   "posts": 332,
+   "median": 25.0,
+   "median_95ci": [
+    21.5,
+    29.0
+   ],
+   "mean": 89.9,
+   "p5": 2.0,
+   "q1": 11.0,
+   "q3": 58.25,
+   "p95": 239.34999999999997
+  },
+  "Other": {
+   "posts": 112,
+   "median": 55.5,
+   "median_95ci": [
+    32.0,
+    75.0
+   ],
+   "mean": 147.5,
+   "p5": 2.0,
+   "q1": 12.0,
+   "q3": 161.75,
+   "p95": 523.4999999999999
+  }
+ }
+}

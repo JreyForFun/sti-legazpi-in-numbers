@@ -36,6 +36,20 @@ with 95% Wilson intervals.
 
 **Caveat.** Shares from predicted labels inherit the classifier's errors (macro-F1 0.54).
 
+### `rq3_h6.png` — Engagement by post category
+
+**Shows.** The distribution of total engagement for each category, with the H6 groups colored:
+achievement and event (blue), advisory and greeting (orange).
+
+**How to read it.** Boxes cover the middle half of posts, whiskers the 5th to 95th percentile; the
+label gives the median and its interval. The subtitle gives the adjusted H6 effect.
+
+**Key result.** H6 is not supported (adjusted −5%, −19% to +11%). Advisories have among the
+highest medians (52), enrollment posts the lowest (22).
+
+**Caveat.** Hand labels for 200 posts and classifier predictions for the rest. "Other" mixes
+condolences, partnerships and unclear posts.
+
 ## Phase 4: models
 
 ### `rq1_effects.png` — Post features and engagement: the pre-registered test

@@ -730,3 +730,30 @@ for 1,748 posts: Event 39% (675), Feature and engagement 19% (332), Enrollment a
 (281), Advisory 8% (144), Achievement 7% (129), Other 6% (112) and Greeting and observance 4% (75).
 Shares based on predicted labels inherit the classifier's errors.
 
+### RQ3: H6 and engagement by category
+
+`src/rq3_h6.py` (`results/rq3_h6.json`, `figures/rq3_h6.png`) tested H6 as fixed in the codebook
+on the 1,748 categorizable posts (57 parameters). Within the pairs, the categories are weighted by
+their numbers of posts: Achievement 0.16 and Event 0.84; Advisory 0.66 and Greeting and observance
+0.34.
+
+| Analysis | Posts | H6 effect (95% bootstrap CI) | p (HC3) | Result |
+|---|---:|---|---|---|
+| Main | 1,748 | −5% (−19% to +11%) | 0.50 | not supported |
+| 1. Hand-labeled posts only | 200 | +27% (−35% to +146%) | undefined | — |
+| 2. Adding the RQ1 features | 1,748 | −11% (−24% to +5%) | 0.14 | not supported |
+
+**H6 is not supported**: with the timing and sharing controls, achievement and event posts do not
+receive more engagement than advisories and greetings. Among the hand-labeled posts the HC3 standard
+error is undefined, because two posts are the only labeled post of their month and are fitted
+exactly (leverage 1); the bootstrap interval is wide and includes zero.
+
+Median total engagement by category (95% bootstrap intervals): Other 55.5 (32–75), Advisory 52
+(44–74), Event 34 (30–39), Greeting and observance 33 (23–38), Achievement 31 (15–56), Feature and
+engagement 25 (22–29), Enrollment and admissions 22 (19–26). Advisories, the posts announcing
+class suspensions, resumptions and schedule changes, have among the highest engagement, which runs
+against the expectation behind H6; enrollment and admissions posts have the lowest. "Other"
+combines condolences, partnership announcements and posts of unclear purpose and is not
+interpretable as a group. Predicted labels carry classifier errors (macro-F1 0.54), which tend to
+blur differences between categories.
+

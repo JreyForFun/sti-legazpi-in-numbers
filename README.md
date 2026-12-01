@@ -90,6 +90,7 @@ venv/bin/python -m pip install -r requirements.txt
 | Command | What it does |
 |---|---|
 | `venv\Scripts\python src\categories.py --sample` | Writes the private coding sheets for the hand-labeled sample (`docs/codebook.md`) |
+| `venv\Scripts\python src\rq3_h6.py` | Tests H6 and summarizes engagement by category (`results/rq3_h6.json`, `figures/rq3_h6.png`) |
 | `venv\Scripts\python src\rq3_classifier.py` | Cross-validates the category classifier, predicts categories for all posts (`results/rq3_classifier.json`, figures) |
 
 Walkthroughs: `notebooks/01_data_checks.ipynb`, `notebooks/02_exploration.ipynb`,
