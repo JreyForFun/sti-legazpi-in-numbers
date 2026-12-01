@@ -301,9 +301,9 @@ class Card:
 
 
 def card_posts():
-    card = Card(1, "What makes a college post take off?",
-                "I read all {NPosts} posts on the Facebook page of STI College Legazpi, from {FirstPost|month} "
-                "to {LastPost|month}.",
+    card = Card(1, "What makes an STI College Legazpi post take off?",
+                "I read all {NPosts} posts on the school's Facebook page, from {FirstPost|month} to "
+                "{LastPost|month}.",
                 "In a typical month the page posts {PostsMonthMedian} times, but anywhere from {PostsMonthMin} "
                 "to {PostsMonthMax}.",
                 "Engagement in these cards means reactions, comments and shares, counted on {Snapshot|date}.")
@@ -589,8 +589,7 @@ of posting.
 - I labeled {NLabeled} posts by category by hand. A classifier and a plain keyword list sorted the rest equally \
 well (macro-F1 {MacroFOneClassifier} and {MacroFOneKeywords}).
 
-STI College Legazpi gave permission to use and name its page. The paper, the code and the de-identified data are \
-at https://github.com/JreyForFun/sti-legazpi-in-numbers
+The paper, the code and the de-identified data are at https://github.com/JreyForFun/sti-legazpi-in-numbers
 """
 
 

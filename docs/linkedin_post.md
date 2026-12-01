@@ -13,4 +13,4 @@ The 10 cards show what came out. Here's how each part works:
 - Models trained on the older posts were tested once, at the end, on the newest 334. A random forest did best (R² 0.30), but knowing only whether a post was shared already got to 0.16.
 - I labeled 200 posts by category by hand. A classifier and a plain keyword list sorted the rest equally well (macro-F1 0.544 and 0.545).
 
-STI College Legazpi gave permission to use and name its page. The paper, the code and the de-identified data are at https://github.com/JreyForFun/sti-legazpi-in-numbers
+The paper, the code and the de-identified data are at https://github.com/JreyForFun/sti-legazpi-in-numbers
