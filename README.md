@@ -26,7 +26,7 @@ Phase 5 (post categories) are complete; see
 The raw post data include captions, which may contain names of private individuals. Raw data are
 not stored in this repository. Captions are cut to the caption text (removing captured comments)
 and personal names are masked before analysis; see [docs/ethics.md](docs/ethics.md). Only
-derived, non-textual features will be released. The scripts in Phase 1 need the raw data and
+derived, non-textual features are released, in [`data/release/`](data/release/README.md). The scripts in Phase 1 need the raw data and
 the private name lists, which are not public; the configs, checks and documents show what they
 do and what they found.
 
@@ -97,6 +97,7 @@ venv/bin/python -m pip install -r requirements.txt
 
 | Command | What it does |
 |---|---|
+| `venv\Scripts\python src\release.py` | Builds the released dataset `data/release/sti_legazpi_posts_features.csv` (no text) |
 | `venv\Scripts\python src\plot_paper.py` | Draws the five print-size figures of the paper from the results files (`paper/figures/*.pdf`) |
 | `venv\Scripts\python src\paper_numbers.py` | Writes every number quoted in the paper as a LaTeX macro (`paper/numbers.tex`) and as text (`results/paper_numbers.json`) |
 
@@ -113,6 +114,7 @@ each figure: [docs/figures.md](docs/figures.md).
 | `venv\Scripts\python src\check_deidentify.py` | De-identification: rules on known examples, no leftover comment text or names, every candidate reviewed |
 | `venv\Scripts\python src\check_split.py` | The time split: reproducible, disjoint, every training post older than every test post, frozen |
 | `venv\Scripts\python src\check_explore.py` | The exploration: summary and figures reproducible, counts consistent, no caption text (any 40-character run) or personal names in repository files |
+| `venv\Scripts\python src\check_release.py` | The released dataset: reproducible, every column documented, no text, consistent with the analysis, license and checksum on record |
 | `venv\Scripts\python src\check_rq3.py` | RQ3: codebook unchanged and before the labels, labels valid and text-free, keyword baseline, classifier and H6 reproduced |
 | `venv\Scripts\python src\check_rq1.py` | RQ1: confirmatory model reproduced, coding and decision rule as recorded, sensitivity estimates, hypotheses file unchanged |
 | `venv\Scripts\python src\check_rq2.py` | RQ2: protocol unchanged, no test post in model selection, selection rule, addition declared before the test, test run once, test metrics reproduced |
@@ -135,6 +137,8 @@ each figure: [docs/figures.md](docs/figures.md).
 
 ## License
 
-Code and documentation are released under the [MIT License](LICENSE). The license does not
-cover the raw post data, which are not distributed (see [Data and privacy](#data-and-privacy)); the
-license for the derived dataset will be stated when it is released (Phase 6).
+Code and documentation are released under the [MIT License](LICENSE). The derived dataset in
+[`data/release/`](data/release/README.md) is released under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its columns are described in
+[docs/data_dictionary.md](docs/data_dictionary.md). The raw posts and captions are not distributed
+(see [Data and privacy](#data-and-privacy)).

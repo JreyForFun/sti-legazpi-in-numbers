@@ -72,6 +72,9 @@ cannot be guaranteed complete, which is why no caption text is released.
 ## Data availability
 
 The raw data, the cleaned captions and the private word lists are not published. The released
-data (Phase 6) will contain only derived, non-textual features per post (timing, post type,
-media, engagement counts and model-derived categories), with no caption text and no page names
-of individuals. Results are reported in aggregate; captions are not quoted with names.
+dataset, `data/release/sti_legazpi_posts_features.csv` (CC BY 4.0; columns in
+[data_dictionary.md](data_dictionary.md)), contains only derived, non-textual features per post
+(timing, post type, media, caption measurements, engagement counts and post categories), with no
+caption text, no comment text and no page names. `src/check_release.py` verifies that it holds no
+free text, and the privacy scan of `src/check_explore.py` covers it. Results are reported in
+aggregate; no caption is quoted.

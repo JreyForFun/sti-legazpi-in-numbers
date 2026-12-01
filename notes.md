@@ -82,6 +82,10 @@ Reproduce with the four `src/check_*.py` scripts.
 - 2026-12-01, categories (`src/check_rq3.py`): codebook one commit and committed before the labels;
   keyword lists in the code equal the codebook table; classifier, predictions and H6 reproduced.
 
+- 2026-12-01, data release (`src/check_release.py`): 1,850 posts, 42 columns, no text; reproducible;
+  every column documented; consistent with the feature table, hand labels and split; CC BY 4.0
+  and SHA-256 on record.
+
 ## Raw data quirks (to handle in cleaning)
 
 - Completeness: every month's first collected post is on day 1 to 6; 59 of 62 re-shared own

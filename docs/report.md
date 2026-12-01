@@ -801,3 +801,15 @@ numbers as text in `results/paper_numbers.json`), so the text cannot drift from 
 Writing the script corrected two values in these documents: four breaks, not five, are documented
 at both ends, and the H2 effect without unavailable content is +123% (122.5%), not +122%.
 
+### Data release
+
+`src/release.py` writes `data/release/sti_legazpi_posts_features.csv`: one row per post with
+42 columns of derived features, outcomes, the post category (hand label for 200 posts, classifier
+prediction for 1,548, none for 102) and the train/test assignment. It contains no caption text, no
+comment text and no page names. Every column is described in
+[data_dictionary.md](data_dictionary.md), and the file is released under CC BY 4.0 with its
+SHA-256 in `data/release/README.md`. `src/check_release.py` verifies that a fresh build reproduces
+the file, that every column is documented, that no column holds free text, that the values match
+the feature table, the hand labels and the frozen split, and that the license and checksum are on
+record.
+
