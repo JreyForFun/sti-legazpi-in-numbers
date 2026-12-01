@@ -567,27 +567,21 @@ def load_features():
 CARDS = [card_posts, card_original, card_media, card_albums, card_names, card_timing, card_everything,
          card_prediction, card_categories, card_concentration]
 POST = ROOT / "tools" / "linkedin_post.md"  # kept locally, not in the repository
-POST_TEMPLATE = """What makes a post on a college Facebook page take off? I read every post the STI College Legazpi \
-page published from {FirstPost|month} to {LastPost|month} to find out.
+POST_TEMPLATE = """What makes a post on a college Facebook page take off? I read every post the STI College Legazpi page published from {FirstPost|month} to {LastPost|month} to find out.
 
 That's {NPosts} posts over {NMonths} months, with their reactions, comments and shares counted on {Snapshot|date}.
 
 The {Cards} cards show what came out. Here's how each part works:
 
-- A script collected every post from the page's public timeline in a web browser, month by month. Before any \
-analysis, the names of students and other people in the captions were masked.
-- I wrote down five hypotheses about post features before looking at the data, so the results could not steer \
-the questions.
-- A regression looks at many things at once (original or shared, photos, album size, names, posting time, school \
-period and the month) and gives each its own effect. Original posts got {HOneEffect|unsigned} more engagement than \
-shared ones, and photo posts {HTwoEffect|unsigned} more than posts without a photo or video.
-- Every dot on the charts has a line through it. The line is the 95% interval, the range where the true effect \
-most likely sits. A line that crosses "no difference" could be chance, and that is the case for every day and time \
-of posting.
-- Models trained on the older posts were tested once, at the end, on the newest {NTest}. A random forest did best \
-(R² {TestRsqForest}), but knowing only whether a post was shared already got to {TestRsqBaseline}.
-- I labeled {NLabeled} posts by category by hand. A classifier and a plain keyword list sorted the rest equally \
-well (macro-F1 {MacroFOneClassifier} and {MacroFOneKeywords}).
+- A script collected every post from the page's public timeline in a web browser, month by month. Before any analysis, the names of students and other people in the captions were masked.
+- I wrote down five hypotheses before looking at the data, so the results couldn't steer the questions.
+- A regression looks at many things at once (original or shared, photos, album size, names, posting time, school period and the month) and gives each its own effect. Original posts got {HOneEffect|unsigned} more engagement than shared ones, and photo posts {HTwoEffect|unsigned} more than posts without a photo or video. Posts that name a person got {HFourEffect|unsigned} more, and albums of ten or more photos {HThreeEffect|unsigned} more.
+- Every dot on the charts has a line through it. The line is the 95% interval, the range where the true effect most likely sits. A line that crosses "no difference" could be chance, and that's the case for every day and time of posting.
+- Most charts use medians, because a few posts take most of the engagement. The top tenth of posts got {TopTenthShare} of it, and one post got {MaxEngagement} while the typical post got {MedianEngagement}.
+- Models trained on the older posts were tested once, at the end, on the newest {NTest}. A random forest did best (R² {TestRsqForest}), but knowing only whether a post was shared already got to {TestRsqBaseline}.
+- I labeled {NLabeled} posts by category by hand. A classifier and a plain keyword list sorted the rest equally well (macro-F1 {MacroFOneClassifier} and {MacroFOneKeywords}). Advisories got a median of {MedianCatAdvisory} reactions, comments and shares; enrollment posts got {MedianCatEnrollment}.
+
+For anyone who runs a school page, the pattern is simple: the page's own posts with photos are where the engagement is, and what gets posted matters far more than when. These are patterns in one page's data, not experiments, so treat them as a starting point.
 
 The paper, the code and the de-identified data are at https://github.com/JreyForFun/sti-legazpi-in-numbers
 """
