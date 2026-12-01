@@ -1,4 +1,4 @@
-"""Prepares the caption text used for caption features (Phase 3) from the de-identified captions.
+"""Prepares the caption text used for caption features from the de-identified captions.
 
 Removes text captured with the caption (a repeated copy of the caption, a page-suggestion block,
 a closing page credit), collapses letter-spaced headings and replaces links with [LINK]. The

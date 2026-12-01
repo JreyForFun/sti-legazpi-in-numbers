@@ -1,4 +1,4 @@
-"""Checks of the Phase 2 exploration: reproducible outputs, consistent counts, and no caption text
+"""Checks of the exploration: reproducible outputs, consistent counts, and no caption text
 or personal names in any file that is, or could be, committed.
 
 The exploration is rerun into a temporary folder and compared with the committed summary
@@ -121,7 +121,7 @@ def main():
     source = (ROOT / "src" / "explore.py").read_text(encoding="utf-8")
 
     results = [
-        ("Summary reproduced", summary == committed, "a fresh run gives the committed phase2_summary.json"),
+        ("Summary reproduced", summary == committed, "a fresh run gives the committed exploration_summary.json"),
         ("Figures reproduced", len(same_figures) == len(FIGURES),
          f"{len(same_figures)} of {len(FIGURES)} figures pixel-identical to a fresh run"),
         ("Counts add up", all(v == n for v in totals.values()) and album_posts == photo_posts,

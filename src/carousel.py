@@ -307,7 +307,7 @@ def card_posts():
                 "In a typical month the page posts {PostsMonthMedian} times, but anywhere from {PostsMonthMin} "
                 "to {PostsMonthMax}.",
                 "Engagement in these cards means reactions, comments and shares, counted on {Snapshot|date}.")
-    monthly = results("phase2_summary")["monthly"]
+    monthly = results("exploration_summary")["monthly"]
     counts = [m["posts"] for m in monthly]
     assert max(counts) == value("PostsMonthMax") and min(counts) == value("PostsMonthMin")
     busiest = counts.index(max(counts))
@@ -361,7 +361,7 @@ def card_media():
                 "neither.",
                 "Medians per post. {NNoMediaUnavailable} of the {NNoMedia} posts without media show content "
                 "that is no longer available; without them the photo effect is {HTwoWithoutUnavailable}.")
-    summary = results("phase2_summary")
+    summary = results("exploration_summary")
     album, media = summary["album_size"], summary["media_type"]
     rows = [("10 or more photos", album["10 or more"], True), ("2 to 9 photos", album["2-9 photos"], True),
             ("1 photo", album["1 photo"], True), ("Video", media["Video"], False),

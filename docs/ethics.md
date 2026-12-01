@@ -24,7 +24,7 @@ Engagement counts are aggregates and contain no information about individual use
 ## De-identification
 
 `src/deidentify.py` produces `data/processed/posts_clean.csv`, the only table used for analysis
-after Phase 1:
+after cleaning:
 
 1. **Removal of non-caption text.** Each caption is cut at Facebook's cut-off mark ("…"), and
    at markers that start a link preview, a video player, a reel audio credit or an unavailable

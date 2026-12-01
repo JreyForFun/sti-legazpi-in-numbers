@@ -23,7 +23,7 @@
    "captions_with_mask": 7,
    "residual_name_post_ids": [],
    "over_masked_post_ids": [],
-   "notes": "Judgment calls: a photography business page name (shares albums to the page) and the school mascot's name were kept, consistent with keeping organization and page names. Run-together words were checked across all captions (15 distinct, all brands or acronyms). One caption contains leftover interface text from a page suggestion; it holds no personal data and is listed for the text clean-up in Phase 3.",
+   "notes": "Judgment calls: a photography business page name (shares albums to the page) and the school mascot's name were kept, consistent with keeping organization and page names. Run-together words were checked across all captions (15 distinct, all brands or acronyms). One caption contains leftover interface text from a page suggestion; it holds no personal data and is listed for the text clean-up before the features are built.",
    "corrections": "None needed."
   }
  ]

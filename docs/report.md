@@ -1,10 +1,10 @@
 # Technical report
 
-A record of the project, phase by phase: methods, results, decisions and revisions. Design
+A record of the project in the order the work was done: methods, results, decisions and revisions. Design
 decisions and open questions are collected in [questions.md](questions.md). The RQ1 hypotheses and
 analysis plan were fixed before exploration in [hypotheses.md](hypotheses.md) (2026-11-30).
 
-**Status (2026-12-01):** Phases 1 to 6 complete. Phase 1 was revised twice (Revision 1:
+**Status (2026-12-01):** complete. The data collection was revised twice (Revision 1:
 re-collection of the posts; Revision 2: re-collection of the media). The paper is
 [paper/main.pdf](../paper/main.pdf), and the released dataset is in
 [data/release/](../data/release/README.md).
@@ -22,7 +22,7 @@ re-collection of the posts; Revision 2: re-collection of the media). The paper i
 
 The numbers quoted in the paper come from `src/paper_numbers.py`; this table summarizes them.
 
-## Phase 1: setup, data checks and de-identification (2026-11-29)
+## Setup, data checks and de-identification (2026-11-29)
 
 The numbers in this section describe the current data (after Revision 1). The values of the
 first collection are recorded under [Revision 1](#revision-1-re-collection-2026-11-29).
@@ -148,8 +148,8 @@ Two rules were fixed before the engagement of recent posts was examined (`src/sp
 | 7–13 days | 11 | 18 (8–64) | 1.20 |
 
 Neither band falls below the limit, so no post is excluded. The bands are small, and the
-comparison cannot rule out a modest shortfall for the newest posts. The sensitivity analyses in
-Phase 4 confirm that it does not matter: without posts under 7 days old, the RQ1 effects and the
+comparison cannot rule out a modest shortfall for the newest posts. The sensitivity analyses of
+the models confirm that it does not matter: without posts under 7 days old, the RQ1 effects and the
 RQ2 test results are nearly unchanged.
 
 | Set | Posts | Period | Median total engagement |
@@ -165,7 +165,7 @@ posts uses an expanding-window time series split with five folds (`configs/split
 
 ### Revision 1: re-collection (2026-11-29)
 
-**Problem.** A review of the project before Phase 2 found the first collection incomplete. In six
+**Problem.** A review of the project before the exploration found the first collection incomplete. In six
 months the first collected post fell late in the month: February 2025 (from the 17th), May 2025
 (28th), June 2025 (26th), July 2025 (28th), June 2026 (17th) and July 2026 (29th), 105 posts in
 total. Re-shares of the page's own posts confirmed the gaps: 13 of 28 originals were missing, 9 of
@@ -217,7 +217,7 @@ rule chose the same test start (2026-07-01); the first test post is now 2026-07-
 
 ### Revision 2: media re-collection (2026-11-30)
 
-**Problem.** During the exploration (Phase 2), before any comparison of engagement by media type,
+**Problem.** During the exploration, before any comparison of engagement by media type,
 the post file's photo count turned out to record single images as zero. All 17 cover-photo
 updates, which contain one image each, had a count of 0, and no post had a count of 1. The count
 detected albums of two or more photos only, so the 1,169 posts with a count of 0 mixed
@@ -252,16 +252,16 @@ tested as written, with the media file's image count in place of the post file's
 Of the post file's 681 albums, 11 fall in a different band with the media count (9 move from
 2–9 to 10 or more; 2 are no longer albums).
 
-## Phase 2: exploration (2026-11-30)
+## Exploration (2026-11-30)
 
 ### Work
 
 | Step | Output |
 |---|---|
 | Chart style | `src/plot_style.py`: fixed color order validated for color-vision deficiency, neutral text and axes, notes placed below each figure |
-| Exploration | `src/explore.py` -> six figures in `figures/` and every number in `results/phase2_summary.json` |
+| Exploration | `src/explore.py` -> six figures in `figures/` and every number in `results/exploration_summary.json` |
 | Checks | `src/check_explore.py`: a fresh run reproduces the summary exactly and the figures pixel for pixel; every grouping sums to all posts; no caption text or personal name in any repository file |
-| Notebooks | `notebooks/01_data_checks.ipynb` (Phase 1) and `notebooks/02_exploration.ipynb` (Phase 2), executed, with no caption output |
+| Notebooks | `notebooks/01_data_checks.ipynb` and `notebooks/02_exploration.ipynb`, executed, with no caption output |
 | Figure guide | [figures.md](figures.md); terms in [glossary.md](glossary.md) |
 
 ### Methods
@@ -269,8 +269,8 @@ Of the post file's 681 albums, 11 fall in a different band with the media count 
 The exploration covers all 1,850 posts, including the test period of the prediction model, and
 uses only non-text columns of the de-identified table. Engagement is summarized by medians with
 95% bootstrap intervals (5,000 resamples, seed 20261129) and shown on the log(1 + engagement)
-scale. Nothing in this phase tests the hypotheses: the comparisons are unadjusted descriptions,
-and the confirmatory tests follow in Phase 4.
+scale. Nothing in the exploration tests the hypotheses: the comparisons are unadjusted descriptions,
+and the confirmatory tests follow with the models.
 
 ### Results
 
@@ -303,7 +303,7 @@ chance.
 **Academic calendar (2026-11-30).** The institution's academic calendars could not be obtained;
 the calendar changes every year. Under the rule stated in [hypotheses.md](hypotheses.md), H5
 (class periods versus breaks) therefore becomes exploratory, the Holm correction covers H1–H4,
-and class periods will be inferred from the page's own posts in Phase 3. This follows the
+and class periods will be inferred from the page's own posts when the features are built. This follows the
 pre-specified plan and is not a deviation from it.
 
 **Media variables (2026-11-30).** Preparing the first media figure showed that the post file's
@@ -356,7 +356,7 @@ and no engagement comparison by media type was examined; the media were re-colle
 rule for RQ2 were fixed in [rq2_protocol.md](rq2_protocol.md) before any prediction model was
 fitted.
 
-## Phase 3: feature engineering (2026-12-01)
+## Feature engineering (2026-12-01)
 
 Features use only information available when a post was published; engagement is the target and
 never an input.
@@ -366,7 +366,7 @@ never an input.
 | Step | Output |
 |---|---|
 | Text for features | `src/text_features.py` (rules in `src/captions.py`) -> `data/processed/feature_text.csv`, not committed; `src/check_text.py` |
-| Feature table | `src/features.py` -> `data/processed/features.csv` (32 features, 5 outcomes, no text) and `results/phase3_summary.json` |
+| Feature table | `src/features.py` -> `data/processed/features.csv` (32 features, 5 outcomes, no text) and `results/features_summary.json` |
 | Language | `src/language.py`; hand labels in `configs/language_labels.json` |
 | Academic periods | `configs/calendar_periods.json`; `src/calendar_periods.py` |
 | Checks | `src/check_features.py`: reproducible, no text, no information from later posts or from engagement, values in range |
@@ -400,7 +400,7 @@ text contains caption text and stays in `data/processed/`.
 ### Feature table
 
 `src/features.py` writes one row per post to `data/processed/features.csv` (no text columns) and
-the distribution of each feature to `results/phase3_summary.json`. The engagement counts and
+the distribution of each feature to `results/features_summary.json`. The engagement counts and
 log(1 + total engagement) are included as outcomes, never as inputs.
 
 | Group | Features | Notes |
@@ -470,9 +470,9 @@ Single days without classes for weather or holidays are not breaks.
 summer. The periods follow the college calendar; the junior and senior high school calendar
 differs (senior high opened on 2026-06-29, college on 2026-08-03), so a "break" may be a class
 period for basic-education students. Under the pre-specified rule, H5 is exploratory; its analysis
-in Phase 4 will also be shown with documented breaks only.
+with the models will also be shown with documented breaks only.
 
-## Phase 4: models (2026-12-01)
+## Models (2026-12-01)
 
 ### Work
 
@@ -676,7 +676,7 @@ The first test run stored the undefined Spearman correlation of the constant tra
 prediction as a non-numeric value. The script was corrected to record it as undefined and rerun
 with the same seeds; every other value was identical to the first run.
 
-## Phase 5: post categories (2026-12-01)
+## Post categories (2026-12-01)
 
 ### Work
 
@@ -794,7 +794,7 @@ combines condolences, partnership announcements and posts of unclear purpose and
 interpretable as a group. Predicted labels carry classifier errors (macro-F1 0.54), which tend to
 blur differences between categories.
 
-## Phase 6: paper and data release (2026-12-01)
+## Paper and data release (2026-12-01)
 
 The paper is written for the project repository (no venue template), and the derived dataset is
 released under CC BY 4.0. Every number in the paper is a LaTeX macro written by
@@ -831,7 +831,7 @@ The citation file (`CITATION.cff`) lets GitHub show a citation for the repositor
 of the paper were written from the author's records and should be verified against the original
 sources before the paper is submitted elsewhere.
 
-## Phase 7: LinkedIn carousel (2026-12-01)
+## LinkedIn carousel (2026-12-01)
 
 The results are summarized for LinkedIn in ten 4:5 cards (`figures/carousel/carousel.pdf`, one
 page per card) and a post text (`docs/linkedin_post.md`), both written by `src/carousel.py`. Each

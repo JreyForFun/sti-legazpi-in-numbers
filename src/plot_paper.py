@@ -175,7 +175,7 @@ def categories_figure(h6):
 def draw_all():
     """Draws the five paper figures from the results files and returns their paths."""
     setup()
-    summary = load("phase2_summary")
+    summary = load("exploration_summary")
     test_start = json.loads((ROOT / "configs" / "split.json").read_text(encoding="utf-8"))["test_start"]
     return [time_figure(summary, test_start), groups_figure(summary), rq1_figure(load("rq1_results")),
             rq2_figure(load("rq2_test")), categories_figure(load("rq3_h6"))]

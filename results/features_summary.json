@@ -1,5 +1,5 @@
 {
- "description": "Phase 3 feature distributions; written by src/features.py.",
+ "description": "Feature distributions; written by src/features.py.",
  "posts": 1850,
  "columns": [
   "post_id",

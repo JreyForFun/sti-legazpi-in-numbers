@@ -1,7 +1,7 @@
-"""Exploratory analysis of all posts (Phase 2): summary numbers and figures.
+"""Exploratory analysis of all posts: summary numbers and figures.
 
 Uses the de-identified table and only non-text columns; no caption text is read or written.
-Every number quoted in the documents comes from results/phase2_summary.json.
+Every number quoted in the documents comes from results/exploration_summary.json.
 
 Usage:
     python src/explore.py
@@ -18,7 +18,7 @@ from data import ROOT, SNAPSHOT, load_clean
 from stats import bootstrap_ci
 
 SEED = 20261129
-SUMMARY = ROOT / "results" / "phase2_summary.json"
+SUMMARY = ROOT / "results" / "exploration_summary.json"
 SPLIT = ROOT / "configs" / "split.json"
 ENGAGEMENT_TICKS = [0, 3, 10, 30, 100, 300, 1000]
 
@@ -215,7 +215,7 @@ def original_shared_figure(groups):
     ax.set_xlabel("Total engagement per post (log scale)")
     ps.title(ax, "Original and shared posts", "Boxes: middle half of posts; whiskers: 5th to 95th percentile")
     ps.note(fig, "Shared posts include the page's re-shares of its own posts. Descriptive only; "
-                 "the comparison is tested in Phase 4 (hypothesis H1).")
+                 "the comparison is tested by the regression model (hypothesis H1).")
     return ps.save(fig, "original_vs_shared")
 
 
@@ -231,8 +231,8 @@ def media_figure(media, albums):
     ps.title(top, "Media type", "Boxes: middle half of posts; whiskers: 5th to 95th percentile")
     ps.title(bottom, "Photo posts by number of images")
     ps.note(fig, "Media from the separately collected media file; image counts are approximate. Posts with "
-                 "video count as video.\nDescriptive only; the comparisons are tested in Phase 4 "
-                 "(hypotheses H2 and H3).")
+                 "video count as video.\nDescriptive only; the comparisons are tested by the regression "
+                 "model (hypotheses H2 and H3).")
     return ps.save(fig, "media_type")
 
 
@@ -347,7 +347,7 @@ def main():
     timing["cells_with_posts"] = int((counts > 0).to_numpy().sum())
     timing[f"cells_with_{MIN_CELL_POSTS}_or_more_posts"] = int(cell_medians.notna().to_numpy().sum())
     summary = {
-        "description": "Phase 2 exploration of all posts; written by src/explore.py.",
+        "description": "Exploration of all posts; written by src/explore.py.",
         "posts": len(posts),
         "snapshot": SNAPSHOT.date().isoformat(),
         "seed": SEED,

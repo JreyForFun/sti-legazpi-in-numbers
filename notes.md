@@ -35,7 +35,7 @@ project write-up.
   H5 +4% with months but +26% with a spline (breaks coincide with months), -6% with documented
   breaks only. Exploratory: video -35% vs photos; credited national-page posts -86%; captions
   under three words +77% (43 page updates, 52 single images); language, weekday, time of day unclear.
-- Phase 2 (all posts, medians with 95% bootstrap intervals): engagement median 31, mean 82; top
+- Exploration (all posts, medians with 95% bootstrap intervals): engagement median 31, mean 82; top
   10% of posts hold 56% of engagement; by year 45 (2024), 36 (2025), 20 (2026); original 48 vs
   shared 9; photos 34, video 27, no media 7; photo posts 1 image 30, 2-9 35, 10+ 49; weekday and
   time of day overlap (Sunday 49.5 on 62 posts).
@@ -209,10 +209,10 @@ Reproduce with the thirteen `src/check_*.py` scripts.
 - Features use only information available at posting time; leakage is tested by rebuilding
   without later posts and with shuffled engagement. RQ1 uses posting month as categories; RQ2 uses
   days since the first post as a trend, since test months do not occur in training.
-- Figures are descriptive; no Phase 2 comparison is a hypothesis test. Medians with bootstrap
+- Figures are descriptive; no exploratory comparison is a hypothesis test. Medians with bootstrap
   intervals, engagement on the log(1 + x) scale, heatmap cells with fewer than five posts left
   uncolored.
-- Exploration (Phase 2) uses all posts. The newest posts are held out by a time cutoff only for
+- Exploration uses all posts. The newest posts are held out by a time cutoff only for
   the final evaluation of the prediction model.
 
 ## Limitations to state in the paper

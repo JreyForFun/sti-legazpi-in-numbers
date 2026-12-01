@@ -1,18 +1,18 @@
 # How to read the figures
 
 Each figure is written by `src/explore.py`; the numbers behind it are in
-`results/phase2_summary.json`. All figures describe all 1,850 posts (October 2023 to November
+`results/exploration_summary.json`. All figures describe all 1,850 posts (October 2023 to November
 2026). Engagement is total engagement (reactions + comments + shares) as of 29 November 2026.
 Engagement axes use the log(1 + engagement) scale, labeled in plain counts, so that 0 can be shown
 and equal distances mean equal ratios. Intervals are 95% bootstrap intervals (5,000 resamples,
 seed 20261129), rounded to whole numbers. The figures are descriptive: the RQ1 hypotheses are
-tested in Phase 4 with a model that controls for time and other features.
+tested separately with a model that controls for time and other features.
 
 ## LinkedIn carousel
 
 `figures/carousel/card_01.png` to `card_10.png` (and `carousel.pdf`) summarize the study in ten
 cards drawn by `src/carousel.py`; the content of each card is listed in the
-[technical report](report.md), Phase 7. Read each card from top to bottom: the headline states
+[technical report](report.md), under LinkedIn carousel. Read each card from top to bottom: the headline states
 the finding, the subtitle gives the numbers, the chart shows them, and the yellow line is the
 takeaway. Yellow marks the group or effect the card is about; blue-grey marks the comparison.
 Medians describe the posts without adjustment; percentages "other things equal" are regression
@@ -27,9 +27,9 @@ files by `src/plot_paper.py` (`paper/figures/`): `time.pdf` combines `posts_per_
 `rq1_effects.pdf`, `rq2_test.pdf` and `categories.pdf` correspond to `rq1_effects.png`,
 `rq2_test.png` and `rq3_h6.png`. They carry no titles; the captions are in the paper.
 
-## Phase 5: post categories
+## Post categories
 
-### `rq3_confusion.png` — How the classifier sorts the hand-labeled posts
+### `rq3_confusion.png`: How the classifier sorts the hand-labeled posts
 
 **Shows.** For each hand-labeled category (rows), the share of its posts that the selected
 classifier assigns to each category (columns), from cross-validated predictions.
@@ -43,7 +43,7 @@ features.
 
 **Caveat.** 200 labels from one coder; small categories (11 to 21 posts) give unstable shares.
 
-### `rq3_categories.png` — What the page posts about
+### `rq3_categories.png`: What the page posts about
 
 **Shows.** The share of each category among the 1,748 posts with at least three caption words,
 with 95% Wilson intervals.
@@ -55,7 +55,7 @@ with 95% Wilson intervals.
 
 **Caveat.** Shares from predicted labels inherit the classifier's errors (macro-F1 0.54).
 
-### `rq3_h6.png` — Engagement by post category
+### `rq3_h6.png`: Engagement by post category
 
 **Shows.** The distribution of total engagement for each category, with the H6 groups colored:
 achievement and event (blue), advisory and greeting (orange).
@@ -69,9 +69,9 @@ highest medians (52), enrollment posts the lowest (22).
 **Caveat.** Hand labels for 200 posts and classifier predictions for the rest. "Other" mixes
 condolences, partnerships and unclear posts.
 
-## Phase 4: models
+## Models
 
-### `rq1_effects.png` — Post features and engagement: the pre-registered test
+### `rq1_effects.png`: Post features and engagement: the pre-registered test
 
 **Shows.** The five effects of the confirmatory regression (H1–H4) and the exploratory H5, each
 with its 95% bootstrap interval.
@@ -90,7 +90,7 @@ All four confirmatory hypotheses are supported. No difference between class peri
 **Caveat.** Associations, not effects of the page's choices. The H2 comparison group is small (91
 posts) and mostly content that is no longer available (Q17).
 
-### `rq1_sensitivity.png` — The confirmatory effects across sensitivity analyses
+### `rq1_sensitivity.png`: The confirmatory effects across sensitivity analyses
 
 **Shows.** H1–H4 in the main analysis (blue) and in five sensitivity analyses (gray), one panel per
 hypothesis.
@@ -105,7 +105,7 @@ whose content is no longer available, and rises among original posts only.
 **Caveat.** The logistic analysis (top quarter of engagement) is not shown; there, H3 is not
 supported.
 
-### `rq2_cv.png` — Prediction on training posts: cross-validation
+### `rq2_cv.png`: Prediction on training posts: cross-validation
 
 **Shows.** For each baseline and model (best grid setting), the mean cross-validated score on the
 training posts with one standard error: mean absolute error of log engagement (left) and ROC AUC
@@ -120,7 +120,7 @@ the best. Light gray marks baselines. The test posts are not used.
 
 **Caveat.** Standard errors are large because each fold covers a different period.
 
-### `rq2_test.png` — Prediction on the test posts
+### `rq2_test.png`: Prediction on the test posts
 
 **Shows.** Test mean absolute error (left) and ROC AUC (right) of the baselines, the models
 selected by the protocol (blue) and the declared addition (orange), with 95% bootstrap intervals.
@@ -135,7 +135,7 @@ original-or-shared rate (0.697); the random forest reaches 0.793.
 **Caveat.** All models overestimate engagement in the test period, which was lower than the
 training period.
 
-### `rq2_importance.png` — What the random forest relies on
+### `rq2_importance.png`: What the random forest relies on
 
 **Shows.** The increase in test error when one feature at a time is shuffled, for the ten most
 important features of the random forest regression.
@@ -149,9 +149,9 @@ other feature adds less than 0.01.
 **Caveat.** Importance describes what the model uses to predict, not what causes engagement.
 Correlated features share importance.
 
-## Phase 2: exploration
+## Exploration
 
-### `posts_per_month.png` — Posts per month
+### `posts_per_month.png`: Posts per month
 
 **Shows.** The number of posts in each calendar month, split into original posts (blue) and
 shares of other posts (orange).
@@ -165,7 +165,7 @@ and the share of shared posts rose from 20% in 2024 to 30% in 2026.
 **Caveat.** The first collection missed posts in six months; this figure uses the complete
 re-collection (Revision 1 in the [report](report.md)).
 
-### `engagement_over_time.png` — Engagement per post by month
+### `engagement_over_time.png`: Engagement per post by month
 
 **Shows.** For the posts of each month, the median engagement (line) and the middle half of posts,
 from the 25th to the 75th percentile (band). The vertical line marks the start of the test period
@@ -181,7 +181,7 @@ A wider band means more spread between posts of the same month.
 by post age (posts collect most of their engagement within a week), but its causes cannot be
 separated here: more posts per month, more shared posts, and changes in Facebook or the audience.
 
-### `engagement_distribution.png` — Engagement is strongly skewed
+### `engagement_distribution.png`: Engagement is strongly skewed
 
 **Shows.** A histogram of total engagement per post, with the median and the mean marked.
 
@@ -193,7 +193,7 @@ engagement. Reactions are 80% of engagement, shares 18% and comments 2%.
 **Caveat.** The mean is pulled up by a few posts; medians are reported throughout, and models use
 log(1 + engagement).
 
-### `original_vs_shared.png` — Original and shared posts
+### `original_vs_shared.png`: Original and shared posts
 
 **Shows.** The distribution of engagement for original and shared posts.
 
@@ -205,9 +205,9 @@ whiskers reach from the 5th to the 95th percentile. The label gives the median a
 
 **Caveat.** Not adjusted for time: shared posts became more common in later years, when
 engagement was lower overall. Engagement on a shared post counts reactions to the share only, not
-to the original post. Tested as H1 in Phase 4.
+to the original post. Tested as H1 in the regression model.
 
-### `media_type.png` — Media type
+### `media_type.png`: Media type
 
 **Shows.** Engagement by media type (top) and, for photo posts, by number of images (bottom).
 
@@ -221,9 +221,9 @@ more: 49 (42–55).
 **Caveat.** Of the 91 posts without an image or video, 58 show content that is no longer available
 (28 of them page status updates), so their original media cannot be seen; their low engagement
 says little about the effect of images. Large albums often cover large events. Image counts are
-approximate (17 posts show exactly 81 images, a labeling artifact). Tested as H2 and H3 in Phase 4.
+approximate (17 posts show exactly 81 images, a labeling artifact). Tested as H2 and H3 in the regression model.
 
-### `posting_times.png` — When the page posts and when posts engage
+### `posting_times.png`: When the page posts and when posts engage
 
 **Shows.** Two grids of weekday (rows) by hour of posting (columns, Philippine time): the number of
 posts (top) and their median engagement (bottom).

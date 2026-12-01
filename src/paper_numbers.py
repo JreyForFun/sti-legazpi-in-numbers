@@ -59,8 +59,8 @@ def ci(low, high, fmt):
 
 
 def collect():
-    s2 = load(RESULTS, "phase2_summary")
-    s3 = load(RESULTS, "phase3_summary")
+    s2 = load(RESULTS, "exploration_summary")
+    s3 = load(RESULTS, "features_summary")
     rq1 = load(RESULTS, "rq1_results")
     sens = load(RESULTS, "rq1_sensitivity")
     cv = load(RESULTS, "rq2_cv")

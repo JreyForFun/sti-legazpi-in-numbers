@@ -99,11 +99,14 @@ def main():
 
     title = re.search(r"\\title\{(.*?)\}\s*\\author", tex, re.S).group(1)
     title = re.sub(r"\\\\\s*\\large\s*", " ", title).replace(r"\NPosts{}", str(fresh["NPosts"]))
-    author = re.search(r"\\author\{([^}]*)\}", tex).group(1)
+    author, _, affiliation = (part.strip() for part in
+                              re.search(r"\\author\{([^}]*)\}", tex).group(1).partition("\\\\"))
     cff = CITATION.read_text(encoding="utf-8") if CITATION.exists() else ""
     cff_title = re.search(r'^title: "(.*)"$', cff, re.M)
     names = re.findall(r'(?:given|family)-names: "([^"]*)"', cff)
-    cff_ok = bool(cff_title) and cff_title.group(1) == title and " ".join(names) == author
+    cff_affiliation = re.findall(r'affiliation: "([^"]*)"', cff)
+    cff_ok = (bool(cff_title) and cff_title.group(1) == title and " ".join(names) == author
+              and cff_affiliation == [affiliation])
 
     typed = typed_results(text)
     results = [
@@ -115,7 +118,7 @@ def main():
          else f"missing {sorted(cited - entries)}, unused {sorted(entries - cited)}"),
         ("Figures complete", included == figure_files, f"{len(included)} figures included, all present and used"),
         ("Figures current", figures_current, "a fresh drawing from the results files gives the committed PDFs"),
-        ("Citation file", cff_ok, "CITATION.cff gives the paper's title and author"),
+        ("Citation file", cff_ok, "CITATION.cff gives the paper's title, author and affiliation"),
     ]
     if compile_ok is not None:
         results.append(("Compiles cleanly", compile_ok, compile_detail))

@@ -1,11 +1,11 @@
-"""Builds the feature table (Phase 3): one row per post, with information available when the post
+"""Builds the feature table: one row per post, with information available when the post
 was published, plus the engagement outcomes. No text columns are written.
 
 Inputs are the de-identified table (data/processed/posts_clean.csv), the caption text prepared
 for features (data/processed/feature_text.csv) and the breaks inferred from the page's posts
 (configs/calendar_periods.json). Counts of earlier posts use strictly earlier
 posting times. Writes data/processed/features.csv and the distributions of the features to
-results/phase3_summary.json.
+results/features_summary.json.
 
 Usage:
     python src/features.py
@@ -24,7 +24,7 @@ import text_features
 from data import PROCESSED, ROOT, load_clean
 
 OUTPUT = PROCESSED / "features.csv"
-SUMMARY = ROOT / "results" / "phase3_summary.json"
+SUMMARY = ROOT / "results" / "features_summary.json"
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 TIME_BLOCKS = {"00-08": (0, 9), "09-12": (9, 13), "13-17": (13, 18), "18-23": (18, 24)}
 OUTCOMES = ["reactions", "comments", "shares", "total_engagement"]
@@ -155,7 +155,7 @@ def describe(table):
                                "max": float(v.max()), "share_nonzero": round(float((v != 0).mean()), 4)}
         else:
             categorical[column] = {str(k): int(n) for k, n in values.value_counts().sort_index().items()}
-    return {"description": "Phase 3 feature distributions; written by src/features.py.",
+    return {"description": "Feature distributions; written by src/features.py.",
             "posts": len(table), "columns": list(table.columns),
             "numeric": numeric, "categorical": categorical}
 
