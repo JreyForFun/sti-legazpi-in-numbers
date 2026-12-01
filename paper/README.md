@@ -35,7 +35,8 @@ venv\Scripts\python src\check_paper.py
 
 `src/check_paper.py` verifies that `numbers.tex` and the figures match a fresh run on the results
 files, that the text contains no typed decimal or percentage, that every macro, citation and
-figure is defined and used, that `CITATION.cff` gives the paper's title and author, and that the
+figure is defined and used, that `CITATION.cff` gives the paper's title, author and affiliation,
+that the README's key results are paper numbers, and that the
 paper compiles without undefined references or overfull lines. It looks for Tectonic in
 `tools/tectonic/` (not in Git) or on the PATH and skips the compilation check if it is missing.
 

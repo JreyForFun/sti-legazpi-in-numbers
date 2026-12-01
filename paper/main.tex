@@ -141,9 +141,9 @@ available; documented breaks only).
 \paragraph{RQ2: prediction.}
 Four baselines (the training median, the median by weekday, the median by original or shared, and a
 linear trend) were compared with ridge regression, random forests \citep{breiman2001}, gradient
-boosting \citep{ke2017} and a trend combined with gradient boosting, using five-fold
+boosting and a trend combined with gradient boosting, using five-fold
 expanding-window cross-validation on the training posts; a classification view predicted whether a
-post exceeds the training posts' 75th percentile of engagement \citep{pedregosa2011}. The protocol
+post exceeds the training posts' 75th percentile of engagement. The protocol
 selected the simplest model within one standard error of the best. The selected models were then
 evaluated once on the test posts. Before the test, the best cross-validated random forests were
 declared as an addition, with the difference to the selected models.
@@ -152,7 +152,7 @@ declared as an addition, with the difference to the selected models.
 A codebook defined seven categories (achievement, event, enrollment and admissions, advisory,
 greeting and observance, feature and engagement, other), one per post by its main purpose. A random
 sample of \NLabeled{} posts with at least three caption words was labeled from the caption text. A
-TF-IDF \citep{salton1988} logistic regression on word and character n-grams was compared with the
+TF-IDF logistic regression on word and character n-grams was compared with the
 most common category and with keyword rules fixed in the codebook, by stratified five-fold
 cross-validation repeated ten times, and then predicted the category of all \NCategorized{} posts
 with at least three caption words. H6 predicted that achievement and event posts engage more than

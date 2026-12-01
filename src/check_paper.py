@@ -108,6 +108,13 @@ def main():
     cff_ok = (bool(cff_title) and cff_title.group(1) == title and " ".join(names) == author
               and cff_affiliation == [affiliation])
 
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    block = re.search(r"<!-- results.*?-->(.*?)<!-- end results -->", readme, re.S)
+    known = {token for v in fresh.values() for token in re.split(r"\s+to\s+|\s+", str(v))}
+    readme_values = re.findall(r"(?<![A-Za-z\d.])[+-]?\d[\d,]*(?:\.\d+)?%?", block.group(1)) if block else []
+    readme_unknown = sorted(set(readme_values) - known - {"95%"})
+    readme_ok = bool(block) and bool(readme_values) and not readme_unknown
+
     typed = typed_results(text)
     results = [
         ("Numbers current", numbers_current, f"paper/numbers.tex equals a fresh run of src/paper_numbers.py ({len(fresh)} numbers)"),
@@ -119,6 +126,9 @@ def main():
         ("Figures complete", included == figure_files, f"{len(included)} figures included, all present and used"),
         ("Figures current", figures_current, "a fresh drawing from the results files gives the committed PDFs"),
         ("Citation file", cff_ok, "CITATION.cff gives the paper's title, author and affiliation"),
+        ("README results current", readme_ok,
+         f"{len(readme_values)} values in the README's results table, all from results/paper_numbers.json"
+         if readme_ok else f"not paper numbers: {readme_unknown}"),
     ]
     if compile_ok is not None:
         results.append(("Compiles cleanly", compile_ok, compile_detail))
