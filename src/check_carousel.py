@@ -75,7 +75,7 @@ def main():
 
     templates = [t for card in cards for t in card.templates] + [carousel.POST_TEMPLATE]
     typed = sorted({n for t in templates for n in typed_numbers(t)})
-    keys = {m.group(1) for t in templates for m in carousel.PLACEHOLDER.finditer(t)} - {"Cards"}
+    keys = {m.group(1) for t in templates for m in carousel.PLACEHOLDER.finditer(t)} - {"Cards", "PaperDOI"}
     unknown = sorted(keys - set(carousel.numbers()))
     problems = [f"card {card.number}: {p}" for card in cards for p in card.problems]
     caught = planted_overlap_caught()

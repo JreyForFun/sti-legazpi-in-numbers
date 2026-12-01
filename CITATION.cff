@@ -31,3 +31,15 @@ keywords:
   - pre-registration
   - machine learning
   - text classification
+preferred-citation:
+  type: generic
+  title: "What Drives Engagement on a College Facebook Page? A Pre-registered Analysis of 1,850 Posts from STI College Legazpi"
+  authors:
+    - given-names: "John Rey Ishiguro"
+      family-names: "Quizon"
+      affiliation: "STI College Legazpi"
+  year: 2026
+  publisher:
+    name: "Zenodo"
+  doi: 10.5281/zenodo.24713849
+  url: "https://doi.org/10.5281/zenodo.24713849"

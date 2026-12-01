@@ -33,6 +33,7 @@ OUTPUT = ROOT / "figures" / "carousel"
 NUMBERS = ROOT / "results" / "paper_numbers.json"
 FONTS = ROOT / "tools" / "fonts"
 SOURCE = "github.com/JreyForFun/sti-legazpi-in-numbers"
+PAPER_DOI = "10.5281/zenodo.24713849"
 
 # canvas in pixels; at 72 dpi one point is one pixel, so sizes below are pixel sizes
 W, H = 1080, 1350
@@ -583,13 +584,14 @@ The {Cards} cards show what came out. Here's how each part works:
 
 For anyone who runs a school page, the pattern is simple: the page's own posts with photos are where the engagement is, and what gets posted matters far more than when. These are patterns in one page's data, not experiments, so treat them as a starting point.
 
-The paper, the code and the de-identified data are at https://github.com/JreyForFun/sti-legazpi-in-numbers
+The paper is at https://doi.org/{PaperDOI}, and the code and the de-identified data are at \
+https://github.com/JreyForFun/sti-legazpi-in-numbers
 """
 
 
 def post_text():
     """The LinkedIn post, with every number filled in from the paper."""
-    return fill(POST_TEMPLATE.replace("{Cards}", str(len(CARDS))))
+    return fill(POST_TEMPLATE.replace("{Cards}", str(len(CARDS))).replace("{PaperDOI}", PAPER_DOI))
 
 
 def draw_all():

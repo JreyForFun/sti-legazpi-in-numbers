@@ -836,6 +836,12 @@ The citation file (`CITATION.cff`) lets GitHub show a citation for the repositor
 of the paper were written from the author's records and should be verified against the original
 sources before the paper is submitted elsewhere.
 
+### Archiving
+
+Release v1.0.0 of the repository (code, results, paper and released dataset) is archived on
+Zenodo, doi: 10.5281/zenodo.24713390. The paper is archived on its own as a preprint, doi:
+10.5281/zenodo.24713849, and the two records link to each other.
+
 ## LinkedIn carousel (2026-12-01)
 
 The results are summarized for LinkedIn in ten 4:5 cards (`figures/carousel/carousel.pdf`, one

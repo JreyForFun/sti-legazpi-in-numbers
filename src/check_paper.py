@@ -104,7 +104,9 @@ def main():
     author, _, affiliation = (part.strip() for part in
                               re.search(r"\\author\{([^}]*)\}", tex).group(1).partition("\\\\"))
     cff = CITATION.read_text(encoding="utf-8") if CITATION.exists() else ""
+    cff, _, preferred = cff.partition("\npreferred-citation:")
     cff_title = re.search(r'^title: "(.*)"$', cff, re.M)
+    preferred_title = re.search(r'^  title: "(.*)"$', preferred, re.M)
     names = re.findall(r'(?:given|family)-names: "([^"]*)"', cff)
     cff_affiliation = re.findall(r'affiliation: "([^"]*)"', cff)
     zenodo = json.loads(ZENODO.read_text(encoding="utf-8")) if ZENODO.exists() else {}
@@ -114,7 +116,8 @@ def main():
     cff_ok = (bool(cff_title) and cff_title.group(1) == title and " ".join(names) == author
               and cff_affiliation == [affiliation] and zenodo.get("title") == title
               and creators == [(f"{given}, {family}", affiliation)]
-              and bool(cff_version) and cff_version.group(1) == zenodo.get("version"))
+              and bool(cff_version) and cff_version.group(1) == zenodo.get("version")
+              and bool(preferred_title) and preferred_title.group(1) == title)
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     block = re.search(r"<!-- results.*?-->(.*?)<!-- end results -->", readme, re.S)
@@ -136,7 +139,8 @@ def main():
         ("Figures complete", included == figure_files, f"{len(included)} figures included, all present and used"),
         ("Figures current", figures_current, "a fresh drawing from the results files gives the committed PDFs"),
         ("Citation files", cff_ok,
-         "CITATION.cff and .zenodo.json give the paper's title, author and affiliation, and the same version"),
+         "CITATION.cff (with its preferred citation) and .zenodo.json give the paper's title, author and "
+         "affiliation, and the same version"),
         ("README results current", readme_ok,
          f"{len(readme_values)} numbers in the README's write-up, all from results/paper_numbers.json"
          if readme_ok else f"not paper numbers: {readme_unknown}"),

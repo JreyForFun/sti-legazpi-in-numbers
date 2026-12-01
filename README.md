@@ -8,7 +8,7 @@ STI College Legazpi.*
 [![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](requirements.txt)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24713390.svg)](https://doi.org/10.5281/zenodo.24713390)
 
-[Paper (PDF)](paper/main.pdf) · [Technical report](docs/report.md) ·
+[Paper](https://doi.org/10.5281/zenodo.24713849) · [Technical report](docs/report.md) ·
 [Dataset](data/release/README.md) · [LinkedIn summary](figures/carousel/carousel.pdf)
 
 <!-- results: every number in this part is taken from results/paper_numbers.json -->
@@ -165,9 +165,10 @@ use and name its page and to publish the analysis.
 
 ## Citation
 
-The code, results, paper and dataset are archived on Zenodo, doi:
+The paper is archived on Zenodo, doi: [10.5281/zenodo.24713849](https://doi.org/10.5281/zenodo.24713849); the code, results and
+dataset are archived separately, doi:
 [10.5281/zenodo.24713390](https://doi.org/10.5281/zenodo.24713390). If you use this work, please cite
-it as follows (also available through GitHub's "Cite this repository", from
+the paper (GitHub's "Cite this repository" gives the same reference, from
 [CITATION.cff](CITATION.cff)):
 
 ```bibtex
@@ -177,8 +178,8 @@ it as follows (also available through GitHub's "Cite this repository", from
             1,850 Posts from STI College Legazpi},
   year   = {2026},
   publisher = {Zenodo},
-  doi    = {10.5281/zenodo.24713390},
-  url    = {https://doi.org/10.5281/zenodo.24713390}
+  doi    = {10.5281/zenodo.24713849},
+  url    = {https://doi.org/10.5281/zenodo.24713849}
 }
 ```
 
