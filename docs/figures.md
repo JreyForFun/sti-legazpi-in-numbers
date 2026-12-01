@@ -8,6 +8,17 @@ and equal distances mean equal ratios. Intervals are 95% bootstrap intervals (5,
 seed 20261129), rounded to whole numbers. The figures are descriptive: the RQ1 hypotheses are
 tested in Phase 4 with a model that controls for time and other features.
 
+## LinkedIn carousel
+
+`figures/carousel/card_01.png` to `card_10.png` (and `carousel.pdf`) summarize the study in ten
+cards drawn by `src/carousel.py`; the content of each card is listed in the
+[technical report](report.md), Phase 7. Read each card from top to bottom: the headline states
+the finding, the subtitle gives the numbers, the chart shows them, and the yellow line is the
+takeaway. Yellow marks the group or effect the card is about; blue-grey marks the comparison.
+Medians describe the posts without adjustment; percentages "other things equal" are regression
+effects that hold posting month, media and the other features fixed. On cards 6 and 7 a dot is an
+effect and its line the 95% interval; a line that crosses "no difference" could be chance.
+
 ## Paper figures
 
 The paper (`paper/main.pdf`) uses print-size versions of the figures below, drawn from the results

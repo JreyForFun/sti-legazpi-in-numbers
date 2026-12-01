@@ -100,7 +100,7 @@ def width(text, face, size):
     return _measure.get_text_width_height_descent(text, font(face, size), ismath=False)[0]
 
 
-def wrap(text, face, size, max_width=TEXT_WIDTH):
+def wrap(text, face, size, max_width=TEXT_WIDTH - 16):
     """Greedy line breaking by measured width."""
     lines, line = [], ""
     for word in text.split():
@@ -125,6 +125,7 @@ class Card:
 
     def __init__(self, number, headline, subtitle, takeaway, note):
         self.number = number
+        self.templates = [headline, subtitle, takeaway, note]
         self.fig = plt.figure(figsize=(W / DPI, H / DPI), dpi=DPI, facecolor=BACKGROUND)
         self.ax = self.fig.add_axes([0, 0, 1, 1])
         self.ax.set_xlim(0, W)
@@ -160,10 +161,11 @@ class Card:
             r = thickness / 2
             length = np.hypot(x1 - x0, y1 - y0)
             dx, dy = (x1 - x0) / length * r, (y1 - y0) / length * r
-            if length > thickness:
-                x0, y0, x1, y1 = x0 + dx, y0 + dy, x1 - dx, y1 - dy
-            else:
-                x1, y1 = x0, y0
+            if length <= thickness:  # too short for a bar: a dot as wide as the bar
+                self.ax.plot([(x0 + x1) / 2], [(y0 + y1) / 2], "o", color=color, markersize=thickness,
+                             markeredgewidth=0)
+                return
+            x0, y0, x1, y1 = x0 + dx, y0 + dy, x1 - dx, y1 - dy
         self.ax.plot([x0, x1], [y0, y1], color=color, linewidth=thickness, solid_capstyle=cap)
 
     def dot(self, x, y, color, size=17):
@@ -241,8 +243,55 @@ class Card:
         self.text((left + right) / 2, axis_y + 36, "difference in engagement, other things equal", "sans", 18, NOTE,
                   ha="center")
 
+    def intervals(self, rows, limits, ticks, axis_label, label_width=330):
+        """Values (label, value, interval, highlighted) as dots with 95% intervals on a linear axis."""
+        left, right = MARGIN + label_width, W - MARGIN - 110
+        low, high = limits
+
+        def x_of(v):
+            return left + (right - left) * (v - low) / (high - low)
+        space = self.bottom - 70 - self.top
+        row_step = min(110, space / len(rows))
+        top = self.top + (space - len(rows) * row_step) / 3
+        for i, (label, center, interval, highlighted) in enumerate(rows):
+            y = top + i * row_step + 30
+            color = ACCENT if highlighted else MUTED
+            self.text(left - 36, y, label, "sans-bold" if highlighted else "sans", 25,
+                      HEADLINE if highlighted else SUBTITLE, ha="right", va="center_baseline")
+            self.line(x_of(interval[0]), y, x_of(interval[1]), y, color, 4)
+            self.dot(x_of(center), y, color, 18)
+            self.text(W - MARGIN, y, f"{center:.3f}", "sans-bold", 25, HEADLINE if highlighted else SUBTITLE,
+                      ha="right", va="center_baseline")
+        axis_y = top + len(rows) * row_step + 4
+        self.line(left, axis_y, right, axis_y, RULE, 1.5, cap="butt")
+        for tick in ticks:
+            self.line(x_of(tick), axis_y, x_of(tick), axis_y + 8, RULE, 1.5, cap="butt")
+            self.text(x_of(tick), axis_y + 14, f"{tick:g}", "sans", 17, NOTE, ha="center")
+        self.text((left + right) / 2, axis_y + 40, axis_label, "sans", 18, NOTE, ha="center")
+
+    def layout_problems(self):
+        """Texts outside the margins and pairs of texts that overlap."""
+        renderer = self.fig.canvas.get_renderer()
+        boxes = []
+        for artist in self.ax.texts:
+            box = artist.get_window_extent(renderer)
+            boxes.append((artist.get_text(), box.x0, H - box.y1, box.x1, H - box.y0))  # y from the top
+        problems = [f"outside the margins: {t!r}" for t, x0, y0, x1, y1 in boxes
+                    if x0 < MARGIN - 4 or x1 > W - MARGIN + 4 or y0 < 40 or y1 > H - 40]
+        for i, a in enumerate(boxes):
+            for b in boxes[i + 1:]:
+                # text boxes include the line's ascent and descent, so neighbouring lines touch;
+                # an overlap counts when the boxes share more than a third of the smaller height
+                overlap_x = min(a[3], b[3]) - max(a[1], b[1])
+                overlap_y = min(a[4], b[4]) - max(a[2], b[2])
+                if overlap_x > 2 and overlap_y > min(a[4] - a[2], b[4] - b[2]) / 3:
+                    problems.append(f"overlap: {a[0]!r} and {b[0]!r}")
+        return problems
+
     def save(self, pdf):
         assert self.bottom > self.top + 200, f"card {self.number}: no room for the chart"
+        self.fig.canvas.draw()
+        self.problems = self.layout_problems()
         OUTPUT.mkdir(parents=True, exist_ok=True)
         path = OUTPUT / f"card_{self.number:02d}.png"
         self.fig.savefig(path, dpi=PNG_DPI, facecolor=BACKGROUND, metadata={"Software": None})
@@ -280,7 +329,8 @@ def card_posts():
         x = MARGIN + (i + 0.5) * step
         card.text(x, baseline + 14, MONTHS[int(m["month"][5:]) - 1][0], "sans", 16, NOTE, ha="center")
         if m["month"].endswith("-01") or i == 0:
-            card.text(x, baseline + 36, m["month"][:4], "sans-bold", 17, SUBTITLE, ha="center")
+            card.text(max(x, MARGIN + width(m["month"][:4], "sans-bold", 17) / 2), baseline + 36, m["month"][:4],
+                      "sans-bold", 17, SUBTITLE, ha="center")
     return card
 
 
@@ -429,11 +479,124 @@ def card_everything():
     return card
 
 
+def interval(key):
+    low, high = numbers()[key].split(" to ")
+    return float(low), float(high)
+
+
+def card_prediction():
+    card = Card(8, "Engagement is hard to predict",
+                "I trained models on the posts before {TestStart|month} and tested them once, at the end, on "
+                "the newest {NTest}.",
+                "The best model reached an R² of {TestRsqForest}; knowing only whether a post was shared "
+                "already reached {TestRsqBaseline}.",
+                "Mean absolute error of log engagement with 95% intervals; lower is better. The forest leaned "
+                "mostly on whether, and from where, a post was shared, and every model expected more engagement "
+                "than the newest posts got.")
+    rows = [("Same guess for every post", "TestMAEMedian", False), ("Follow the time trend", "TestMAETrend", False),
+            ("Original or shared only", "TestMAEBaseline", False), ("Random forest, all features", "TestMAEForest", True)]
+    card.intervals([(label, value(key), interval(f"{key}CI"), highlighted) for label, key, highlighted in rows],
+                   (0.7, 1.3), (0.8, 0.9, 1.0, 1.1, 1.2), "average prediction error on the newest posts",
+                   label_width=360)
+    return card
+
+
+def card_categories():
+    card = Card(9, "Advisories beat enrollment ads",
+                "I labeled {NLabeled} posts by hand and trained a classifier to sort the rest. A plain keyword "
+                "list did just as well.",
+                "Advisories drew a median of {MedianCatAdvisory} reactions, comments and shares; enrollment "
+                "posts drew {MedianCatEnrollment}.",
+                "Medians of the {NCategorized} posts with a category, most of them predicted (macro-F1 "
+                "{MacroFOneClassifier}; keywords {MacroFOneKeywords}). Achievements and events did not engage "
+                "more than advisories and greetings ({HSixEffect}, 95% interval {HSixCI}).")
+    categories = [("Advisories", "Advisory"), ("Events", "Event"), ("Greetings", "Greeting"),
+                  ("Achievements", "Achievement"), ("Features and fun posts", "Feature"),
+                  ("Enrollment and admissions", "Enrollment"), ("Other", "Other")]
+    rows = sorted(categories[:-1], key=lambda c: -value(f"MedianCat{c[1]}")) + categories[-1:]
+    label_right = MARGIN + 380
+    span = W - MARGIN - 80 - label_right
+    largest = max(value(f"MedianCat{key}") for _, key in rows)
+    row_step = min(100, (card.bottom - card.top) / len(rows))
+    top = card.top + 10
+    for i, (label, key) in enumerate(rows):
+        y = top + i * row_step + 24
+        highlighted = key == "Advisory"
+        card.text(label_right - 28, y - 4, label, "sans-bold" if highlighted else "sans", 26,
+                  HEADLINE if highlighted else SUBTITLE, ha="right", va="center_baseline")
+        card.text(label_right - 28, y + 24, fill(f"{{Share{key}}} of posts"), "sans", 18, NOTE, ha="right",
+                  va="center_baseline")
+        length = span * value(f"MedianCat{key}") / largest
+        card.line(label_right, y, label_right + length, y, ACCENT if highlighted else MUTED, 14)
+        card.text(label_right + length + 16, y, numbers()[f"MedianCat{key}"], "sans-bold", 26, HEADLINE,
+                  va="center_baseline")
+    return card
+
+
+def card_concentration():
+    card = Card(10, "A few posts carry the page",
+                "Sorted from most to least engaging, the top tenth of the posts collected {TopTenthShare} of "
+                "all reactions, comments and shares.",
+                "One post alone collected {MaxEngagement}. The typical post collected {MedianEngagement}.",
+                "That is why these cards compare medians. The paper, the code and the de-identified data are at "
+                "github.com/JreyForFun/sti-legazpi-in-numbers.")
+    engagement = np.sort(load_features()["total_engagement"].to_numpy())[::-1]
+    shares = [part.sum() / engagement.sum() for part in np.array_split(engagement, 10)]
+    assert paper_numbers.share(shares[0]) == numbers()["TopTenthShare"]
+    baseline = card.bottom - 80
+    top = card.top + 60
+    step = TEXT_WIDTH / len(shares)
+    ordinals = ["Top", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th"]
+    for i, part in enumerate(shares):
+        x = MARGIN + (i + 0.5) * step
+        height = (baseline - top) * part / shares[0]
+        card.line(x, baseline, x, baseline - max(height, 1), ACCENT if i == 0 else MUTED, 26)
+        height = max(height, 26)
+        card.text(x, baseline - height - 14, paper_numbers.share(part), "sans-bold", 24 if i else 30, HEADLINE,
+                  ha="center", va="bottom")
+        card.text(x, baseline + 16, ordinals[i], "sans-bold" if i == 0 else "sans", 20,
+                  HEADLINE if i == 0 else SUBTITLE, ha="center")
+    card.text(W / 2, baseline + 48, "tenths of the posts, from most to least engaging", "sans", 18, NOTE, ha="center")
+    return card
+
+
 def load_features():
     return pd.read_csv(ROOT / "data" / "processed" / "features.csv")
 
 
-CARDS = [card_posts, card_original, card_media, card_albums, card_names, card_timing, card_everything]
+CARDS = [card_posts, card_original, card_media, card_albums, card_names, card_timing, card_everything,
+         card_prediction, card_categories, card_concentration]
+POST = ROOT / "docs" / "linkedin_post.md"
+POST_TEMPLATE = """What makes a post on a college Facebook page take off? I read every post the STI College Legazpi \
+page published from {FirstPost|month} to {LastPost|month} to find out.
+
+That's {NPosts} posts over {NMonths} months, with their reactions, comments and shares counted on {Snapshot|date}.
+
+The {Cards} cards show what came out. Here's how each part works:
+
+- A script collected every post from the page's public timeline in a web browser, month by month. Before any \
+analysis, the names of students and other people in the captions were masked.
+- I wrote down five hypotheses about post features before looking at the data, so the results could not steer \
+the questions.
+- A regression looks at many things at once (original or shared, photos, album size, names, posting time, school \
+period and the month) and gives each its own effect. Original posts got {HOneEffect|unsigned} more engagement than \
+shared ones, and photo posts {HTwoEffect|unsigned} more than posts without a photo or video.
+- Every dot on the charts has a line through it. The line is the 95% interval, the range where the true effect \
+most likely sits. A line that crosses "no difference" could be chance, and that is the case for every day and time \
+of posting.
+- Models trained on the older posts were tested once, at the end, on the newest {NTest}. A random forest did best \
+(R² {TestRsqForest}), but knowing only whether a post was shared already got to {TestRsqBaseline}.
+- I labeled {NLabeled} posts by category by hand. A classifier and a plain keyword list sorted the rest equally \
+well (macro-F1 {MacroFOneClassifier} and {MacroFOneKeywords}).
+
+STI College Legazpi gave permission to use and name its page. The paper, the code and the de-identified data are \
+at https://github.com/JreyForFun/sti-legazpi-in-numbers
+"""
+
+
+def post_text():
+    """The LinkedIn post, with every number filled in from the paper."""
+    return fill(POST_TEMPLATE.replace("{Cards}", str(len(CARDS))))
 
 
 def draw_all():
@@ -448,13 +611,18 @@ def draw_all():
             card = make()
             paths.append(card.save(pdf))
             cards.append(card)
-    return cards, paths + [OUTPUT / "carousel.pdf"]
+    POST.write_text("<!-- Generated by src/carousel.py from results/paper_numbers.json; do not edit. -->\n\n"
+                    + post_text(), encoding="utf-8")
+    return cards, paths + [OUTPUT / "carousel.pdf", POST]
 
 
 def main():
-    _, paths = draw_all()
+    cards, paths = draw_all()
     for path in paths:
         print(f"Saved {path.relative_to(ROOT).as_posix()}")
+    for card in cards:
+        for problem in card.problems:
+            print(f"Card {card.number}: {problem}")
 
 
 if __name__ == "__main__":

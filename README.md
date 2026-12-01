@@ -28,8 +28,10 @@ the end. Every number in the paper is generated from the results files by a scri
 - **Keyword rules categorize posts as well as a trained classifier.** Achievement and event posts
   did not engage more than advisories and greetings.
 
-**Status:** Phases 1–6 (data, exploration, features, models, post categories, paper and data
-release) are complete; see [docs/report.md](docs/report.md).
+**Status:** complete. Phases 1–7 (data, exploration, features, models, post categories, paper and
+data release, LinkedIn carousel) are done; see [docs/report.md](docs/report.md). The carousel is
+[figures/carousel/carousel.pdf](figures/carousel/carousel.pdf), with its post text in
+[docs/linkedin_post.md](docs/linkedin_post.md).
 
 ## Research questions
 
@@ -122,6 +124,13 @@ venv/bin/python -m pip install -r requirements.txt
 | `tectonic main.tex` (in `paper/`) | Compiles the paper to `paper/main.pdf` (see [paper/README.md](paper/README.md)) |
 | `venv\Scripts\python src\release.py` | Builds the released dataset `data/release/sti_legazpi_posts_features.csv` (no text) |
 
+### Phase 7: LinkedIn carousel
+
+| Command | What it does |
+|---|---|
+| `venv\Scripts\python src\get_fonts.py` | Downloads Merriweather and Nunito Sans (SIL Open Font License) from a fixed commit of the Google Fonts repository and writes the static weights to `tools/fonts/` (not in Git) |
+| `venv\Scripts\python src\carousel.py` | Draws the ten 4:5 cards (`figures/carousel/card_01.png` to `card_10.png`, and `carousel.pdf` for upload) and writes the post text `docs/linkedin_post.md`, every number from `results/paper_numbers.json` |
+
 Walkthroughs: `notebooks/01_data_checks.ipynb`, `notebooks/02_exploration.ipynb`,
 `notebooks/03_features.ipynb`, `notebooks/04_models.ipynb` and `notebooks/05_categories.ipynb`. How to read
 each figure: [docs/figures.md](docs/figures.md).
@@ -141,6 +150,7 @@ each figure: [docs/figures.md](docs/figures.md).
 | `venv\Scripts\python src\check_rq2.py` | RQ2: protocol unchanged, no test post in model selection, selection rule, addition declared before the test, test run once, test metrics reproduced |
 | `venv\Scripts\python src\check_rq3.py` | RQ3: codebook unchanged and before the labels, labels valid and text-free, keyword baseline, classifier and H6 reproduced |
 | `venv\Scripts\python src\check_release.py` | The released dataset: reproducible, every column documented, no text, consistent with the analysis, license and checksum on record |
+| `venv\Scripts\python src\check_carousel.py` | The carousel: reproducible, ten 4:5 cards with embedded fonts, no typed numbers, a clean layout (no text outside the margins or overlapping), post text current |
 | `venv\Scripts\python src\check_paper.py` | The paper: numbers current and only from macros, every citation and figure present and used, figures current, citation file consistent, compiles cleanly (needs Tectonic) |
 
 ## Folders

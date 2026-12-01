@@ -830,3 +830,34 @@ A planted typed result ("0.831", "330%", "1,850") was detected by the typed-numb
 The citation file (`CITATION.cff`) lets GitHub show a citation for the repository. The references
 of the paper were written from the author's records and should be verified against the original
 sources before the paper is submitted elsewhere.
+
+## Phase 7: LinkedIn carousel (2026-12-01)
+
+The results are summarized for LinkedIn in ten 4:5 cards (`figures/carousel/carousel.pdf`, one
+page per card) and a post text (`docs/linkedin_post.md`), both written by `src/carousel.py`. Each
+card states one finding as its headline, gives the numbers in a subtitle, shows one chart, and
+ends with a takeaway line and a short method note; the cards are set in Merriweather and Nunito
+Sans on STI blue with one yellow accent, without the institution's logo. No caption is quoted.
+
+| Card | Headline | Chart |
+|---|---|---|
+| 1 | What makes a college post take off? | Posts per month |
+| 2 | The page's own posts win, every year | Median engagement of original and shared posts by year |
+| 3 | Photos carry the page | Median engagement by media type and album size |
+| 4 | Only the biggest albums stand out | Median engagement by number of photos |
+| 5 | Naming people helps | Median engagement with and without a named person, by group |
+| 6 | When the page posts barely matters | Effects of weekday, time of day and school period with 95% intervals |
+| 7 | What goes with more engagement | The main regression effects with 95% intervals |
+| 8 | Engagement is hard to predict | Test error of the baselines and the random forest |
+| 9 | Advisories beat enrollment ads | Median engagement by post category |
+| 10 | A few posts carry the page | Share of all engagement by tenth of the posts |
+
+Every number in the text is a placeholder filled from `results/paper_numbers.json`, so the cards
+and the post cannot disagree with the paper; chart values are read from the results files or, for
+cards 2, 4, 5 and 10, computed from the feature table. Card 4 shows a pattern the confirmatory test
+does not: engagement is flat from one to nineteen photos, and the H3 effect for ten or more photos
+comes from albums of twenty or more. `src/check_carousel.py` verifies that a fresh drawing
+reproduces every card pixel for pixel, that the PDF has ten 1080 x 1350 pages with embedded
+fonts, that the text templates contain no typed number, that no text leaves the margins or overlaps
+other text (a planted overlap is detected), and that the post text is current. The fonts are
+fetched from a fixed commit of the Google Fonts repository by `src/get_fonts.py`.

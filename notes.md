@@ -42,7 +42,7 @@ project write-up.
 
 ## Checks passed
 
-Reproduce with the twelve `src/check_*.py` scripts.
+Reproduce with the thirteen `src/check_*.py` scripts.
 
 - 2026-11-29, environment: Python 3.14.6, pinned packages match; a test regression recovers a known
   slope (2.014 vs 2) with seed 20261129.
@@ -91,6 +91,11 @@ Reproduce with the twelve `src/check_*.py` scripts.
   for byte, CITATION.cff matches the title and author, compiles to 8 pages without undefined
   references or overfull lines.
 
+- 2026-12-01, carousel (`src/check_carousel.py`): ten cards reproduced pixel for pixel (also with
+  fonts rebuilt from the pinned Google Fonts commit); 10 PDF pages of 1080x1350 with embedded
+  fonts; 41 placeholders, no typed numbers; no text outside the margins or overlapping (a planted
+  overlap caught); post text current.
+
 ## Raw data quirks (to handle in cleaning)
 
 - Completeness: every month's first collected post is on day 1 to 6; 59 of 62 re-shared own
@@ -110,6 +115,8 @@ Reproduce with the twelve `src/check_*.py` scripts.
 
 ## Story moments
 
+- Drawing the carousel by number of photos showed that engagement is flat from one to nineteen
+  photos; the H3 effect for ten or more comes from albums of twenty or more (card 4).
 - H6 expected advisories to engage least; they engage among the most (median 52), plausibly
   because notices such as "no classes tomorrow" matter to every student (not tested).
 
