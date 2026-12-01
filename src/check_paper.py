@@ -23,6 +23,7 @@ TEX = PAPER / "main.tex"
 BIB = PAPER / "references.bib"
 CITATION = ROOT / "CITATION.cff"
 ZENODO = ROOT / ".zenodo.json"
+DISTRIBUTION = "Quizon_2026_STI_Legazpi_Facebook_engagement"  # copy of the paper without the permission sentence
 MAX_PAGES = 10
 # numbers that are design choices of the methods, not results
 ALLOWED_NUMBERS = {"95\\%", "0.05", "5,000"}
@@ -90,14 +91,18 @@ def main():
         if compiler:
             build = folder / "build"
             shutil.copytree(PAPER, build, ignore=shutil.ignore_patterns("*.aux", "*.log", "*.bbl", "*.blg", "*.out", "*.xdv"))
-            run = subprocess.run([compiler, "--keep-logs", "main.tex"], cwd=build, capture_output=True, text=True)
-            log = (build / "main.log").read_text(encoding="utf-8", errors="ignore") if (build / "main.log").exists() else ""
-            problems = re.findall(r"LaTeX Warning: (?:Reference|Citation)[^\n]*undefined|Overfull \\hbox", log)
-            pages = pdf_pages(build / "main.pdf") if (build / "main.pdf").exists() else 0
-            committed = pdf_pages(PAPER / "main.pdf")
-            compile_ok = run.returncode == 0 and not problems and 0 < pages <= MAX_PAGES and pages == committed
-            compile_detail = (f"{pages} pages (committed PDF {committed}), {len(problems)} undefined references, "
-                              f"citations or overfull lines")
+            compile_ok, details = True, []
+            for name in ("main", DISTRIBUTION):  # the repository copy and the distribution copy
+                run = subprocess.run([compiler, "--keep-logs", f"{name}.tex"], cwd=build, capture_output=True,
+                                     text=True)
+                log_path = build / f"{name}.log"
+                log = log_path.read_text(encoding="utf-8", errors="ignore") if log_path.exists() else ""
+                problems = re.findall(r"LaTeX Warning: (?:Reference|Citation)[^\n]*undefined|Overfull \\hbox", log)
+                pages = pdf_pages(build / f"{name}.pdf") if (build / f"{name}.pdf").exists() else 0
+                committed = pdf_pages(PAPER / f"{name}.pdf") if (PAPER / f"{name}.pdf").exists() else -1
+                compile_ok &= run.returncode == 0 and not problems and 0 < pages <= MAX_PAGES and pages == committed
+                details.append(f"{name}.pdf {pages} pages (committed {committed}), {len(problems)} problems")
+            compile_detail = "; ".join(details) + " (problems: undefined references, citations or overfull lines)"
 
     title = re.search(r"\\title\{(.*?)\}\s*\\author", tex, re.S).group(1)
     title = re.sub(r"\\\\\s*\\large\s*", " ", title).replace(r"\NPosts{}", str(fresh["NPosts"]))

@@ -840,7 +840,9 @@ sources before the paper is submitted elsewhere.
 
 Release v1.0.0 of the repository (code, results, paper and released dataset) is archived on
 Zenodo, doi: 10.5281/zenodo.24713390. The paper is archived on its own as a preprint, doi:
-10.5281/zenodo.24713849, and the two records link to each other.
+10.5281/zenodo.24713849, and the two records link to each other. A distribution copy of the paper,
+`paper/Quizon_2026_STI_Legazpi_Facebook_engagement.pdf`, is built from the same source without the
+sentence on the college's permission in the section on limitations and ethics.
 
 ## LinkedIn carousel (2026-12-01)
 
