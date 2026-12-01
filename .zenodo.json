@@ -1,0 +1,22 @@
+{
+  "title": "What Drives Engagement on a College Facebook Page? A Pre-registered Analysis of 1,850 Posts from STI College Legazpi",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "<p>Code, results, paper and derived dataset of a study of all 1,850 posts published by the public Facebook page of STI College Legazpi from October 2023 to November 2026. The study tests pre-registered hypotheses about which post features are associated with engagement, evaluates machine-learning models that predict engagement at posting time on the newest posts, and classifies post categories from captions.</p><p>The code is released under the MIT License. The derived, non-textual dataset in data/release/ is released under CC BY 4.0. The raw posts and captions are not included.</p>",
+  "creators": [
+    {
+      "name": "Quizon, John Rey Ishiguro",
+      "affiliation": "STI College Legazpi"
+    }
+  ],
+  "license": "mit",
+  "keywords": [
+    "social media engagement",
+    "Facebook",
+    "higher education",
+    "pre-registration",
+    "machine learning",
+    "text classification"
+  ],
+  "language": "eng"
+}

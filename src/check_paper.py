@@ -5,6 +5,7 @@ Usage:
     python src/check_paper.py
 """
 
+import json
 import re
 import shutil
 import subprocess
@@ -21,6 +22,7 @@ PAPER = ROOT / "paper"
 TEX = PAPER / "main.tex"
 BIB = PAPER / "references.bib"
 CITATION = ROOT / "CITATION.cff"
+ZENODO = ROOT / ".zenodo.json"
 MAX_PAGES = 10
 # numbers that are design choices of the methods, not results
 ALLOWED_NUMBERS = {"95\\%", "0.05", "5,000"}
@@ -105,8 +107,14 @@ def main():
     cff_title = re.search(r'^title: "(.*)"$', cff, re.M)
     names = re.findall(r'(?:given|family)-names: "([^"]*)"', cff)
     cff_affiliation = re.findall(r'affiliation: "([^"]*)"', cff)
+    zenodo = json.loads(ZENODO.read_text(encoding="utf-8")) if ZENODO.exists() else {}
+    creators = [(c.get("name"), c.get("affiliation")) for c in zenodo.get("creators", [])]
+    family, _, given = author.rpartition(" ")
+    cff_version = re.search(r'^version: "?([^"\n]+)"?$', cff, re.M)
     cff_ok = (bool(cff_title) and cff_title.group(1) == title and " ".join(names) == author
-              and cff_affiliation == [affiliation])
+              and cff_affiliation == [affiliation] and zenodo.get("title") == title
+              and creators == [(f"{given}, {family}", affiliation)]
+              and bool(cff_version) and cff_version.group(1) == zenodo.get("version"))
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     block = re.search(r"<!-- results.*?-->(.*?)<!-- end results -->", readme, re.S)
@@ -127,7 +135,8 @@ def main():
          else f"missing {sorted(cited - entries)}, unused {sorted(entries - cited)}"),
         ("Figures complete", included == figure_files, f"{len(included)} figures included, all present and used"),
         ("Figures current", figures_current, "a fresh drawing from the results files gives the committed PDFs"),
-        ("Citation file", cff_ok, "CITATION.cff gives the paper's title, author and affiliation"),
+        ("Citation files", cff_ok,
+         "CITATION.cff and .zenodo.json give the paper's title, author and affiliation, and the same version"),
         ("README results current", readme_ok,
          f"{len(readme_values)} numbers in the README's write-up, all from results/paper_numbers.json"
          if readme_ok else f"not paper numbers: {readme_unknown}"),

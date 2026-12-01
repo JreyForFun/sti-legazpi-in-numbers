@@ -87,14 +87,16 @@ def privacy_scan(files):
         text = path.read_text(encoding="utf-8", errors="ignore")
         if windows(text) & snippets:
             leaks.append(path.relative_to(ROOT).as_posix())
-        # names of cited authors (bibliographies) and the author lines of the paper and the citation
-        # file are public
+        # names of cited authors (bibliographies) and the author lines of the paper, the citation
+        # file and the archive metadata are public
         if path.suffix == ".bib":
             continue
         if path.suffix == ".tex":
             text = re.sub(r"\\author\{[^}]*\}", " ", text)
         if path.suffix == ".cff":
             text = re.sub(r'(?m)^\s*-?\s*(?:given|family)-names: "[^"]*"$', " ", text)
+        if path.name == ".zenodo.json":
+            text = re.sub(r'(?m)^\s*"name": "[^"]*",?$', " ", text)
         if name_pattern.search(text):
             named.append(path.relative_to(ROOT).as_posix())
     return leaks, named
