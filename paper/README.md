@@ -24,12 +24,20 @@ tectonic main.tex
 ```
 
 Tectonic runs BibTeX and repeats the compilation as needed. Before building after a change to the
-results, regenerate the numbers and figures:
+results, regenerate the numbers and figures, and afterwards run the paper checks (both from the
+project root):
 
 ```
 venv\Scripts\python src\paper_numbers.py
 venv\Scripts\python src\plot_paper.py
+venv\Scripts\python src\check_paper.py
 ```
+
+`src/check_paper.py` verifies that `numbers.tex` and the figures match a fresh run on the results
+files, that the text contains no typed decimal or percentage, that every macro, citation and
+figure is defined and used, that `CITATION.cff` gives the paper's title and author, and that the
+paper compiles without undefined references or overfull lines. It looks for Tectonic in
+`tools/tectonic/` (not in Git) or on the PATH and skips the compilation check if it is missing.
 
 The manuscript also compiles with pdfLaTeX and BibTeX (for example on Overleaf): upload
 `main.tex`, `numbers.tex`, `references.bib` and the `figures/` folder.

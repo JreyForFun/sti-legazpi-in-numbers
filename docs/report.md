@@ -4,8 +4,10 @@ A record of the project, phase by phase: methods, results, decisions and revisio
 decisions and open questions are collected in [questions.md](questions.md). The RQ1 hypotheses and
 analysis plan were fixed before exploration in [hypotheses.md](hypotheses.md) (2026-11-30).
 
-**Status (2026-11-30):** Phase 1 complete, revised twice (Revision 1: re-collection of the
-posts; Revision 2: re-collection of the media). Phases 2 to 5 complete; Phase 6 in progress.
+**Status (2026-12-01):** Phases 1 to 6 complete. Phase 1 was revised twice (Revision 1:
+re-collection of the posts; Revision 2: re-collection of the media). The paper is
+[paper/main.pdf](../paper/main.pdf), and the released dataset is in
+[data/release/](../data/release/README.md).
 
 ## Key findings
 
@@ -792,7 +794,7 @@ combines condolences, partnership announcements and posts of unclear purpose and
 interpretable as a group. Predicted labels carry classifier errors (macro-F1 0.54), which tend to
 blur differences between categories.
 
-## Phase 6: paper and data release (2026-12-01, in progress)
+## Phase 6: paper and data release (2026-12-01)
 
 The paper is written for the project repository (no venue template), and the derived dataset is
 released under CC BY 4.0. Every number in the paper is a LaTeX macro written by
@@ -813,3 +815,18 @@ the file, that every column is documented, that no column holds free text, that 
 the feature table, the hand labels and the frozen split, and that the license and checksum are on
 record.
 
+
+### Paper checks
+
+`src/check_paper.py` verifies the manuscript against the results: `paper/numbers.tex` equals a
+fresh run of `src/paper_numbers.py`; every macro used in the text is defined; the text contains no
+typed decimal or percentage (figure widths, the license version and the design constants 95%,
+0.05 and 5,000 excepted); every citation has a bibliography entry and every entry is cited; every
+figure file is included and a fresh drawing from the results files reproduces it byte for byte;
+`CITATION.cff` gives the paper's title and author; and the paper compiles with Tectonic without
+undefined references or overfull lines, with the same page count as the committed PDF (8 pages).
+A planted typed result ("0.831", "330%", "1,850") was detected by the typed-number rule.
+
+The citation file (`CITATION.cff`) lets GitHub show a citation for the repository. The references
+of the paper were written from the author's records and should be verified against the original
+sources before the paper is submitted elsewhere.

@@ -6,11 +6,30 @@ examines which post features are associated with higher engagement, how well eng
 predicted from information available at posting time, and whether post categories can be
 classified automatically from captions.
 
-**Status:** in progress. Phase 1 (setup, data checks, de-identification, time split; revised
-twice after re-collections), Phase 2 (exploration), Phase 3 (features), Phase 4 (models) and
-Phase 5 (post categories) are complete; see
-[docs/report.md](docs/report.md). The RQ1 hypotheses were fixed before exploration in
-[docs/hypotheses.md](docs/hypotheses.md).
+**Paper:** [paper/main.pdf](paper/main.pdf), *What Drives Engagement on a College Facebook Page?
+A Pre-registered Analysis of 1,850 Posts from STI College Legazpi* (sources in [paper/](paper/README.md)).
+The full methods, results and decisions are in the technical report,
+[docs/report.md](docs/report.md), which opens with a table of key findings.
+
+The hypotheses were fixed before the data were explored ([docs/hypotheses.md](docs/hypotheses.md)),
+and the model-evaluation protocol before any model was trained
+([docs/rq2_protocol.md](docs/rq2_protocol.md)); the newest posts were held out and used once, at
+the end. Every number in the paper is generated from the results files by a script.
+
+## Main findings
+
+- **Original posts and photos engage most.** Holding posting time and the other features constant,
+  the page's own posts received far more engagement than posts it shared, photo posts more than
+  posts without an image, large albums more than single images, and posts naming a person more
+  than other posts. All four confirmatory hypotheses were supported.
+- **Engagement is only modestly predictable at posting time.** The best model explained under a
+  third of the variation in engagement of the newest posts, and most of its value came from
+  whether, and from where, a post was shared.
+- **Keyword rules categorize posts as well as a trained classifier.** Achievement and event posts
+  did not engage more than advisories and greetings.
+
+**Status:** Phases 1–6 (data, exploration, features, models, post categories, paper and data
+release) are complete; see [docs/report.md](docs/report.md).
 
 ## Research questions
 
@@ -26,9 +45,10 @@ Phase 5 (post categories) are complete; see
 The raw post data include captions, which may contain names of private individuals. Raw data are
 not stored in this repository. Captions are cut to the caption text (removing captured comments)
 and personal names are masked before analysis; see [docs/ethics.md](docs/ethics.md). Only
-derived, non-textual features are released, in [`data/release/`](data/release/README.md). The scripts in Phase 1 need the raw data and
-the private name lists, which are not public; the configs, checks and documents show what they
-do and what they found.
+derived, non-textual features are released, in [`data/release/`](data/release/README.md). The
+scripts in Phase 1 need the raw data and the private name lists, which are not public; the
+configs, checks and documents show what they do and what they found. STI College Legazpi gave
+permission to use and name its page and to publish the analysis.
 
 ## Setup
 
@@ -80,26 +100,27 @@ venv/bin/python -m pip install -r requirements.txt
 
 | Command | What it does |
 |---|---|
-| `venv\Scripts\python src\rq2_test.py` | The single RQ2 test evaluation on the newest posts (`results/rq2_test.json`, `figures/rq2_test.png`, `figures/rq2_importance.png`); refuses a second run |
-| `venv\Scripts\python src\rq2_models.py` | RQ2 model selection by time-ordered cross-validation on the training posts (`results/rq2_cv.json`, `figures/rq2_cv.png`) |
-| `venv\Scripts\python src\rq1_sensitivity.py` | Sensitivity analyses and exploratory effects for RQ1 (`results/rq1_sensitivity.json`, `figures/rq1_sensitivity.png`) |
 | `venv\Scripts\python src\rq1_model.py` | The confirmatory RQ1 regression: effects, intervals, Holm-corrected tests (`results/rq1_results.json`, `figures/rq1_effects.png`) |
+| `venv\Scripts\python src\rq1_sensitivity.py` | Sensitivity analyses and exploratory effects for RQ1 (`results/rq1_sensitivity.json`, `figures/rq1_sensitivity.png`) |
+| `venv\Scripts\python src\rq2_models.py` | RQ2 model selection by time-ordered cross-validation on the training posts (`results/rq2_cv.json`, `figures/rq2_cv.png`) |
+| `venv\Scripts\python src\rq2_test.py` | The single RQ2 test evaluation on the newest posts (`results/rq2_test.json`, `figures/rq2_test.png`, `figures/rq2_importance.png`); refuses a second run |
 
 ### Phase 5: post categories
 
 | Command | What it does |
 |---|---|
 | `venv\Scripts\python src\categories.py --sample` | Writes the private coding sheets for the hand-labeled sample (`docs/codebook.md`) |
-| `venv\Scripts\python src\rq3_h6.py` | Tests H6 and summarizes engagement by category (`results/rq3_h6.json`, `figures/rq3_h6.png`) |
 | `venv\Scripts\python src\rq3_classifier.py` | Cross-validates the category classifier, predicts categories for all posts (`results/rq3_classifier.json`, figures) |
+| `venv\Scripts\python src\rq3_h6.py` | Tests H6 and summarizes engagement by category (`results/rq3_h6.json`, `figures/rq3_h6.png`) |
 
-### Phase 6: paper
+### Phase 6: paper and data release
 
 | Command | What it does |
 |---|---|
-| `venv\Scripts\python src\release.py` | Builds the released dataset `data/release/sti_legazpi_posts_features.csv` (no text) |
-| `venv\Scripts\python src\plot_paper.py` | Draws the five print-size figures of the paper from the results files (`paper/figures/*.pdf`) |
 | `venv\Scripts\python src\paper_numbers.py` | Writes every number quoted in the paper as a LaTeX macro (`paper/numbers.tex`) and as text (`results/paper_numbers.json`) |
+| `venv\Scripts\python src\plot_paper.py` | Draws the five print-size figures of the paper from the results files (`paper/figures/*.pdf`) |
+| `tectonic main.tex` (in `paper/`) | Compiles the paper to `paper/main.pdf` (see [paper/README.md](paper/README.md)) |
+| `venv\Scripts\python src\release.py` | Builds the released dataset `data/release/sti_legazpi_posts_features.csv` (no text) |
 
 Walkthroughs: `notebooks/01_data_checks.ipynb`, `notebooks/02_exploration.ipynb`,
 `notebooks/03_features.ipynb`, `notebooks/04_models.ipynb` and `notebooks/05_categories.ipynb`. How to read
@@ -114,12 +135,13 @@ each figure: [docs/figures.md](docs/figures.md).
 | `venv\Scripts\python src\check_deidentify.py` | De-identification: rules on known examples, no leftover comment text or names, every candidate reviewed |
 | `venv\Scripts\python src\check_split.py` | The time split: reproducible, disjoint, every training post older than every test post, frozen |
 | `venv\Scripts\python src\check_explore.py` | The exploration: summary and figures reproducible, counts consistent, no caption text (any 40-character run) or personal names in repository files |
-| `venv\Scripts\python src\check_release.py` | The released dataset: reproducible, every column documented, no text, consistent with the analysis, license and checksum on record |
-| `venv\Scripts\python src\check_rq3.py` | RQ3: codebook unchanged and before the labels, labels valid and text-free, keyword baseline, classifier and H6 reproduced |
+| `venv\Scripts\python src\check_text.py` | The caption text for features: rules on known examples, nothing left to clean, text only removed, output not committed |
+| `venv\Scripts\python src\check_features.py` | The feature table: reproducible, no text columns, no information from later posts or from engagement, values in range |
 | `venv\Scripts\python src\check_rq1.py` | RQ1: confirmatory model reproduced, coding and decision rule as recorded, sensitivity estimates, hypotheses file unchanged |
 | `venv\Scripts\python src\check_rq2.py` | RQ2: protocol unchanged, no test post in model selection, selection rule, addition declared before the test, test run once, test metrics reproduced |
-| `venv\Scripts\python src\check_features.py` | The feature table: reproducible, no text columns, no information from later posts or from engagement, values in range |
-| `venv\Scripts\python src\check_text.py` | The caption text for features: rules on known examples, nothing left to clean, text only removed, output not committed |
+| `venv\Scripts\python src\check_rq3.py` | RQ3: codebook unchanged and before the labels, labels valid and text-free, keyword baseline, classifier and H6 reproduced |
+| `venv\Scripts\python src\check_release.py` | The released dataset: reproducible, every column documented, no text, consistent with the analysis, license and checksum on record |
+| `venv\Scripts\python src\check_paper.py` | The paper: numbers current and only from macros, every citation and figure present and used, figures current, citation file consistent, compiles cleanly (needs Tectonic) |
 
 ## Folders
 
@@ -127,13 +149,22 @@ each figure: [docs/figures.md](docs/figures.md).
 |---|---|
 | `data/raw/` | Collected posts (not stored in Git) |
 | `data/processed/` | Cleaned, de-identified data produced by scripts (not stored in Git) |
+| `data/release/` | Released dataset of derived features (CC BY 4.0) |
 | `configs/` | Settings, seeds and checksums |
 | `src/` | Analysis and figure code |
 | `notebooks/` | Walkthroughs |
 | `figures/` | Charts |
-| `docs/` | Technical report, design decisions, figure guide, glossary |
-| `results/` | Final model results |
+| `docs/` | Technical report, analysis plans, codebook, data dictionary, design decisions, figure guide, glossary, ethics |
+| `results/` | Results of every analysis (JSON) |
 | `paper/` | Paper source and PDF |
+
+## Citation
+
+Please cite the paper and dataset as given in [CITATION.cff](CITATION.cff) (GitHub shows it under
+"Cite this repository"):
+
+Quizon, J. R. I. (2026). *What Drives Engagement on a College Facebook Page? A Pre-registered
+Analysis of 1,850 Posts from STI College Legazpi*. <https://github.com/JreyForFun/sti-legazpi-in-numbers>
 
 ## License
 

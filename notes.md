@@ -42,7 +42,7 @@ project write-up.
 
 ## Checks passed
 
-Reproduce with the four `src/check_*.py` scripts.
+Reproduce with the twelve `src/check_*.py` scripts.
 
 - 2026-11-29, environment: Python 3.14.6, pinned packages match; a test regression recovers a known
   slope (2.014 vs 2) with seed 20261129.
@@ -85,6 +85,11 @@ Reproduce with the four `src/check_*.py` scripts.
 - 2026-12-01, data release (`src/check_release.py`): 1,850 posts, 42 columns, no text; reproducible;
   every column documented; consistent with the feature table, hand labels and split; CC BY 4.0
   and SHA-256 on record.
+
+- 2026-12-01, paper (`src/check_paper.py`): 156 numbers current, 118 macros used and defined, no
+  typed decimal or percentage, 12 of 12 references cited, 5 figures included and reproduced byte
+  for byte, CITATION.cff matches the title and author, compiles to 8 pages without undefined
+  references or overfull lines.
 
 ## Raw data quirks (to handle in cleaning)
 

@@ -87,11 +87,14 @@ def privacy_scan(files):
         text = path.read_text(encoding="utf-8", errors="ignore")
         if windows(text) & snippets:
             leaks.append(path.relative_to(ROOT).as_posix())
-        # names of cited authors (bibliographies) and the paper's author line are public
+        # names of cited authors (bibliographies) and the author lines of the paper and the citation
+        # file are public
         if path.suffix == ".bib":
             continue
         if path.suffix == ".tex":
             text = re.sub(r"\\author\{[^}]*\}", " ", text)
+        if path.suffix == ".cff":
+            text = re.sub(r'(?m)^\s*-?\s*(?:given|family)-names: "[^"]*"$', " ", text)
         if name_pattern.search(text):
             named.append(path.relative_to(ROOT).as_posix())
     return leaks, named

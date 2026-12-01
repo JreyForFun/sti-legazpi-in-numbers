@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or its data, please cite it as below."
+title: "What Drives Engagement on a College Facebook Page? A Pre-registered Analysis of 1,850 Posts from STI College Legazpi"
+date-released: 2026-12-01
+abstract: >-
+  An analysis of all 1,850 posts published by the public Facebook page of STI College Legazpi
+  from October 2023 to November 2026: pre-registered regression tests of which post features are
+  associated with engagement, time-ordered evaluation of machine-learning models that predict
+  engagement at posting time, and automatic classification of post categories from captions. The
+  code is released under the MIT License; the dataset of derived, non-textual features per post
+  (data/release/) is released under CC BY 4.0.
+authors:
+  - given-names: "John Rey Ishiguro"
+    family-names: "Quizon"
+    affiliation: "STI College Legazpi"
+repository-code: "https://github.com/JreyForFun/sti-legazpi-in-numbers"
+license: MIT
+keywords:
+  - social media engagement
+  - Facebook
+  - higher education
+  - pre-registration
+  - machine learning
+  - text classification
