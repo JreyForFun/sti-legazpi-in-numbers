@@ -23,3 +23,11 @@ dist/
 
 # Private review lists (contain personal names)
 data/private/
+
+# LaTeX intermediates
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.xdv

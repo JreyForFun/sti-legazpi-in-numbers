@@ -29,7 +29,7 @@ from data import ROOT, load_clean, load_raw
 FIGURES = ["posts_per_month", "engagement_over_time", "engagement_distribution",
            "original_vs_shared", "media_type", "posting_times"]
 SNIPPET = 40  # characters of caption text that count as a leak
-TEXT_SUFFIXES = {".py", ".md", ".json", ".ipynb", ".txt", ".cff", ".csv", ".toml", ".yml", ".yaml"}
+TEXT_SUFFIXES = {".py", ".md", ".json", ".ipynb", ".txt", ".cff", ".csv", ".toml", ".yml", ".yaml", ".tex", ".bib"}
 FICTIONAL = {"dela"}  # parts of the made-up names in the cleaning rule examples
 TECHNICAL = {"MAE"}  # mean absolute error; the same letters as a first name in upper case
 
@@ -87,6 +87,11 @@ def privacy_scan(files):
         text = path.read_text(encoding="utf-8", errors="ignore")
         if windows(text) & snippets:
             leaks.append(path.relative_to(ROOT).as_posix())
+        # names of cited authors (bibliographies) and the paper's author line are public
+        if path.suffix == ".bib":
+            continue
+        if path.suffix == ".tex":
+            text = re.sub(r"\\author\{[^}]*\}", " ", text)
         if name_pattern.search(text):
             named.append(path.relative_to(ROOT).as_posix())
     return leaks, named

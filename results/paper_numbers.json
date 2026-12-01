@@ -79,6 +79,10 @@
   "HFiveSpline": "+26%",
   "HFiveSplineCI": "+12% to +43%",
   "HFiveDocumented": "-6%",
+  "HOneSensLow": "+326%",
+  "HOneSensHigh": "+359%",
+  "HFourSensLow": "+26%",
+  "HFourSensHigh": "+39%",
   "VideoVsPhotos": "-35%",
   "CreditedEffect": "-86%",
   "SharedFromLow": "-62%",
@@ -148,6 +152,10 @@
   "HSixEffect": "-5%",
   "HSixCI": "-19% to +11%",
   "HSixP": "0.50",
-  "HSixExtended": "-11%"
+  "HSixExtended": "-11%",
+  "NNoMediaUnavailable": "58",
+  "TestUnderSeven": "19",
+  "NNamesMasked": "149",
+  "NCaptionsMasked": "125"
  }
 }

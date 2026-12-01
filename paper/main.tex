@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+
+\input{numbers}
+
+\title{What Drives Engagement on a College Facebook Page?\\
+\large A Pre-registered Analysis of \NPosts{} Posts from STI College Legazpi}
+\author{John Rey Ishiguro Quizon}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Institutional Facebook pages publish hundreds of posts a year, but little is known about which
+posts their audiences respond to. This study analyzes all \NPosts{} posts published by the public
+page of STI College Legazpi, a college in the Philippines, between October 2023 and November 2026,
+with engagement (reactions, comments and shares) read on \Snapshot{}. Five hypotheses about post
+features were fixed before the data were explored. Holding posting time and the other features
+constant, original posts received \HOneEffect{} more engagement than shared posts, photo posts
+\HTwoEffect{} more than posts without an image or video, albums of ten or more images
+\HThreeEffect{} more than single images, and posts naming a person \HFourEffect{} more; all four
+confirmatory hypotheses were supported. Predicting engagement from information available at posting
+time was only modestly successful: on the newest \NTest{} posts, a random forest reached an
+$R^2$ of \TestRsqForest{}, and almost all of its predictive value came from whether, and
+from where, a post was shared. Post categories could be recognized from captions about as well by
+keyword rules as by a trained classifier (macro-F1 \MacroFOneClassifier{}), and achievement and
+event posts did not engage more than advisories and greetings. The analysis plans, code and a
+de-identified dataset of derived features are public.
+\end{abstract}
+
+\section{Introduction}
+
+Colleges and universities use Facebook pages to announce events, recruit students, publish
+advisories and celebrate achievements \citep{peruta2017}. For the people who run these pages, a
+practical question follows: which kinds of posts do followers engage with? Studies of brand pages
+have linked engagement to post characteristics such as vividness and interactivity
+\citep{devries2012}, but a single institution's page, with its mix of announcements and shared
+content, has its own rhythm.
+
+This paper studies the complete public posting record of one college page, STI College Legazpi in
+Albay, Philippines, and asks three questions:
+
+\begin{enumerate}
+\item[\textbf{RQ1}] Which post features are associated with higher engagement?
+\item[\textbf{RQ2}] How well can a post's engagement be predicted from information available when
+it is published?
+\item[\textbf{RQ3}] Can post categories be recognized automatically from captions, and which
+categories engage most?
+\end{enumerate}
+
+The analysis was designed to resist the flexibility that makes observational findings fragile
+\citep{nosek2018}. The RQ1 hypotheses and their statistical model were committed to the project
+repository before any engagement comparison by post feature was made; the prediction protocol for
+RQ2 and the category codebook for RQ3 were committed before any model was fitted or post labeled.
+Departures from these plans, and the problems found in the data along the way, are reported in
+full.
+
+\section{Data}
+
+\paragraph{Collection.}
+The posts were collected from the public page by automated extraction in a web browser, month by
+month using the page's date filter, reading post details from the page's accessibility labels. A
+first collection of \NPostsFirst{} posts was found to be incomplete in six months: the extraction
+stopped scrolling when it read the original date of a shared post. The page was re-collected in full
+with a corrected rule, adding \NPostsAdded{} posts. The media of each post were collected again on
+\MediaCollected{}, because the first extraction recorded single images as having no photos. The two
+files were matched by posting time, so the engagement snapshot of \Snapshot{} applies to every
+post. Both raw files are fingerprinted (SHA-256), and the analysis refuses a file that does not
+match.
+
+\paragraph{Posts and variables.}
+The data contain \NPosts{} posts from \FirstPost{} to \LastPost{} (\NMonths{} months, \PostsMonthMin{}
+to \PostsMonthMax{} posts a month). Of these, \NShared{} (\ShareShared{}) are shares of other posts;
+\NPhotoPosts{} carry images, \NVideo{} a video and \NNoMedia{} neither. Total engagement is the sum
+of reactions, comments and shares; it is strongly right-skewed (median \MedianEngagement{}, mean
+\MeanEngagement{}, maximum \MaxEngagement{}), so the outcome throughout is $\log(1 + \text{total
+engagement})$. Reactions make up \ReactionsShare{} of all engagement, shares \SharesShare{} and
+comments \CommentsShare{}.
+
+\paragraph{De-identification.}
+Captions were read from the page's rendered text and contained text beyond the caption, including
+comments with their authors' names, after Facebook's ``See more'' cut-off. Captions were cut at the
+cut-off and at other non-caption markers, and personal names were replaced by a mask using a
+hand-reviewed word list (\NNamesMasked{} names in \NCaptionsMasked{} captions). A manual review of
+\DeidReviewed{} random cleaned captions found no remaining personal name (\DeidResidual{} of
+\DeidReviewed{}; 95\% Wilson upper bound \DeidResidualCIHigh{}) \citep{wilson1927}. No caption text is released.
+
+\paragraph{Features.}
+For each post, features known at posting time were derived: weekday, hour and time block; posting
+rhythm (posts in the previous seven days, hours since the previous post); whether and from which
+kind of page it was shared; media type and number of images; and caption features measured on the
+visible text (length, hashtags, links, whether a person is named, punctuation, capitalization and
+whether Filipino or Bikol is used). Facebook cut off \NTruncated{} of the \NPosts{} captions, and
+emojis, which Facebook renders as images, were not captured, so caption features describe the
+visible text only. A language rule was validated against hand labels on an independent sample
+(\LanguageAgreeYes{} and \LanguageAgreeNo{} agreements). Because the institution's academic
+calendars could not be obtained, \NBreaks{} breaks of the college calendar were reconstructed from
+the page's own posts, \NBreaksDocumented{} of them documented at both ends.
+
+\paragraph{Time split.}
+For RQ2, the \NTest{} newest posts (\TestShare{}, from \TestStart{}) were set aside, and model
+choices used the \NTrain{} earlier posts only. Exploration and the association analyses use all
+posts.
+
+\section{Methods}
+
+\paragraph{RQ1: confirmatory regression.}
+The hypotheses predicted higher engagement for original than for shared posts (H1), for photo posts
+than for posts without an image or video (H2), for albums of ten or more images than for single
+images (H3), for posts naming a person (H4), and for posts published during class periods than
+during breaks (H5). Without the calendars, H5 became exploratory under a rule fixed in advance. One
+least-squares regression of $\log(1 + \text{engagement})$ on all posts contains the five features
+and, as controls, posting month (as categories), weekday, time block and an indicator for page
+updates (\RQOneParams{} parameters). Posting month also absorbs post age, which is fixed by the
+posting date. H2 is tested as the average photo effect over the image bands, weighted by their
+sizes. Effects are reported as $e^{b} - 1$ with 95\% percentile intervals from 5,000
+case-resampling bootstrap refits \citep{efron1979}; two-sided $p$-values use HC3 standard errors
+\citep{mackinnon1985} and are corrected across H1--H4 with the Holm procedure \citep{holm1979}. A
+hypothesis is supported if its effect is in the expected direction with an adjusted $p < 0.05$.
+Four sensitivity analyses were pre-specified (without posts under seven days old; logistic
+regression for the top quarter of engagement; a spline of time instead of months; original posts
+only), and two were added before the model was fitted (without posts whose content is no longer
+available; documented breaks only).
+
+\paragraph{RQ2: prediction.}
+Four baselines (the training median, the median by weekday, the median by original or shared, and a
+linear trend) were compared with ridge regression, random forests \citep{breiman2001}, gradient
+boosting \citep{ke2017} and a trend combined with gradient boosting, using five-fold
+expanding-window cross-validation on the training posts; a classification view predicted whether a
+post exceeds the training posts' 75th percentile of engagement \citep{pedregosa2011}. The protocol
+selected the simplest model within one standard error of the best. The selected models were then
+evaluated once on the test posts. Before the test, the best cross-validated random forests were
+declared as an addition, with the difference to the selected models.
+
+\paragraph{RQ3: categories.}
+A codebook defined seven categories (achievement, event, enrollment and admissions, advisory,
+greeting and observance, feature and engagement, other), one per post by its main purpose. A random
+sample of \NLabeled{} posts with at least three caption words was labeled from the caption text. A
+TF-IDF \citep{salton1988} logistic regression on word and character n-grams was compared with the
+most common category and with keyword rules fixed in the codebook, by stratified five-fold
+cross-validation repeated ten times, and then predicted the category of all \NCategorized{} posts
+with at least three caption words. H6 predicted that achievement and event posts engage more than
+advisories and greetings; it was tested with the timing and sharing controls of RQ1. Models were
+fitted with statsmodels \citep{seabold2010} and scikit-learn \citep{pedregosa2011}.
+
+\section{Results}
+
+\subsection{What the page posts, and when}
+
+The page posted more over time, and a growing share of its posts were shares
+(Figure~\ref{fig:time}a). Engagement per post moved the other way: its median fell from
+\MedianTwentyFour{} in 2024 (95\% CI \MedianTwentyFourCI{}) to \MedianTwentyFive{} in 2025 and
+\MedianTwentySix{} in 2026 (Figure~\ref{fig:time}b). Original posts had a median of
+\MedianOriginal{} against \MedianShared{} for shared posts, photo posts \MedianPhotos{} against
+\MedianNoMedia{} for posts without media, and albums of ten or more images \MedianTenImages{}
+against \MedianOneImage{} for single images (Figure~\ref{fig:groups}). Posting followed office
+hours, and median engagement differed little by weekday or time of day.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{time}
+\caption{(a) Posts per month, original and shared. (b) Total engagement per post by month: median
+and middle half of posts, on a log scale. The vertical line marks the start of the test period used
+for RQ2.}
+\label{fig:time}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{groups}
+\caption{Total engagement per post (a) for original and shared posts, (b) by media type and (c) by
+number of images among photo posts. Boxes cover the middle half of posts and whiskers the 5th to
+95th percentile; labels give medians with 95\% bootstrap intervals. Unadjusted.}
+\label{fig:groups}
+\end{figure}
+
+\subsection{RQ1: which features are associated with engagement}
+
+All four confirmatory hypotheses were supported (Figure~\ref{fig:rq1}). With the other features and
+the controls held constant, original posts received \HOneEffect{} more engagement than shared posts
+(95\% CI \HOneCI{}), photo posts \HTwoEffect{} more than posts without an image or video
+(\HTwoCI{}), albums of ten or more images \HThreeEffect{} more than single images (\HThreeCI{}), and
+posts naming a person \HFourEffect{} more (\HFourCI{}; adjusted $p = \HFourP$). Class periods and
+breaks did not differ (\HFiveEffect{}, \HFiveCI{}). The model's $R^2$ is \RQOneRsq{}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{rq1_effects}
+\caption{The pre-registered effects with 95\% bootstrap intervals, adjusted for posting month,
+weekday, time block, page updates and the other features. H1--H4 are confirmatory (Holm-corrected);
+H5 is exploratory.}
+\label{fig:rq1}
+\end{figure}
+
+The sensitivity analyses qualify two results. H1 and H4 changed little (H1 between
+\HOneSensLow{} and \HOneSensHigh{}, H4 between \HFourSensLow{} and \HFourSensHigh{} across
+analyses). H2 remained supported but fell to \HTwoWithoutUnavailable{} (\HTwoWithoutUnavailableCI{})
+without posts whose content is no longer available: \NNoMediaUnavailable{} of the \NNoMedia{} posts
+without an image or video show such content, so their original media are unknown. H3 held in every
+regression of log engagement but not for reaching the top quarter of engagement (odds ratio
+\HThreeLogisticOR{}, \HThreeLogisticORCI{}): large albums raise typical engagement without clearly
+raising the chance of a top post. The class-period comparison changed with the time control
+(\HFiveSpline{} with a spline of time; \HFiveDocumented{} with documented breaks only), so there is
+no robust evidence either way. The exploratory differences were \VideoVsPhotos{} for video
+against photo posts, \SharedFromLow{} to \SharedFromHigh{} for shared against original posts
+depending on the source, and \CreditedEffect{} for original posts credited to STI's national
+page.
+
+\subsection{RQ2: how well engagement can be predicted}
+
+In cross-validation, the best model, a random forest, reached a mean absolute error (MAE) of
+\CVMAEForest{} on the log scale, against \CVMAEBaseline{} for the original-or-shared baseline,
+within one standard error (\CVMAESE{}); the protocol therefore selected the baseline. For the
+classification view it selected logistic regression (ROC AUC \CVAUCLogistic{}; random forest
+\CVAUCForest{}). On the test posts (Figure~\ref{fig:rq2}), the selected baseline reached an MAE of
+\TestMAEBaseline{} (\TestMAEBaselineCI{}) and the declared random forest \TestMAEForest{}
+(\TestMAEForestCI{}), \TestMAEDiff{} lower (\TestMAEDiffCI{}), with an $R^2$ of
+\TestRsqForest{}. For classification, the selected logistic regression (AUC \TestAUCLogistic{}) did no
+better than the original-or-shared rate (\TestAUCBaseline{}), while the random forest reached
+\TestAUCForest{}, \TestAUCDiff{} higher (\TestAUCDiffCI{}). Every model overestimated engagement in
+the test period (mean errors \TestBiasLow{} to \TestBiasHigh{} on the log scale). Permutation
+importance shows that the random forest relied almost entirely on source type (shuffling it raised
+the test MAE by \ImportanceSource{}), followed far behind by media type (\ImportanceMedia{}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{rq2_test}
+\caption{Test evaluation on the \NTest{} newest posts, with 95\% bootstrap intervals: (a) mean
+absolute error of $\log(1 + \text{engagement})$; (b) ROC AUC for high engagement. Blue: selected by
+the protocol; orange: declared addition; gray: baselines.}
+\label{fig:rq2}
+\end{figure}
+
+\subsection{RQ3: categories}
+
+Events were the largest category (\ShareEvent{} of categorized posts), followed by features and
+engagement (\ShareFeature{}), enrollment and admissions (\ShareEnrollment{}), advisories
+(\ShareAdvisory{}), achievements (\ShareAchievement{}), other (\ShareOther{}) and greetings
+(\ShareGreeting{}). The classifier reached a cross-validated macro-F1 of \MacroFOneClassifier{},
+equal to the keyword rules (\MacroFOneKeywords{}) and far above the most common category
+(\MacroFOneMajority{}). It recognized enrollment (F1 \FOneEnrollment{}), advisories
+(\FOneAdvisory{}) and events (\FOneEvent{}) well, and achievements (\FOneAchievement{}), greetings
+(\FOneGreeting{}), features (\FOneFeature{}) and other posts (\FOneOther{}) poorly. H6 was not
+supported (\HSixEffect{}, \HSixCI{}; $p = \HSixP$). Advisories had among the highest median
+engagement (\MedianCatAdvisory{}) and enrollment posts the lowest (\MedianCatEnrollment{};
+Figure~\ref{fig:categories}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{categories}
+\caption{Total engagement per post by category, for the \NCategorized{} posts with at least three
+caption words (hand labels for \NLabeled{} posts, classifier predictions for the rest). Blue:
+achievement and event; orange: advisory and greeting (the H6 comparison). Unadjusted.}
+\label{fig:categories}
+\end{figure}
+
+\section{Discussion}
+
+The clearest finding is the gap between original and shared posts. Shares, most of them from STI's
+national pages, receive a small fraction of the engagement of original posts, and so do original
+posts that carry national content. Followers of a local page respond to local content: their own
+campus, their own events and, as H4 suggests, people they know. Photo posts and large albums engage
+more, although part of the photo effect rests on posts whose media can no longer be seen, and large
+albums may simply cover larger events. When a post is published matters little.
+
+Two findings run against expectations. Advisories, which include class suspension notices, engage
+among the most, plausibly because they matter to every student, while enrollment posts, aimed at
+people outside the page's community, engage the least. And a trained text classifier did no better
+than short keyword lists, because the page's captions announce their purpose in a few signal words.
+
+Prediction from information available at posting time remains modest. Most of what can be
+predicted comes from whether and from where a post was shared, and every model overestimated the
+lower-engagement test period: engagement per post fell by more than half between 2024 and 2026,
+for reasons outside the data, such as changes in the audience or in what Facebook shows to
+followers. For page managers, the results suggest favoring original, local content with photos
+and people, and treating shares of national content as low-reach; they do not show that changing
+these features would cause engagement to rise.
+
+\section{Limitations and ethics}
+
+The data are observational and come from one page. Engagement is a single snapshot, read after
+posts had accumulated engagement for different lengths of time, while the page's audience changed;
+posting month absorbs both. Captions are cut off at ``See more'', emojis were not captured, image
+counts are approximate, and some posts' content is no longer available. The academic calendar was
+reconstructed from the page's own posts and follows the college calendar. All category labels come
+from one coder; agreement between coders was not measured. Predicted categories carry classifier
+errors, which tend to blur differences between categories.
+
+STI College Legazpi gave permission to use and name its page and to publish the analysis. The posts
+were collected by automated extraction, which Meta's terms of service restrict; the raw data are
+not redistributed. Captions were de-identified before analysis, and only derived, non-textual
+features are released.
+
+\section*{Data and code availability}
+
+Code (MIT License), analysis plans, results and documentation are available at
+\url{https://github.com/JreyForFun/sti-legazpi-in-numbers}. A dataset of derived features and
+outcomes per post, without caption text or personal page names, is released there under a CC BY
+4.0 license. Every number in this paper is generated from the results files by
+\texttt{src/paper\_numbers.py}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

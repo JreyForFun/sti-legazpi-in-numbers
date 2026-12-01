@@ -9,6 +9,8 @@ Usage:
 
 import json
 
+import pandas as pd
+
 import language as lang
 from data import ROOT
 from stats import wilson
@@ -159,6 +161,11 @@ def collect():
     n["HFiveSpline"] = pct(s["3"]["effects"]["H5"]["percent"], signed=True)
     n["HFiveSplineCI"] = ci(*s["3"]["effects"]["H5"]["percent_95ci"], fmt=lambda v: pct(v, signed=True))
     n["HFiveDocumented"] = pct(s["6"]["effects"]["H5"]["percent"], signed=True)
+    for h, word in [("H1", "HOne"), ("H4", "HFour")]:
+        values = [rq1["effects"][h]["percent"]] + [a["effects"][h]["percent"] for a in sens["sensitivity"]
+                                                   if "effects" in a and h in a["effects"]]
+        n[f"{word}SensLow"] = pct(min(values), signed=True)
+        n[f"{word}SensHigh"] = pct(max(values), signed=True)
     ex = sens["exploratory"]
     n["VideoVsPhotos"] = pct(ex["video vs photo posts"]["percent"], signed=True)
     n["CreditedEffect"] = pct(ex["credited to STI's national page vs not"]["percent"], signed=True)
@@ -222,6 +229,14 @@ def collect():
     n["HSixCI"] = ci(*m["percent_95ci"], fmt=lambda v: pct(v, signed=True))
     n["HSixP"] = pvalue(m["p"])
     n["HSixExtended"] = pct(h6["sensitivity"]["2 adding the RQ1 features"]["percent"], signed=True)
+    # counts from the processed tables (no text is read)
+    features = pd.read_csv(ROOT / "data" / "processed" / "features.csv")
+    no_media = features["media_type"] == "none"
+    n["NNoMediaUnavailable"] = count((no_media & features["content_unavailable"]).sum())
+    n["TestUnderSeven"] = count(test["setup"]["test_under_7_days"])
+    clean = pd.read_csv(ROOT / "data" / "processed" / "posts_clean.csv", usecols=["names_masked"])
+    n["NNamesMasked"] = count(clean["names_masked"].sum())
+    n["NCaptionsMasked"] = count((clean["names_masked"] > 0).sum())
     return n
 
 
