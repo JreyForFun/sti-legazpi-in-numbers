@@ -25,4 +25,4 @@ posts, the captions and the private review lists are not released.
 ## Citation
 
 Quizon, J. R. I. (2026). *STI Legazpi in Numbers: derived features of 1,850 Facebook posts of STI
-College Legazpi* [Data set]. https://github.com/JreyForFun/sti-legazpi-in-numbers
+College Legazpi* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24713390

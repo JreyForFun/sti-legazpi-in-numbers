@@ -6,6 +6,7 @@ STI College Legazpi.*
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](data/release/README.md)
 [![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](requirements.txt)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24713390.svg)](https://doi.org/10.5281/zenodo.24713390)
 
 [Paper (PDF)](paper/main.pdf) · [Technical report](docs/report.md) ·
 [Dataset](data/release/README.md) · [LinkedIn summary](figures/carousel/carousel.pdf)
@@ -164,8 +165,10 @@ use and name its page and to publish the analysis.
 
 ## Citation
 
-If you use this work, please cite it as follows (also available through GitHub's "Cite this
-repository", from [CITATION.cff](CITATION.cff)):
+The code, results, paper and dataset are archived on Zenodo, doi:
+[10.5281/zenodo.24713390](https://doi.org/10.5281/zenodo.24713390). If you use this work, please cite
+it as follows (also available through GitHub's "Cite this repository", from
+[CITATION.cff](CITATION.cff)):
 
 ```bibtex
 @misc{quizon2026engagement,
@@ -173,7 +176,9 @@ repository", from [CITATION.cff](CITATION.cff)):
   title  = {What Drives Engagement on a College Facebook Page? A Pre-registered Analysis of
             1,850 Posts from STI College Legazpi},
   year   = {2026},
-  url    = {https://github.com/JreyForFun/sti-legazpi-in-numbers}
+  publisher = {Zenodo},
+  doi    = {10.5281/zenodo.24713390},
+  url    = {https://doi.org/10.5281/zenodo.24713390}
 }
 ```
 
