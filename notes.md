@@ -79,6 +79,9 @@ Reproduce with the four `src/check_*.py` scripts.
   its bootstrap; hypotheses and protocol files have one commit each; no test post in model
   selection; declaration committed before the test results; test run refused a second time.
 
+- 2026-12-01, categories (`src/check_rq3.py`): codebook one commit and committed before the labels;
+  keyword lists in the code equal the codebook table; classifier, predictions and H6 reproduced.
+
 ## Raw data quirks (to handle in cleaning)
 
 - Completeness: every month's first collected post is on day 1 to 6; 59 of 62 re-shared own

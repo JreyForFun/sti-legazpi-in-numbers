@@ -7,8 +7,8 @@ predicted from information available at posting time, and whether post categorie
 classified automatically from captions.
 
 **Status:** in progress. Phase 1 (setup, data checks, de-identification, time split; revised
-twice after re-collections), Phase 2 (exploration), Phase 3 (features) and Phase 4 (models) are
-complete; see
+twice after re-collections), Phase 2 (exploration), Phase 3 (features), Phase 4 (models) and
+Phase 5 (post categories) are complete; see
 [docs/report.md](docs/report.md). The RQ1 hypotheses were fixed before exploration in
 [docs/hypotheses.md](docs/hypotheses.md).
 
@@ -94,7 +94,7 @@ venv/bin/python -m pip install -r requirements.txt
 | `venv\Scripts\python src\rq3_classifier.py` | Cross-validates the category classifier, predicts categories for all posts (`results/rq3_classifier.json`, figures) |
 
 Walkthroughs: `notebooks/01_data_checks.ipynb`, `notebooks/02_exploration.ipynb`,
-`notebooks/03_features.ipynb` and `notebooks/04_models.ipynb`. How to read
+`notebooks/03_features.ipynb`, `notebooks/04_models.ipynb` and `notebooks/05_categories.ipynb`. How to read
 each figure: [docs/figures.md](docs/figures.md).
 
 ## Checks (each prints PASS or FAIL)
@@ -106,6 +106,7 @@ each figure: [docs/figures.md](docs/figures.md).
 | `venv\Scripts\python src\check_deidentify.py` | De-identification: rules on known examples, no leftover comment text or names, every candidate reviewed |
 | `venv\Scripts\python src\check_split.py` | The time split: reproducible, disjoint, every training post older than every test post, frozen |
 | `venv\Scripts\python src\check_explore.py` | The exploration: summary and figures reproducible, counts consistent, no caption text (any 40-character run) or personal names in repository files |
+| `venv\Scripts\python src\check_rq3.py` | RQ3: codebook unchanged and before the labels, labels valid and text-free, keyword baseline, classifier and H6 reproduced |
 | `venv\Scripts\python src\check_rq1.py` | RQ1: confirmatory model reproduced, coding and decision rule as recorded, sensitivity estimates, hypotheses file unchanged |
 | `venv\Scripts\python src\check_rq2.py` | RQ2: protocol unchanged, no test post in model selection, selection rule, addition declared before the test, test run once, test metrics reproduced |
 | `venv\Scripts\python src\check_features.py` | The feature table: reproducible, no text columns, no information from later posts or from engagement, values in range |

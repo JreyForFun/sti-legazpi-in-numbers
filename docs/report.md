@@ -5,7 +5,7 @@ decisions and open questions are collected in [questions.md](questions.md). The 
 analysis plan were fixed before exploration in [hypotheses.md](hypotheses.md) (2026-11-30).
 
 **Status (2026-11-30):** Phase 1 complete, revised twice (Revision 1: re-collection of the
-posts; Revision 2: re-collection of the media). Phases 2, 3 and 4 complete; Phase 5 in progress.
+posts; Revision 2: re-collection of the media). Phases 2 to 5 complete.
 
 ## Phase 1: setup, data checks and de-identification (2026-11-29)
 
@@ -660,7 +660,28 @@ The first test run stored the undefined Spearman correlation of the constant tra
 prediction as a non-numeric value. The script was corrected to record it as undefined and rerun
 with the same seeds; every other value was identical to the first run.
 
-## Phase 5: post categories (2026-12-01, in progress)
+## Phase 5: post categories (2026-12-01)
+
+### Work
+
+| Step | Output |
+|---|---|
+| Codebook | `docs/codebook.md`: categories, labeling procedure, classifier and H6 analysis, committed before labeling |
+| Hand labels | `src/categories.py`; `configs/category_labels.json` (post ids and categories only) |
+| Classifier | `src/rq3_classifier.py` -> `results/rq3_classifier.json`, `data/processed/categories.csv` (not committed), `figures/rq3_confusion.png`, `figures/rq3_categories.png` |
+| H6 | `src/rq3_h6.py` -> `results/rq3_h6.json`, `figures/rq3_h6.png` |
+| Checks | `src/check_rq3.py`: codebook unchanged and committed before the labels, labels valid and text-free, keyword baseline as in the codebook, classifier and H6 reproduced |
+| Notebook | `notebooks/05_categories.ipynb` |
+
+**Key findings.**
+
+| Question | Finding |
+|---|---|
+| What the page posts about | events 39%, features 19%, enrollment 16%, advisories 8%, achievements 7%, other 6%, greetings 4% |
+| Can categories be classified? | moderately: macro-F1 0.54 for TF-IDF, equal to keyword rules (0.55); enrollment, advisories and events well, features and other poorly |
+| Which categories engage most? | advisories (median 52) and other (55.5); enrollment least (22) |
+| H6 | not supported: −5% (−19% to +11%) |
+| Agreement between coders | not measured (single coder) |
 
 ### Decisions before labeling
 
