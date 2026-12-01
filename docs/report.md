@@ -700,3 +700,33 @@ Labeled categories (200 posts): Event 65, Enrollment and admissions 36, Feature 
 Advisory 21, Achievement 18, Other 16, Greeting and observance 11. Every category has at least five
 labels, so none is merged into Other.
 
+### RQ3: the category classifier
+
+`src/rq3_classifier.py` (`results/rq3_classifier.json`, `figures/rq3_confusion.png`,
+`figures/rq3_categories.png`) compared the models of the [codebook](codebook.md) by stratified
+five-fold cross-validation repeated ten times on the 200 labeled posts.
+
+| Model | Macro-F1 (SE) | Accuracy |
+|---|---|---|
+| Most common category | 0.070 | 0.325 |
+| Keyword rules | 0.545 (0.008) | 0.615 |
+| TF-IDF logistic, C = 0.1 | 0.513 (0.011) | 0.564 |
+| TF-IDF logistic, C = 1 (selected) | 0.544 (0.013) | 0.615 |
+| TF-IDF logistic, C = 10 | 0.529 (0.013) | 0.621 |
+| TF-IDF logistic, C = 100 | 0.526 (0.013) | 0.620 |
+
+C = 1 has the best mean macro-F1 and is selected (C = 0.1 lies more than one standard error below
+it). The classifier does no better than the keyword rules fixed in advance (0.544 against 0.545).
+Per category, its cross-validated F1 is 0.83 for Enrollment and admissions, 0.72 for Advisory and
+for Event, 0.49 for Achievement, 0.47 for Greeting and observance, 0.39 for Feature and engagement
+and 0.19 for Other. Categories with distinctive wording are recognized well; Feature and
+engagement and Other, defined by the absence of a specific purpose, are not, and achievements are
+often taken for features (26% of them).
+
+With 200 labels from one coder, the scores describe how well the classifier reproduces these
+labels. As fixed in the codebook, the selected classifier predicts the category of the 1,548
+unlabeled posts with at least three caption words; with the 200 hand labels this gives categories
+for 1,748 posts: Event 39% (675), Feature and engagement 19% (332), Enrollment and admissions 16%
+(281), Advisory 8% (144), Achievement 7% (129), Other 6% (112) and Greeting and observance 4% (75).
+Shares based on predicted labels inherit the classifier's errors.
+

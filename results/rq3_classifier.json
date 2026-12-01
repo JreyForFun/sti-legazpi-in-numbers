@@ -1,0 +1,546 @@
+{
+ "description": "RQ3 category classifier (docs/codebook.md); written by src/rq3_classifier.py.",
+ "labeled_posts": 200,
+ "cross_validation": "stratified 5-fold, 10 repeats, seed 20261129",
+ "selection": {
+  "best_mean": "TF-IDF logistic C=1",
+  "selected": "TF-IDF logistic C=1",
+  "rule": "best mean macro-F1; smaller C within one standard error preferred"
+ },
+ "models": {
+  "most common category": {
+   "macro_f1": 0.0701,
+   "se": 0.0,
+   "accuracy": 0.325,
+   "f1_by_category": {
+    "Achievement": 0.0,
+    "Event": 0.4906,
+    "Enrollment and admissions": 0.0,
+    "Advisory": 0.0,
+    "Greeting and observance": 0.0,
+    "Feature and engagement": 0.0,
+    "Other": 0.0
+   },
+   "confusion_per_repeat": [
+    [
+     0.0,
+     18.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     65.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     36.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     21.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     11.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     33.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     16.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "keyword rules": {
+   "macro_f1": 0.545,
+   "se": 0.0078,
+   "accuracy": 0.615,
+   "f1_by_category": {
+    "Achievement": 0.6939,
+    "Event": 0.6145,
+    "Enrollment and admissions": 0.8501,
+    "Advisory": 0.6669,
+    "Greeting and observance": 0.8493,
+    "Feature and engagement": 0.1399,
+    "Other": 0.0
+   },
+   "confusion_per_repeat": [
+    [
+     14.0,
+     3.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     6.0,
+     55.0,
+     1.0,
+     2.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     7.0,
+     29.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     7.0,
+     1.0,
+     13.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     2.0,
+     0.0,
+     0.0,
+     9.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     25.0,
+     1.0,
+     2.0,
+     0.0,
+     3.0,
+     0.0
+    ],
+    [
+     1.0,
+     15.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "TF-IDF logistic C=0.1": {
+   "macro_f1": 0.513,
+   "se": 0.0113,
+   "accuracy": 0.564,
+   "f1_by_category": {
+    "Achievement": 0.4656,
+    "Event": 0.6442,
+    "Enrollment and admissions": 0.7857,
+    "Advisory": 0.6988,
+    "Greeting and observance": 0.4604,
+    "Feature and engagement": 0.3218,
+    "Other": 0.2143
+   },
+   "confusion_per_repeat": [
+    [
+     10.5,
+     2.9,
+     0.0,
+     0.0,
+     0.3,
+     3.9,
+     0.4
+    ],
+    [
+     6.6,
+     38.6,
+     4.1,
+     3.7,
+     2.0,
+     5.6,
+     4.4
+    ],
+    [
+     0.0,
+     2.0,
+     29.5,
+     0.7,
+     0.9,
+     1.7,
+     1.2
+    ],
+    [
+     0.0,
+     2.0,
+     1.2,
+     14.8,
+     0.0,
+     1.0,
+     2.0
+    ],
+    [
+     0.5,
+     1.1,
+     0.9,
+     0.0,
+     5.3,
+     1.4,
+     1.8
+    ],
+    [
+     5.4,
+     5.3,
+     2.1,
+     1.8,
+     1.0,
+     10.0,
+     7.4
+    ],
+    [
+     4.1,
+     2.4,
+     1.4,
+     0.0,
+     0.0,
+     4.0,
+     4.1
+    ]
+   ]
+  },
+  "TF-IDF logistic C=1": {
+   "macro_f1": 0.5438,
+   "se": 0.0126,
+   "accuracy": 0.6145,
+   "f1_by_category": {
+    "Achievement": 0.4878,
+    "Event": 0.7196,
+    "Enrollment and admissions": 0.8295,
+    "Advisory": 0.7222,
+    "Greeting and observance": 0.4693,
+    "Feature and engagement": 0.3923,
+    "Other": 0.1862
+   },
+   "confusion_per_repeat": [
+    [
+     9.2,
+     3.5,
+     0.0,
+     0.0,
+     0.0,
+     4.7,
+     0.6
+    ],
+    [
+     3.1,
+     47.6,
+     0.8,
+     1.9,
+     0.1,
+     7.9,
+     3.6
+    ],
+    [
+     0.0,
+     2.5,
+     29.4,
+     0.8,
+     0.7,
+     1.8,
+     0.8
+    ],
+    [
+     0.0,
+     2.6,
+     1.4,
+     14.5,
+     0.0,
+     0.6,
+     1.9
+    ],
+    [
+     0.1,
+     1.6,
+     0.0,
+     0.0,
+     4.7,
+     2.8,
+     1.8
+    ],
+    [
+     4.3,
+     6.3,
+     1.6,
+     1.4,
+     0.9,
+     14.3,
+     4.2
+    ],
+    [
+     2.1,
+     2.8,
+     1.5,
+     0.0,
+     0.0,
+     6.4,
+     3.2
+    ]
+   ]
+  },
+  "TF-IDF logistic C=10": {
+   "macro_f1": 0.5293,
+   "se": 0.0129,
+   "accuracy": 0.621,
+   "f1_by_category": {
+    "Achievement": 0.4464,
+    "Event": 0.7195,
+    "Enrollment and admissions": 0.8424,
+    "Advisory": 0.6959,
+    "Greeting and observance": 0.428,
+    "Feature and engagement": 0.4032,
+    "Other": 0.1699
+   },
+   "confusion_per_repeat": [
+    [
+     8.1,
+     4.5,
+     0.0,
+     0.0,
+     0.0,
+     4.8,
+     0.6
+    ],
+    [
+     2.5,
+     51.1,
+     0.7,
+     1.7,
+     0.1,
+     6.3,
+     2.6
+    ],
+    [
+     0.0,
+     2.9,
+     29.9,
+     0.8,
+     0.5,
+     1.8,
+     0.1
+    ],
+    [
+     0.0,
+     3.7,
+     1.6,
+     13.7,
+     0.0,
+     0.6,
+     1.4
+    ],
+    [
+     0.0,
+     2.6,
+     0.0,
+     0.0,
+     4.2,
+     2.6,
+     1.6
+    ],
+    [
+     4.0,
+     8.3,
+     1.6,
+     1.0,
+     0.3,
+     14.5,
+     3.3
+    ],
+    [
+     1.5,
+     3.8,
+     0.9,
+     0.2,
+     0.0,
+     6.9,
+     2.7
+    ]
+   ]
+  },
+  "TF-IDF logistic C=100": {
+   "macro_f1": 0.5263,
+   "se": 0.0126,
+   "accuracy": 0.6195,
+   "f1_by_category": {
+    "Achievement": 0.4432,
+    "Event": 0.7187,
+    "Enrollment and admissions": 0.8428,
+    "Advisory": 0.6979,
+    "Greeting and observance": 0.4207,
+    "Feature and engagement": 0.387,
+    "Other": 0.1736
+   },
+   "confusion_per_repeat": [
+    [
+     8.1,
+     4.5,
+     0.0,
+     0.0,
+     0.0,
+     4.8,
+     0.6
+    ],
+    [
+     2.6,
+     51.3,
+     0.8,
+     1.5,
+     0.1,
+     6.3,
+     2.4
+    ],
+    [
+     0.0,
+     2.9,
+     29.9,
+     0.8,
+     0.5,
+     1.8,
+     0.1
+    ],
+    [
+     0.0,
+     3.8,
+     1.6,
+     13.7,
+     0.0,
+     0.6,
+     1.3
+    ],
+    [
+     0.0,
+     2.7,
+     0.0,
+     0.0,
+     4.2,
+     2.7,
+     1.4
+    ],
+    [
+     4.2,
+     8.6,
+     1.5,
+     0.9,
+     0.4,
+     14.0,
+     3.4
+    ],
+    [
+     1.7,
+     3.7,
+     0.9,
+     0.3,
+     0.0,
+     6.7,
+     2.7
+    ]
+   ]
+  }
+ },
+ "predicted_posts": 1748,
+ "agreement_of_predictions_with_hand_labels_on_labeled_posts": 0.995,
+ "category_shares": {
+  "Achievement": {
+   "posts": 129,
+   "share": 0.0738,
+   "share_95ci": [
+    0.0625,
+    0.087
+   ]
+  },
+  "Event": {
+   "posts": 675,
+   "share": 0.3862,
+   "share_95ci": [
+    0.3636,
+    0.4092
+   ]
+  },
+  "Enrollment and admissions": {
+   "posts": 281,
+   "share": 0.1608,
+   "share_95ci": [
+    0.1443,
+    0.1787
+   ]
+  },
+  "Advisory": {
+   "posts": 144,
+   "share": 0.0824,
+   "share_95ci": [
+    0.0704,
+    0.0962
+   ]
+  },
+  "Greeting and observance": {
+   "posts": 75,
+   "share": 0.0429,
+   "share_95ci": [
+    0.0344,
+    0.0535
+   ]
+  },
+  "Feature and engagement": {
+   "posts": 332,
+   "share": 0.1899,
+   "share_95ci": [
+    0.1722,
+    0.209
+   ]
+  },
+  "Other": {
+   "posts": 112,
+   "share": 0.0641,
+   "share_95ci": [
+    0.0535,
+    0.0765
+   ]
+  }
+ }
+}

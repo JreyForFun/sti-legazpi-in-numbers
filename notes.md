@@ -14,6 +14,10 @@ project write-up.
 - RQ1 confirmatory model (all posts, adjusted): original vs shared +330% (288-378); photos vs no
   media +308% (195-465); 10+ images vs 1 +33% (19-49); names +32% (8-59); all four supported
   (Holm). Class period vs break +4% (-13 to +23), exploratory. R-squared 0.44.
+- RQ3 classifier (200 labels, 10x5-fold CV): macro-F1 most common 0.070, keyword rules 0.545,
+  TF-IDF logistic C=1 0.544 (selected; no better than keywords). F1: enrollment 0.83, advisory 0.72,
+  event 0.72, achievement 0.49, greeting 0.47, feature 0.39, other 0.19. Shares (1,748 posts):
+  event 39%, feature 19%, enrollment 16%, advisory 8%, achievement 7%, other 6%, greeting 4%.
 - RQ2 test (334 posts, used once): MAE selected B3 0.897 (0.817-0.984), random forest 0.831
   (0.759-0.908; R-squared 0.30), difference -0.067 (-0.110 to -0.025). AUC selected logistic 0.688,
   B3 0.697, random forest 0.793 (difference +0.105, 0.036-0.174). All models overestimate the test
@@ -89,6 +93,10 @@ Reproduce with the four `src/check_*.py` scripts.
 - Posts per month range from 9 to 99. 30 posts fall in the 14 days before the snapshot.
 
 ## Story moments
+
+- A TF-IDF classifier tuned by cross-validation did exactly as well as short keyword lists
+  written before any post was labeled (macro-F1 0.544 vs 0.545): the page's captions announce their
+  purpose in a few signal words.
 
 - The pre-registered selection rule picked a baseline: knowing only whether a post is original or
   shared predicts almost as well as a random forest with 32 features (MAE 0.889 vs 0.859, within

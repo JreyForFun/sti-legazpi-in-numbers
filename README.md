@@ -85,6 +85,13 @@ venv/bin/python -m pip install -r requirements.txt
 | `venv\Scripts\python src\rq1_sensitivity.py` | Sensitivity analyses and exploratory effects for RQ1 (`results/rq1_sensitivity.json`, `figures/rq1_sensitivity.png`) |
 | `venv\Scripts\python src\rq1_model.py` | The confirmatory RQ1 regression: effects, intervals, Holm-corrected tests (`results/rq1_results.json`, `figures/rq1_effects.png`) |
 
+### Phase 5: post categories
+
+| Command | What it does |
+|---|---|
+| `venv\Scripts\python src\categories.py --sample` | Writes the private coding sheets for the hand-labeled sample (`docs/codebook.md`) |
+| `venv\Scripts\python src\rq3_classifier.py` | Cross-validates the category classifier, predicts categories for all posts (`results/rq3_classifier.json`, figures) |
+
 Walkthroughs: `notebooks/01_data_checks.ipynb`, `notebooks/02_exploration.ipynb`,
 `notebooks/03_features.ipynb` and `notebooks/04_models.ipynb`. How to read
 each figure: [docs/figures.md](docs/figures.md).

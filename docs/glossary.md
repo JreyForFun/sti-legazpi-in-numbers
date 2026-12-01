@@ -47,6 +47,9 @@ posts fall inside it.
 (10 to 100 is the same step as 100 to 1,000), tames the few very large values and keeps posts
 with zero engagement. It is the modeling target.
 
+**Macro-F1.** The F1 score (the balance of precision and recall) computed for each category and
+averaged with equal weight, so small categories count as much as large ones.
+
 **Manifest.** A file recording a raw data file's SHA-256 fingerprint, size and shape; the loaders
 refuse a file that does not match.
 

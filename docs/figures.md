@@ -8,6 +8,34 @@ and equal distances mean equal ratios. Intervals are 95% bootstrap intervals (5,
 seed 20261129), rounded to whole numbers. The figures are descriptive: the RQ1 hypotheses are
 tested in Phase 4 with a model that controls for time and other features.
 
+## Phase 5: post categories
+
+### `rq3_confusion.png` — How the classifier sorts the hand-labeled posts
+
+**Shows.** For each hand-labeled category (rows), the share of its posts that the selected
+classifier assigns to each category (columns), from cross-validated predictions.
+
+**How to read it.** Each row sums to 100%; the diagonal is the share predicted correctly. The
+number of labeled posts is shown with each row label.
+
+**Key result.** Enrollment (82%), Event (73%) and Advisory (69%) are recognized well; Achievement
+(51%), Greeting (43%), Feature (43%) and Other (20%) less so. Achievements are often predicted as
+features.
+
+**Caveat.** 200 labels from one coder; small categories (11 to 21 posts) give unstable shares.
+
+### `rq3_categories.png` — What the page posts about
+
+**Shows.** The share of each category among the 1,748 posts with at least three caption words,
+with 95% Wilson intervals.
+
+**How to read it.** Hand labels for the 200 labeled posts and classifier predictions for the rest.
+
+**Key result.** Events are the largest category (39%), followed by features (19%) and enrollment
+(16%); greetings are the smallest (4%).
+
+**Caveat.** Shares from predicted labels inherit the classifier's errors (macro-F1 0.54).
+
 ## Phase 4: models
 
 ### `rq1_effects.png` — Post features and engagement: the pre-registered test
