@@ -8,6 +8,14 @@ and equal distances mean equal ratios. Intervals are 95% bootstrap intervals (5,
 seed 20261129), rounded to whole numbers. The figures are descriptive: the RQ1 hypotheses are
 tested in Phase 4 with a model that controls for time and other features.
 
+## Paper figures
+
+The paper (`paper/main.pdf`) uses print-size versions of the figures below, drawn from the results
+files by `src/plot_paper.py` (`paper/figures/`): `time.pdf` combines `posts_per_month.png` and
+`engagement_over_time.png`; `groups.pdf` combines `original_vs_shared.png` and `media_type.png`;
+`rq1_effects.pdf`, `rq2_test.pdf` and `categories.pdf` correspond to `rq1_effects.png`,
+`rq2_test.png` and `rq3_h6.png`. They carry no titles; the captions are in the paper.
+
 ## Phase 5: post categories
 
 ### `rq3_confusion.png` — How the classifier sorts the hand-labeled posts

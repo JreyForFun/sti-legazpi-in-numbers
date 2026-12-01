@@ -51,13 +51,18 @@ without an image (288); it replaces the post file's count. Image counts remain a
 2–9, 10 or more) are not affected by it. Found in Phase 2 before any engagement comparison by
 media type. Evidence: `src/check_raw.py` (media checks), [report.md](report.md) (Revision 2).
 
-**Q7. Do the newest posts have complete engagement?** *Partly answered.*
+**Q7. Do the newest posts have complete engagement?** *Answered (Phase 4).*
+Close enough not to matter: without posts under 7 days old, the RQ1 effects and the RQ2 test
+results are nearly unchanged. Originally:
 Under the rule fixed in advance, yes: posts aged 0–6 and 7–13 days have medians at 100% and 120%
 of posts aged 14–60 days, so none is excluded. With 19 and 11 posts, the comparison cannot rule
 out a modest shortfall; a sensitivity analysis without posts under 7 days is planned (Phase 4).
 Evidence: `src/split.py`, `configs/split.json`.
 
-**Q12. Is the test period comparable to the training period?** *Partly answered.*
+**Q12. Is the test period comparable to the training period?** *Answered (Phase 4).*
+No. Engagement was lower from July 2026: 11.1% of test posts exceed the training threshold for
+high engagement (25% of training posts), and every model overestimated the test period (mean
+errors +0.12 to +0.70 on the log scale). Originally:
 Not in engagement level: the median is 18 in the test period and 36 in training. The test set
 therefore measures prediction under a shift, and time trends must be modeled (Phases 2–4).
 
@@ -148,6 +153,11 @@ over-masks in 100, first collection) missed a gap in the candidate search that R
 Because masking cannot be guaranteed complete, no caption text is released.
 Evidence: `src/review_sample.py --summary`, `configs/deid_review.json`.
 
-**Q11. Does masking affect the text analysis (RQ3)?** *Open (Phase 5).*
+**Q11. Does masking affect the text analysis (RQ3)?** *Answered (Phase 5).*
+Little. A name mask appears in 14 of the 200 labeled posts (7%) and in 125 of the 1,748
+categorized posts, mostly events (60), features (31) and achievements (26), never in advisories or
+enrollment posts. The classifier sees the mask as one more word, which marks that someone is named
+without revealing who. The overlap between names and categories is examined in the H6 sensitivity
+analysis that adds names present to the model (−11%). Originally:
 Masked names become the token `[NAME]`, which itself marks posts that name individuals (for
 example achievements). The effect on classification is to be checked in Phase 5.

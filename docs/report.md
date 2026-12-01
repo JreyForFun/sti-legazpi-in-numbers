@@ -7,6 +7,19 @@ analysis plan were fixed before exploration in [hypotheses.md](hypotheses.md) (2
 **Status (2026-11-30):** Phase 1 complete, revised twice (Revision 1: re-collection of the
 posts; Revision 2: re-collection of the media). Phases 2 to 5 complete; Phase 6 in progress.
 
+## Key findings
+
+| Question | Finding |
+|---|---|
+| Data | 1,850 posts (October 2023 to November 2026), re-collected once for missing months and once for media; engagement read on 2026-11-29 |
+| Engagement over time | median per post 45 in 2024, 36 in 2025, 20 in 2026, while the page posted more and shared more |
+| RQ1 (pre-registered) | original vs shared +330%; photos vs no media +308% (+123% without unavailable content); 10 or more images vs 1 +33% (not for reaching the top quarter); names a person +32%; all four supported; class period vs break no robust evidence |
+| RQ2 (prediction) | modest: selected original-or-shared baseline test MAE 0.897, declared random forest 0.831 (R² 0.30); source type dominates; all models overestimate the lower test period |
+| RQ3 (categories) | events 39% of posts; classifier macro-F1 0.54, equal to keyword rules; advisories engage most (median 52), enrollment least (22); H6 not supported |
+| Limits | one page; single snapshot; captions cut off; single coder for categories; associations, not causes |
+
+The numbers quoted in the paper come from `src/paper_numbers.py`; this table summarizes them.
+
 ## Phase 1: setup, data checks and de-identification (2026-11-29)
 
 The numbers in this section describe the current data (after Revision 1). The values of the
@@ -133,8 +146,9 @@ Two rules were fixed before the engagement of recent posts was examined (`src/sp
 | 7–13 days | 11 | 18 (8–64) | 1.20 |
 
 Neither band falls below the limit, so no post is excluded. The bands are small, and the
-comparison cannot rule out a modest shortfall for the newest posts; a sensitivity analysis
-excluding posts under 7 days is planned for the test evaluation (Phase 4).
+comparison cannot rule out a modest shortfall for the newest posts. The sensitivity analyses in
+Phase 4 confirm that it does not matter: without posts under 7 days old, the RQ1 effects and the
+RQ2 test results are nearly unchanged.
 
 | Set | Posts | Period | Median total engagement |
 |---|---:|---|---:|
